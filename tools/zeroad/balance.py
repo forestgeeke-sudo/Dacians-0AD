@@ -22,7 +22,7 @@ def flat(n, p=""):
 def base_of(T, n):
     """first shared template_* ancestor"""
     while not n.split("|")[-1].startswith("template_"):
-        r = etree.fromstring(T.vfs.read(T.path(T._find(n)))); n = r.get("parent")
+        r = etree.fromstring(T.vfs.read(T.path(T._find(n.split("|")[-1])))); n = r.get("parent")
         if n is None: return None
     return n
 
