@@ -19,7 +19,9 @@ def variant(name="Base", freq=1, mesh=None, props=(), tex=(), file=None):
     if props: o += ["      <props>", *(f'        <prop actor="{a}" attachpoint="{p}"/>' for p, a in props), "      </props>"]
     if tex: o += ["      <textures>", *(f'        <texture file="{f}" name="{n}"/>' for n, f in tex), "      </textures>"]
     return "\n".join([*o, "    </variant>"])
-def anim(*files): return [f'    <variant file="{f}.xml"/>' for f in files]
+def anim(*files, base=False):
+    """base: the first file is the default state and needs a frequency, or the game picks any variant of the group at random"""
+    return [f'    <variant file="{f}.xml"' + (' frequency="1"' if base and not i else "") + "/>" for i, f in enumerate(files)]
 def write(path, *groups, material="player_trans_norm_spec.xml", note=""):
     path.parent.mkdir(parents=True, exist_ok=True); path.write_text("\n".join(['<?xml version="1.0" encoding="utf-8"?>', *([f"<!-- {note} -->"] if note else []), '<actor version="1">', "  <castshadow/>", *(x for g in groups for x in g), f"  <material>{material}</material>", "</actor>", ""]))
 def person(name, mesh, looks, props, base, acts, choices=(), carry=False, note=""):
@@ -27,7 +29,7 @@ def person(name, mesh, looks, props, base, acts, choices=(), carry=False, note="
     fam = looks[0][1].removesuffix("_b"); idle = ['    <variant frequency="1" name="Idle"/>']
     write(U / f"{name}.xml", group(variant(mesh=f"skeletal/dac/{mesh}.dae", props=props, tex=[("normTex", f"skeletal/dac/{fam}_norm.png"), ("specTex", f"skeletal/dac/{fam}_spec.png")])),
           group(*(variant(n, q, tex=[("baseTex", f"skeletal/dac/{t}.png")]) for n, t, q in looks)), *(group(*(variant(n, q, props=p) for n, q, p in c)) for c in choices),
-          group(*anim(base, *([f"biped/carry_{g}" for g in goods] + [f"biped/approach_{w}" for w in work] if carry else []))), group(*idle, *anim(*acts)), note=note)
+          group(*anim(base, *([f"biped/carry_{g}" for g in goods] + [f"biped/approach_{w}" for w in work] if carry else []), base=True)), group(*idle, *anim(*acts)), note=note)
 
 
 SOLDIER = ["biped/attack_capture", "biped/attack_slaughter", *(f"biped/gather_{w}" for w in work), "biped/build", "biped/build_farm", "biped/death_infantry"]; ELITE = ["biped/attack_capture", "biped/attack_slaughter", "biped/gather_praise", "biped/death_infantry"]
@@ -48,7 +50,7 @@ person("citizen_male", "dac_body", COMMON, [HEAD], "biped/base_peasant_male", ["
 FW = "tree grain fruit meat rock ore ruins".split(); FEM = [("madder-dress", "dac_dress", 2), ("undyed-dress", "dac_dress_b", 2), ("woad-weld-dress", "dac_dress_c", 1)]
 write(U / "citizen_female.xml", group(variant(mesh="skeletal/dac/dac_dress.dae", props=[("head", "props/units/heads/dac_head_female.xml")], tex=[("normTex", "skeletal/dac/dac_dress_norm.png"), ("specTex", "skeletal/dac/dac_dress_spec.png")])),
       group(*(variant(n, q, tex=[("baseTex", f"skeletal/dac/{t}.png")]) for n, t, q in FEM)), group(variant("headscarf", 4, props=[("helmet", "props/units/helmets/dac_headscarf.xml")]), variant("bareheaded", 1)),
-      group(*anim("biped/female_base_walk", *(f"biped/female_carry_{g}" for g in goods), *(f"biped/approach_{w}" for w in work))),
+      group(*anim("biped/female_base_walk", *(f"biped/female_carry_{g}" for g in goods), *(f"biped/approach_{w}" for w in work), base=True)),
       group('    <variant frequency="1" name="Idle"/>', *anim("biped/attack_capture", "biped/attack_melee_female", "biped/attack_slaughter", "biped/female_death", *(f"biped/female_gather_{w}" for w in FW), "biped/gather_praise", "biped/female_build", "biped/female_build_farm")))
 for r in "bae": person(f"healer_{r}", "dac_robe", [("undyed-robe", "dac_robe", 1)], [HEAD, ("weapon_R", "props/units/staff.xml")] + ([CAP] if r != "b" else []), "biped/base_healer_male", ELITE)
 
@@ -56,7 +58,7 @@ for r in "bae": person(f"healer_{r}", "dac_robe", [("undyed-robe", "dac_robe", 1
 # --- riders: the small steppe-and-mountain horse of the shipped Celtic sets
 def cavalry(name, rider, base_horse, coats, tack, horse="skeletal/horse_celtic.dae", meat=True):
     R = f"units/dacians/{rider}.xml"; write(U / f"{name}.xml", group(variant(mesh=horse, props=[("rider", R), *(("head" if "crest" in t else "root", t) for t in tack)])), group(*(variant(c.replace("_", "-"), 1, file=f"quadraped/horse/{c}.xml") for c in coats)),
-        group(*anim(base_horse, "quadraped/base_horse_death", "quadraped/base_horse_run"), *([variant("gather_meat", 0, props=[("rider_R", R)], file="quadraped/base_horse_gather_meat.xml")] if meat else [])), material="no_trans_parallax_spec.xml")
+        group(*anim(base_horse, "quadraped/base_horse_death", "quadraped/base_horse_run", base=True), *([variant("gather_meat", 0, props=[("rider_R", R)], file="quadraped/base_horse_gather_meat.xml")] if meat else [])), material="no_trans_parallax_spec.xml")
 COATS = "brown beige tan cherrybay".split(); REIN = "props/horse/cav_rein_leather.xml"; BL = "props/horse/cav_blanket_leather_basic.xml"; RB = "biped/rider/"
 for r, (_, cap) in RANK.items():
     looks = COMMON if r != "e" else RICH; hat = [CAP] if r != "b" else []

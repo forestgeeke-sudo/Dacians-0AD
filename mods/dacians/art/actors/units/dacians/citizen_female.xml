@@ -40,7 +40,7 @@
     </variant>
   </group>
   <group>
-    <variant file="biped/female_base_walk.xml"/>
+    <variant file="biped/female_base_walk.xml" frequency="1"/>
     <variant file="biped/female_carry_food.xml"/>
     <variant file="biped/female_carry_meat.xml"/>
     <variant file="biped/female_carry_wood.xml"/>

@@ -40,7 +40,7 @@
     </variant>
   </group>
   <group>
-    <variant file="biped/base_spearman_shield_relax.xml"/>
+    <variant file="biped/base_spearman_shield_relax.xml" frequency="1"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>

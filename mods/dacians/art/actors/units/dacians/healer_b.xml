@@ -22,7 +22,7 @@
     </variant>
   </group>
   <group>
-    <variant file="biped/base_healer_male.xml"/>
+    <variant file="biped/base_healer_male.xml" frequency="1"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>

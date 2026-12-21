@@ -28,7 +28,7 @@
     </variant>
   </group>
   <group>
-    <variant file="biped/rider/cavalry/base_spearman_2h_ready.xml"/>
+    <variant file="biped/rider/cavalry/base_spearman_2h_ready.xml" frequency="1"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>

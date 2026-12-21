@@ -13,7 +13,7 @@ UV = dict(tunic=(0, 0, 512, 512), sleeve=(512, 0, 256, 512), trousers=(768, 0, 2
 
 
 class M:
-    def __init__(s): s.v, s.w, s.f, s.uv = [], [], [], []
+    def __init__(s): s.v, s.w, s.f, s.uv, s.sheets = [], [], [], [], set()
     def vert(s, p, w): s.v.append(p); s.w.append(w); return len(s.v) - 1
     def face(s, i, uv, area): x, y, w, h = UV[area]; s.f.append(i); s.uv.append([((x + u * w) / 1024, 1 - (y + v * h) / 1024) for u, v in uv])
     def tube(s, rings, n, area, vs, weights, cap0=False, cap1=False, turn=0.0, urep=1.0):
@@ -33,10 +33,11 @@ class M:
         return idx
     def sheet(s, rows, area, us, vs, weights, two=True, off=.014):
         """grid of points rows[r][c]; visible from both sides when two"""
+        a, b, c = rows[0][0], rows[1][0], rows[0][-1]; ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])     # which way the first layer faces (y part of its normal)
         for side in ((0, 1) if two else (0,)):
-            idx = [[s.vert((p[0], p[1] - side * off, p[2]), weights(p, r / (len(rows) - 1))) for p in row] for r, row in enumerate(rows)]
+            idx = [[s.vert((p[0], p[1] - math.copysign(side * off, ny), p[2]), weights(p, r / (len(rows) - 1))) for p in row] for r, row in enumerate(rows)]
             for r in range(len(rows) - 1):
-                for c in range(len(rows[0]) - 1): q = [idx[r][c], idx[r + 1][c], idx[r + 1][c + 1], idx[r][c + 1]]; t = [(us[c], vs[r]), (us[c], vs[r + 1]), (us[c + 1], vs[r + 1]), (us[c + 1], vs[r])]; s.face(q[::-1] if side else q, t[::-1] if side else t, area)
+                for c in range(len(rows[0]) - 1): q = [idx[r][c], idx[r + 1][c], idx[r + 1][c + 1], idx[r][c + 1]]; s.sheets.update(q); t = [(us[c], vs[r]), (us[c], vs[r + 1]), (us[c + 1], vs[r + 1]), (us[c + 1], vs[r])]; s.face(q[::-1] if side else q, t[::-1] if side else t, area)
 
 
 def mix(a, b, t): t = max(0, min(1, t)); return {k: v for k, v in ((k, a.get(k, 0) * (1 - t) + b.get(k, 0) * t) for k in {*a, *b}) if v > 1e-3}
@@ -113,9 +114,10 @@ def shield():
     m = M(); A, B, n = .64, 1.24, 16; pt = lambda j, q, y: (math.sin(2 * math.pi * j / n) * A * q, y, math.cos(2 * math.pi * j / n) * B * q); P = lambda p: (.5 + p[0] / A * .484, .5 - p[2] / B * .488)
     def disc(rs, area, front):
         rr = [[m.vert(pt(j, q, y), {}) for j in range(n)] for q, y in rs]; c = m.vert((0, rs[-1][1] - (.004 if front else 0), 0), {})
+        if not front: m.sheets.update(i for r in rr for i in r)             # the hollow back is meant to face inwards
         for a, b in zip(rr, rr[1:]):
-            for j in range(n): k = (j + 1) % n; q = [a[j], a[k], b[k], b[j]]; q = q if front else q[::-1]; m.face(q, [P(m.v[i]) for i in q], area)
-        for j in range(n): q = [rr[-1][j], rr[-1][(j + 1) % n], c]; q = q if front else q[::-1]; m.face(q, [P(m.v[i]) for i in q], area)
+            for j in range(n): k = (j + 1) % n; q = [a[j], a[k], b[k], b[j]]; q = q[::-1] if front else q; m.face(q, [P(m.v[i]) for i in q], area)
+        for j in range(n): q = [rr[-1][j], rr[-1][(j + 1) % n], c]; q = q[::-1] if front else q; m.face(q, [P(m.v[i]) for i in q], area)
     disc([(1, .035), (1, .0), (.55, -.075)], "shield", True); disc([(1, .035), (.55, -.03)], "back", False)
     m.tube([((0, -.07, 0), (.19, 0, 0), (0, 0, .19)), ((0, -.10, 0), (.15, 0, 0), (0, 0, .15)), ((0, -.19, 0), (.085, 0, 0), (0, 0, .085))], 8, "iron", [0, .4, .8], lambda i, p: {}, cap1=True)
     m.tube([((-.22, .03, 0), (0, .022, 0), (0, 0, .03)), ((.22, .03, 0), (0, .022, 0), (0, 0, .03))], 4, "wood", [0, 1], lambda i, p: {}); return m
@@ -183,7 +185,31 @@ def draco():
     return m
 
 
+def inside_out(m):
+    """Closed parts whose faces mostly point towards their own middle. The game hides such faces; Blender's viewport does not, so check here.
+    Sheets are left out: they have one layer for each side, so one of the two always faces inwards."""
+    par = list(range(len(m.v)))
+    def root(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    for f in m.f:
+        for i in f[1:]: par[root(i)] = root(f[0])
+    parts = {}
+    for f in m.f: parts.setdefault(root(f[0]), []).append(f)
+    bad = []
+    for fs in parts.values():
+        if fs[0][0] in m.sheets: continue
+        ids = {i for f in fs for i in f}; c = [sum(m.v[i][k] for i in ids) / len(ids) for k in range(3)]; t = a = 0
+        for f in fs:
+            n = [0, 0, 0]; o = m.v[f[0]]
+            for i, j in zip(f[1:], f[2:]): u, w = ([m.v[q][k] - o[k] for k in range(3)] for q in (i, j)); n = [n[k] + u[(k + 1) % 3] * w[(k + 2) % 3] - u[(k + 2) % 3] * w[(k + 1) % 3] for k in range(3)]
+            d = [sum(m.v[i][k] for i in f) / len(f) - c[k] for k in range(3)]; x = sum(a_ * b_ for a_, b_ in zip(n, d)); t += x; a += abs(x)
+        if t < -.2 * a and a > 1e-7: bad.append(f"{len(fs)} faces around ({c[0]:.2f}, {c[1]:.2f}, {c[2]:.2f}), {t / a:.2f}")
+    return bad
+
+
 def emit(name, m):
+    for b in inside_out(m): print("Error: inside-out part in", name, b)
     bpy.ops.wm.read_factory_settings(use_empty=True); me = bpy.data.meshes.new(name); me.from_pydata(m.v, [], m.f); uv = me.uv_layers.new(name="UVMap"); k = 0
     for q in m.uv:
         for t in q: uv.data[k].uv = t; k += 1

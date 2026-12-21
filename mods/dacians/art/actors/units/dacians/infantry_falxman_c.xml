@@ -36,7 +36,7 @@
     </variant>
   </group>
   <group>
-    <variant file="biped/base_swordsman_2hand_ready.xml"/>
+    <variant file="biped/base_swordsman_2hand_ready.xml" frequency="1"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>

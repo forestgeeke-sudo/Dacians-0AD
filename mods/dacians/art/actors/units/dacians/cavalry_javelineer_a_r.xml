@@ -29,7 +29,7 @@
     </variant>
   </group>
   <group>
-    <variant file="biped/rider/cavalry/base_javelin_relax.xml"/>
+    <variant file="biped/rider/cavalry/base_javelin_relax.xml" frequency="1"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>

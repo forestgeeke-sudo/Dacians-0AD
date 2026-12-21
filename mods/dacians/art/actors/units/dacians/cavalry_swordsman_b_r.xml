@@ -28,7 +28,7 @@
     </variant>
   </group>
   <group>
-    <variant file="biped/rider/cavalry/base_swordsman_relax_shield.xml"/>
+    <variant file="biped/rider/cavalry/base_swordsman_relax_shield.xml" frequency="1"/>
   </group>
   <group>
     <variant frequency="1" name="Idle"/>
