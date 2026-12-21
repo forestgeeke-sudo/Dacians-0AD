@@ -19,6 +19,8 @@ Never edit generated files in `mods/dacians` by hand; the next build overwrites 
 | To change | Edit | Then run |
 |---|---|---|
 | A building's shape | `assets/dacian_set/buildings.py` | `examples/build_dacian_set.sh` |
+| A boat's shape | `assets/dacian_set/ships.py` (its numbers and text: the unit template) | the same |
+| Sounds and music | `assets/dacian_audio/audio.json` | `python3 assets/dacian_audio/build_audio.py`; read `docs/AUDIO.md` |
 | A building's text, size or numbers | `assets/dacian_set/set.json` | the same, with `--convert-only` |
 | Bodies, weapons, caps | `assets/dacian_infantry/build.py` | the same script |
 | Who wears what, faces, beards | `assets/dacian_infantry/build_actors.py` | the same, with `--convert-only` |
@@ -52,6 +54,9 @@ Atlas has no "open this map" option, so the overlay replaces its start-up map. I
 | A variant without `frequency` is only chosen by name; if every variant of a group has one, any animation can become the resting pose | give a frequency to the default only |
 | Several Flatpak starts at once sometimes fail ("invalid merge-dirs") | `engine.py` retries |
 | Blender writes the home folder into `.blend` files | build with `examples/build_dacian_set.sh` |
+| `Engine.PlayUISound` says nothing about a missing sound group | `validate` checks them; test clips by path |
+| More than about 6 zoom steps in Atlas put the camera underground: black picture | `zoom:6` is the closest safe view |
+| The automatic footprint of a building with an open yard covers only its hall | set `obstruction` and `footprint` in `set.json` |
 | Tile priorities are signed 32-bit in PMP but 16-bit in scripts | `map-to-js` re-ranks them |
 
 ## On the Nitro computer
