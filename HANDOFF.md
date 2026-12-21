@@ -21,7 +21,7 @@ Never edit generated files in `mods/dacians` by hand; the next build overwrites 
 | A building's shape | `assets/dacian_set/buildings.py` | `examples/build_dacian_set.sh` |
 | A building's text, size or numbers | `assets/dacian_set/set.json` | the same, with `--convert-only` |
 | Bodies, weapons, caps | `assets/dacian_infantry/build.py` | the same script |
-| Who wears what, faces, beards | `assets/dacian_infantry/build_actors.py` | the same, with `--convert-only` |
+| Who wears what, faces, beards | the table `assets/dacian_infantry/units.json` (`./zeroad actors list` prints it with chances) | the same, with `--convert-only` |
 | Borrowed templates | `assets/dacian_civ/standins.json` | `zeroad scaffold-civ` (line at the top of `docs/STANDINS.md`) |
 | Unit numbers, heroes, bonuses, technologies | the files in `mods/dacians/simulation/` **directly** (hand-written, except those marked "TEMPORARY stand-in" and the buildings) | `zeroad validate`, `zeroad balance` |
 | Showcase map | `assets/dacian_civ/build_demo_map.py` | that script |

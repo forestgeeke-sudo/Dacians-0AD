@@ -10,6 +10,11 @@ def _vfs(a):
     return VFS(["mod", "public", *a.mods])
 
 
+def _dac(a):
+    """the game with the Dacian mod on top, unless --mods names others"""
+    a.mods = a.mods or [str(pathlib.Path(__file__).resolve().parents[2] / "mods/dacians")]; return _vfs(a)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="zeroad"); p.add_argument("--mods", type=lambda x: [m for m in x.split(",") if m], default=[], help="comma-separated extra mods (names or paths), lowest priority first"); s = p.add_subparsers(dest="c", required=True)
     c = s.add_parser("convert", help="modern 3D building -> mod files"); c.add_argument("source"); c.add_argument("name"); c.add_argument("--mod", required=True); c.add_argument("--template", help="e.g. structures/dac/house"); c.add_argument("--parent", default="template_structure_civic_house"); c.add_argument("--civ", default="gaia")
@@ -20,6 +25,7 @@ def main(argv=None):
     c = s.add_parser("skin", help="bind an original .blend mesh to a skeleton of the game (docs/PRODUCTION.md)"); c.add_argument("blend", nargs="+"); c.add_argument("--rig", required=True, help="COLLADA file that supplies the skeleton"); c.add_argument("--mod", required=True); c.add_argument("--group", required=True)
     c = s.add_parser("balance", help="compare a civilization with all shipped ones (docs/BALANCE.md)"); c.add_argument("civ"); c.add_argument("--out", help="write the comparison as Markdown")
     c = s.add_parser("scaffold-civ", help="labelled stand-in templates for everything a new civ still lacks"); c.add_argument("source"); c.add_argument("civ"); c.add_argument("mod"); c.add_argument("--config", help="JSON with exclude, names, actors, icons, add"); c.add_argument("--table", help="write a Markdown list of the stand-ins")
+    c = s.add_parser("actors", help="who wears what: the table of people with the chance of each combination"); c.add_argument("do", choices=["list"]); c.add_argument("name", nargs="*", help="only units whose name contains this"); c.add_argument("--all", action="store_true", help="multiply clothes with faces and hair")
     c = s.add_parser("validate", help="check a mod folder"); c.add_argument("mod"); c.add_argument("--json")
     c = s.add_parser("export-actor", help="game actor -> GLB"); c.add_argument("actor"); c.add_argument("out"); c.add_argument("--select", nargs="*", default=[]); c.add_argument("--anim", help="animation name or * (skinned actors)"); c.add_argument("--tex", type=int, default=1024)
     c = s.add_parser("deps", help="every file an actor needs, over all variants"); c.add_argument("actor")
@@ -44,6 +50,8 @@ def main(argv=None):
         from .balance import report; t = report(_vfs(a), a.civ); pathlib.Path(a.out).write_text(t, encoding="utf8") if a.out else print(t)
     elif a.c == "scaffold-civ":
         from .civ import scaffold; k = json.loads(pathlib.Path(a.config).read_text()) if a.config else {}; r = scaffold(_vfs(a), a.source, a.civ, a.mod, k.get("exclude", ()), a.table, k.get("names"), k.get("actors"), k.get("icons"), k.get("add")); print(f"{len(r)} stand-in templates")
+    elif a.c == "actors":
+        from .people import listing; print(listing(_dac(a), a.name, a.all))
     elif a.c == "validate":
         from .validate import validate; r = validate(a.mod, ("mod", "public", *a.mods)); [print("INFO ", x) for x in r["info"]]; [print("WARN ", x) for x in r["warnings"]]; [print("ERROR", x) for x in r["errors"]]; print(f"{len(r['errors'])} errors, {len(r['warnings'])} warnings")
         if a.json: pathlib.Path(a.json).write_text(json.dumps(r, indent=1))
