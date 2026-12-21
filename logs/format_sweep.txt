@@ -1,0 +1,11 @@
+pmd 4 True 4280
+pmp 7 True 150
+psa 0 True 1220
+skinned False  3986
+skinned True  294
+uvsets 1  2897
+uvsets 2  1370
+uvsets 3  13
+xml 0 True 149
+max verts 47121 | meshes whose stored winding is CCW-in-game-space: 3 of 4280
+failures: 0
