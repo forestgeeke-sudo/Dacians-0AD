@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """PMD (static/skinned mesh) and PSA (animation) codecs. Layout verified against
 source/graphics/ModelDef.cpp, SkeletonAnimDef.cpp and source/collada/PMDConvert.cpp (v0.28.0).
 

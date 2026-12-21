@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Test-only overlay mod: shows MAP (path without extension) as Atlas's start-up map, with a chosen camera. Atlas has no option to
 open a map from the command line and always loads maps/scenarios/_default.   make_overlay.py MAP OUT_MOD X Z"""
 import argparse, pathlib, shutil, sys

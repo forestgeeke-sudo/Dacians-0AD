@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """python -m zeroad <command>   (run from tools/, or with PYTHONPATH=tools)"""
 from __future__ import annotations
 import argparse, json, pathlib, sys

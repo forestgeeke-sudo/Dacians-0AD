@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Original Dacian house, built entirely by code.
 blender -b -P build_model.py -- [--detail game|high] [--out DIR]
 

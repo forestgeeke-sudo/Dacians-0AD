@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Run the installed 0 A.D. (Flatpak or native) with a private profile and, by default, on a
 # private virtual display. The user's real configuration, mods, saves and desktop are untouched.
 #

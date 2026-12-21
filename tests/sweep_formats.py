@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Round-trip every mesh, animation and map in the installed game. Usage: python tests/sweep_formats.py [mod ...]"""
 import sys, json, collections, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "tools"))

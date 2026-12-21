@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Static validation of a mod: references, schemas, meshes, textures, templates, build permissions, maps."""
 from __future__ import annotations
 import io, json, pathlib, tempfile

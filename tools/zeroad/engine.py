@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Calls into the installed game: official mesh converter, entity schema dump, isolated Atlas session. Never starts a match."""
 from __future__ import annotations
 import json, os, pathlib, shutil, subprocess, tempfile

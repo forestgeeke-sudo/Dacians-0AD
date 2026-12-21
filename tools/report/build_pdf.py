@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Markdown report -> PDF.  Needs `pip install markdown` and Chrome or Chromium.   build_pdf.py REPORT.md [OUT.pdf]"""
 import pathlib, re, shutil, subprocess, sys, tempfile
 import markdown

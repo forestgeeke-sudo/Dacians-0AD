@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """PMP terrain codec (version 7). Verified against CMapReader::UnpackTerrain / CMapWriter::PackTerrain.
 
 Arrays are exposed as [row z][column x] over the whole map; on disk tiles are grouped in 16x16 patches.

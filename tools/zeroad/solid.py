@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Ground-contact box of a building, used for obstruction and footprint sizes. numpy only (also imported inside Blender)."""
 import numpy as np
 _W = np.array([[i, j, 12 - i - j] for i in range(13) for j in range(13 - i)]) / 12

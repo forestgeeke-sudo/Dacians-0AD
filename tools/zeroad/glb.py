@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Small glTF 2.0 binary writer/reader plus actor -> GLB export.
 
 Axes: game (left-handed, Y up) -> glTF (right-handed, Y up) by negating Z; triangle winding is unchanged on disk

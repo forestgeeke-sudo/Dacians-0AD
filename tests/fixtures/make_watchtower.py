@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Deliberately awkward 'modern' input: dense mesh, 5 procedural materials, no UVs, centimetre units, off-centre, many objects.
 blender -b --factory-startup -P make_watchtower.py -- OUT.glb"""
 import bpy, sys, math, random

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Example external edit, made on Blender data only (no map-format knowledge needed). blender -b miletus.blend -P edit_miletus.py -- OUT.blend"""
 import bpy, sys, math
 import numpy as np

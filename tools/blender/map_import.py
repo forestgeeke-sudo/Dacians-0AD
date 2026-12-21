@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Unpacked map folder -> Blender scene.   blender -b -P map_import.py -- MAP_DIR OUT.blend [--glb DIR] [--px 4]
 Game (x, y, z) is shown at Blender (x, z, y). Entities are instances of one collection per template; custom properties hold the
 game identifiers. The terrain mesh keeps one vertex per height sample and one face per tile (face attribute `tex`)."""

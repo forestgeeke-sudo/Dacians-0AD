@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Scenario/skirmish XML. The tree is edited in place, so anything this tool does not understand
 (triggers, cinema paths, garrisons, turrets, unknown elements) survives a round trip untouched."""
 from __future__ import annotations

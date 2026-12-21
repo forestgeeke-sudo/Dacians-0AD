@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Index of everything Atlas can place (entities and bare actors), terrains, and cached GLB models.
 
 Cache key = hash of the exporter version and of every file the actor needs (mod + CRC or mtime), so installing, updating or
