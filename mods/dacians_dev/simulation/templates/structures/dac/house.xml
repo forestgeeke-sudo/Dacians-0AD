@@ -8,10 +8,11 @@
     <Civ>gaul</Civ>
     <GenericName>Dacian House</GenericName>
     <SpecificName>Dava</SpecificName>
+    <History>Timber house on a limestone footing, with a clay-plastered room and a shingle roof, after the terrace houses excavated at Sarmizegetusa Regia.</History>
     <Icon>structures/dac_house.png</Icon>
   </Identity>
   <Obstruction>
-    <Static width="11.5" depth="8.0"/>
+    <Static width="12.0" depth="8.0"/>
   </Obstruction>
   <StatusBars>
     <HeightOffset>10.2</HeightOffset>

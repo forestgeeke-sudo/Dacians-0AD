@@ -1,0 +1,41 @@
+{
+ "pmp_identical": false,
+ "xml_identical": false,
+ "heights_changed": 0,
+ "max_height_change_m": 0.0,
+ "tile_textures_changed": 0,
+ "priorities_changed": 36864,
+ "entities": [
+  1145,
+  1145
+ ],
+ "added": [],
+ "removed": [],
+ "moved": [],
+ "rotated": [],
+ "owner_changed": [],
+ "template_changed": [],
+ "settings_changed": [
+  "AISeed",
+  "AllyView",
+  "CircularMap",
+  "Keywords",
+  "LockTeams",
+  "Name",
+  "Nomad",
+  "PlayerData",
+  "Preview",
+  "RevealMap",
+  "Script",
+  "Seed",
+  "Size",
+  "mapType"
+ ],
+ "obstruction_groups_equal": false,
+ "environment_changed": [
+  "/Scenario/Environment/Fog/FogColor@b",
+  "/Scenario/Environment/Water/WaterBody/Color@g",
+  "/Scenario/Environment/Water/WaterBody/Color@r",
+  "/Scenario/Environment/Water/WaterBody/Tint@r"
+ ]
+}

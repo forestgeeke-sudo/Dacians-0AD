@@ -76,9 +76,11 @@ def validate(mod, base=("mod", "public"), schema=None):
                 if not by: warn.append(f"{n}: no unit template can build it")
         elif f.startswith("maps/") and f.endswith(".pmp"):
             try:
-                m = pmp.read_pmp(p.read_bytes()); known = {q.split("/")[-1][:-4] for q in v.list("art/terrains/", ".xml")}; err += [f"{f}: unknown terrain texture {t}" for t in m.textures if t and t not in known]; s = scenario.Scenario((mod / (f[:-4] + ".xml")).read_bytes()); tn = set(T.names()); E = s.entities(); L = m.size_m; ids = [e["uid"] for e in E]
+                m = pmp.read_pmp(p.read_bytes()); known = {q.split("/")[-1][:-4] for q in v.list("art/terrains/", ".xml")}; err += [f"{f}: unknown terrain texture {t}" for t in m.textures if t and t not in known]
+                if f.startswith("maps/random/"): info.append(f"{f}: {m.patches} patches (random-map terrain)"); continue
+                s = scenario.Scenario((mod / (f[:-4] + ".xml")).read_bytes()); tn = set(T.names()); E = s.entities(); L = m.size_m; ids = [e["uid"] for e in E]
                 if len(ids) != len(set(ids)): err.append(f"{f}: duplicate entity uid")
-                err += [f"{f}: unknown template {q}" for q in sorted({e["template"] for e in E if (e["template"][6:] if False else e["template"]) not in tn and not (e["template"].startswith("actor|") and v.exists("art/actors/" + e["template"][6:])) and "|" not in e["template"]})]; out = [e["uid"] for e in E if not (0 <= e["x"] <= L and 0 <= e["z"] <= L)]
+                err += [f"{f}: unknown template {q}" for q in sorted({e["template"] for e in E if e["template"] not in tn and not (e["template"].startswith("actor|") and v.exists("art/actors/" + e["template"][6:])) and "|" not in e["template"]})]; out = [e["uid"] for e in E if not (0 <= e["x"] <= L and 0 <= e["z"] <= L)]
                 if out: warn.append(f"{f}: {len(out)} entities outside the terrain")
                 info.append(f"{f}: {m.patches} patches, {len(m.textures)} terrain textures, {len(E)} entities")
             except Exception as x: err.append(f"{f}: {x!r}")

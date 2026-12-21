@@ -1,6 +1,6 @@
 """Drive Atlas on its own virtual display: open a map, take screenshots, optionally click/type. Never touches the real desktop.
 
-  atlas_session.py --display 101 --mods public,dacians_dev,view --mod dacians_dev=DIR --mod view=DIR  shot:OUT.png  [click:X,Y] [type:TEXT] [key:Return] [zoom:N] [wait:S] [win]
+  atlas_session.py --display 101 --mods public,dacians_dev,view --mod dacians_dev=DIR --mod view=DIR  shot:OUT.png  [click:X,Y] [move:X,Y] [type:TEXT] [key:Return] [zoom:N] [wait:S] [stable:S] [win]
 
 Actions run in order after the map has rendered. Uses Xvfb, ImageMagick `import`, libX11 and libXtst. Everything it starts is stopped at the end."""
 import argparse, ctypes, os, pathlib, signal, subprocess, sys, time, hashlib
@@ -49,6 +49,7 @@ try:
         k, _, v = act.partition(":")
         if k == "shot": shot(v)
         elif k == "wait": time.sleep(float(v))
+        elif k == "stable": time.sleep(float(v or 3)); print("stable", stable(60))
         elif k == "win": print(windows())
         elif k in ("click", "dbl"):
             x, y = map(int, v.split(",")); T.XTestFakeMotionEvent(d, -1, x, y, 0)
@@ -58,6 +59,10 @@ try:
             T.XTestFakeMotionEvent(d, -1, W // 2 + 150, Hh // 2, 0); X.XSync(d, 0); time.sleep(.4)
             for _ in range(abs(int(v))): b = 4 if int(v) > 0 else 5; T.XTestFakeButtonEvent(d, b, 1, 0); T.XTestFakeButtonEvent(d, b, 0, 0); X.XSync(d, 0); time.sleep(.15)
             time.sleep(2.5)
+        elif k == "move":
+            x, y = map(int, v.split(","))
+            for i in range(6): T.XTestFakeMotionEvent(d, -1, x - 5 + i, y, 0); X.XSync(d, 0); time.sleep(.15)
+            time.sleep(1.5)
         elif k == "key": focus(); key(X.XStringToKeysym(v.encode())); time.sleep(.3)
         elif k == "type":
             focus()

@@ -9,7 +9,7 @@ def _vfs(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="zeroad"); p.add_argument("--mods", nargs="*", default=[], help="extra mods (names or paths), lowest priority first"); s = p.add_subparsers(dest="c", required=True)
+    p = argparse.ArgumentParser(prog="zeroad"); p.add_argument("--mods", type=lambda x: [m for m in x.split(",") if m], default=[], help="comma-separated extra mods (names or paths), lowest priority first"); s = p.add_subparsers(dest="c", required=True)
     c = s.add_parser("convert", help="modern 3D building -> mod files"); c.add_argument("source"); c.add_argument("name"); c.add_argument("--mod", required=True); c.add_argument("--template", help="e.g. structures/dac/house"); c.add_argument("--parent", default="template_structure_civic_house"); c.add_argument("--civ", default="gaia")
     c.add_argument("--generic-name"); c.add_argument("--specific-name"); c.add_argument("--history"); c.add_argument("--group", default="structural"); c.add_argument("--actor-dir", default="structures"); c.add_argument("--material"); c.add_argument("--spec", help="specular texture for kept UVs"); c.add_argument("--prop", action="append", default=[], metavar="POINT=ACTOR"); c.add_argument("--destruction", default="small", choices=["", "small", "medium", "large"])
     c.add_argument("--buildable-by", action="append", default=[]); c.add_argument("--max-tris", type=int, default=8000); c.add_argument("--min-overlap", type=float, default=.93, help="reject simplification below this silhouette overlap (0-1)"); c.add_argument("--uv", default="auto", choices=["auto", "keep", "bake"]); c.add_argument("--tex", type=int, default=1024); c.add_argument("--ao", type=int, default=512); c.add_argument("--scale", type=float, default=1); c.add_argument("--fit", type=float, default=0); c.add_argument("--rotate", type=float, default=0); c.add_argument("--no-center", action="store_true")
@@ -22,6 +22,7 @@ def main(argv=None):
     c = s.add_parser("calibrate", help="compare the automatic footprint rule with shipped buildings"); c.add_argument("--out")
     c = s.add_parser("map-unpack", help="scenario -> editable folder"); c.add_argument("map", help="maps/scenarios/name (VFS) or a path without extension"); c.add_argument("out")
     c = s.add_parser("map-pack", help="editable folder -> .pmp/.xml"); c.add_argument("dir"); c.add_argument("out", help="path without extension")
+    c = s.add_parser("map-to-js", help="editable folder -> native random-map script"); c.add_argument("dir"); c.add_argument("mod"); c.add_argument("name"); c.add_argument("--label")
     c = s.add_parser("map-diff", help="semantic difference of two maps"); c.add_argument("a"); c.add_argument("b")
     c = s.add_parser("schema", help="dump the engine's entity schema"); c.add_argument("out")
     a = p.parse_args(argv)
@@ -45,6 +46,7 @@ def main(argv=None):
         from . import worldio
         if a.c == "map-unpack": worldio.unpack(_vfs(a), a.map, a.out)
         elif a.c == "map-pack": worldio.pack(a.dir, a.out)
+        elif a.c == "map-to-js": worldio.to_js(a.dir, a.mod, a.name, a.label)
         else: print(json.dumps(worldio.diff(_vfs(a), a.a, a.b), indent=1))
     elif a.c == "schema":
         from .engine import dump_schema; print(dump_schema(a.out))

@@ -1,0 +1,8 @@
+{
+ "settings": {
+  "Name": "Miletus (scripted copy)",
+  "Script": "miletus_script.js",
+  "Description": "A sandbox scenario for one player.",
+  "CircularMap": false
+ }
+}
