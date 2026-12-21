@@ -25,6 +25,8 @@ def main(argv=None):
     c = s.add_parser("skin", help="bind an original .blend mesh to a skeleton of the game (docs/PRODUCTION.md)"); c.add_argument("blend", nargs="+"); c.add_argument("--rig", required=True, help="COLLADA file that supplies the skeleton"); c.add_argument("--mod", required=True); c.add_argument("--group", required=True)
     c = s.add_parser("balance", help="compare a civilization with all shipped ones (docs/BALANCE.md)"); c.add_argument("civ"); c.add_argument("--out", help="write the comparison as Markdown")
     c = s.add_parser("scaffold-civ", help="labelled stand-in templates for everything a new civ still lacks"); c.add_argument("source"); c.add_argument("civ"); c.add_argument("mod"); c.add_argument("--config", help="JSON with exclude, names, actors, icons, add"); c.add_argument("--table", help="write a Markdown list of the stand-ins")
+    c = s.add_parser("preview", help="draw an actor, model or template from several sides under the game's rules (docs/PRODUCTION.md)"); c.add_argument("subject", nargs="+", help="e.g. house, structures/dac/house, units/dacians/infantry_falxman_c.xml, model.glb"); c.add_argument("--views", default="rts,front,three,back", help="of rts, front, three, back, side, right, top, close"); c.add_argument("--select", nargs="*", default=[], help="variant names to choose, e.g. walnut-tunic helmet"); c.add_argument("--looks", type=int, default=0, metavar="N", help="N random looks from one side instead")
+    c.add_argument("--anim", default="Idle"); c.add_argument("--clip", type=int, default=0, help="which file, when an animation has several"); c.add_argument("--at", type=float, default=0, help="moment of the animation, 0 to 1"); c.add_argument("--player", default="38,77,178", help="player colour R,G,B"); c.add_argument("--size", type=int, default=640, help="width of one view"); c.add_argument("--out"); c.add_argument("--watch", action="store_true", help="draw again whenever a source changes, on a local page"); c.add_argument("--engine", action="store_true", help="show it in the real engine (Atlas on a hidden screen) instead")
     c = s.add_parser("actors", help="who wears what: the table of people with the chance of each combination"); c.add_argument("do", choices=["list"]); c.add_argument("name", nargs="*", help="only units whose name contains this"); c.add_argument("--all", action="store_true", help="multiply clothes with faces and hair")
     c = s.add_parser("validate", help="check a mod folder"); c.add_argument("mod"); c.add_argument("--json")
     c = s.add_parser("export-actor", help="game actor -> GLB"); c.add_argument("actor"); c.add_argument("out"); c.add_argument("--select", nargs="*", default=[]); c.add_argument("--anim", help="animation name or * (skinned actors)"); c.add_argument("--tex", type=int, default=1024)
@@ -50,6 +52,8 @@ def main(argv=None):
         from .balance import report; t = report(_vfs(a), a.civ); pathlib.Path(a.out).write_text(t, encoding="utf8") if a.out else print(t)
     elif a.c == "scaffold-civ":
         from .civ import scaffold; k = json.loads(pathlib.Path(a.config).read_text()) if a.config else {}; r = scaffold(_vfs(a), a.source, a.civ, a.mod, k.get("exclude", ()), a.table, k.get("names"), k.get("actors"), k.get("icons"), k.get("add")); print(f"{len(r)} stand-in templates")
+    elif a.c == "preview":
+        from .preview import main; return main(a, lambda: _dac(a))
     elif a.c == "actors":
         from .people import listing; print(listing(_dac(a), a.name, a.all))
     elif a.c == "validate":

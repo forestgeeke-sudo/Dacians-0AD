@@ -5,22 +5,13 @@ blender -b -P render_glb.py -- OUT_DIR [--views rts,front,three] [--size 900] [-
 `rts` approximates the game's default camera: 35 degree pitch from the south-west, narrow FOV."""
 import bpy, sys, math, argparse, pathlib
 from mathutils import Vector
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from cycles_device import gpu   # noqa: E402
 a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("files", nargs="+"); a.add_argument("--views", default="rts")
 a.add_argument("--size", type=int, default=900); a.add_argument("--samples", type=int, default=48); a.add_argument("--frame", type=int); a.add_argument("--zoom", type=float, default=1.0)
 a.add_argument("--transparent", action="store_true"); a.add_argument("--ground", type=int, default=1); a.add_argument("--player", default="", help="R,G,B 0-255: preview player colour where an opaque base texture has alpha < 1")
 o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
 if o.transparent: o.ground = 0
 V = {"rts": (-45, 35), "front": (0, 4), "three": (-35, 14), "back": (145, 20), "side": (-90, 6), "right": (90, 6), "top": (0, 89), "close": (-25, 10)}
-def gpu():
-    p = bpy.context.preferences.addons["cycles"].preferences
-    for t in ("OPTIX", "CUDA"):
-        try:
-            p.compute_device_type = t; p.get_devices()
-            if any(d.type == t for d in p.devices):
-                for d in p.devices: d.use = d.type == t
-                return "GPU"
-        except Exception: pass
-    return "CPU"
 for f in o.files:
     if f.endswith(".blend"): bpy.ops.wm.open_mainfile(filepath=f)
     else:
