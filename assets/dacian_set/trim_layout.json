@@ -1,0 +1,21 @@
+{
+  "size": 2048,
+  "metres_per_u": 12.0,
+  "comment": "Shared trim sheet of the Dacian building set. Bands tile in U; pixel rows are measured from the top. rows = sub-strips; h = real height in metres of the whole band.",
+  "bands": {
+    "shingle": {"y0": 0,    "y1": 320,  "rows": 2, "h": 2.6, "note": "each row = 3 courses of split shingles"},
+    "tile":    {"y0": 320,  "y1": 512,  "rows": 1, "h": 1.5, "note": "3 courses of pan and cover tiles"},
+    "thatch":  {"y0": 512,  "y1": 704,  "rows": 1, "h": 1.6, "note": "one lapped reed layer"},
+    "ashlar":  {"y0": 704,  "y1": 1024, "rows": 4, "h": 2.0, "note": "limestone courses; row 1 has the beam sockets"},
+    "rubble":  {"y0": 1024, "y1": 1152, "rows": 1, "h": 0.9, "note": "roughly squared base stones"},
+    "brick":   {"y0": 1152, "y1": 1280, "rows": 1, "h": 0.9, "note": "poorly fired bricks, 6 courses"},
+    "daub":    {"y0": 1280, "y1": 1536, "rows": 1, "h": 2.6},
+    "log":     {"y0": 1536, "y1": 1728, "rows": 3, "h": 1.65},
+    "plank":   {"y0": 1728, "y1": 1856, "rows": 3, "h": 0.9}
+  },
+  "cells": {
+    "logend_a": [0, 1856, 128, 2048], "logend_b": [128, 1856, 256, 2048], "cloth": [256, 1856, 512, 2048], "shield": [512, 1856, 704, 2048],
+    "wattle": [704, 1856, 960, 2048], "clayfloor": [960, 1856, 1152, 2048], "pottery": [1152, 1856, 1280, 2048], "iron": [1280, 1856, 1344, 2048],
+    "dark": [1344, 1856, 1408, 2048], "rope": [1408, 1856, 1440, 2048], "disc": [1440, 1856, 1632, 2048], "door": [1632, 1856, 1824, 2048], "banner": [1824, 1856, 2048, 2048]
+  }
+}
