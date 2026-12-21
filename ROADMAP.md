@@ -6,7 +6,7 @@
 
 **Phase 3, in this order**
 1. Fix what the playtest finds. Tune numbers only from play, starting with the four questions in `docs/BALANCE.md`.
-2. ~~Stable, market, arsenal, dock, corral, outposts~~ done. Still borrowed: bolt-shooter crew, trader, ram, ships, field.
+2. ~~Stable, market, arsenal, dock, corral, outposts~~ done, with boats, trader and bolt-shooter crew. Still borrowed: ram (needs its own moving skeleton), field, catafalque.
 3. More construction and damage stages of our own.
 4. Asset Studio: an interface over `convert`, `batch`, `skin`, `validate`. What it should automate first is in the report, section 9.
 5. World Studio: an interface over `map-*`; a Carpathian map with terraces and conifer slopes.

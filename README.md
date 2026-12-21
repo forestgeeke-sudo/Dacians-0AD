@@ -2,7 +2,7 @@
 
 An original Dacian civilization for [0 A.D.](https://play0ad.com), and the tools that build it from modern 3D software.
 
-**State:** the Dacians can be selected, with original buildings, soldiers and heroes, and their own sounds and music. Ships and a few units still borrow from another civilization
+**State:** the Dacians can be selected, with original buildings, soldiers and heroes, and their own sounds and music. The battering ram and the field still borrow from another civilization
 ([stand-ins](docs/STANDINS.md)). **No match has been played yet**; gameplay is unverified.
 
 | I want to | Read |

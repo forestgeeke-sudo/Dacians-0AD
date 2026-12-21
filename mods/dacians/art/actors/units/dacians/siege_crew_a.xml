@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant file="biped/base_citizen_soldier.xml">
+      <mesh>skeletal/dac/dac_body.dae</mesh>
+      <props>
+        <prop actor="props/units/heads/dac_head.xml" attachpoint="head"/>
+        <prop actor="props/units/tools/siege_lever.xml" attachpoint="weapon_R"/>
+      </props>
+      <textures>
+        <texture file="skeletal/dac/dac_infantry_b.png" name="baseTex"/>
+        <texture file="skeletal/dac/dac_infantry_norm.png" name="normTex"/>
+        <texture file="skeletal/dac/dac_infantry_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/attack_ranged_oxybeles_01.xml"/>
+    <variant file="biped/death_infantry.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

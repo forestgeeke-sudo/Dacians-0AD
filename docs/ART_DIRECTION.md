@@ -124,6 +124,7 @@ Compared with `assets/dacian_set/buildings.py`.
 | **arsenal** | Dio 67.7 and 68.9: craftsmen from Rome, engines to be surrendered | The whole workshop, half-built bolt shooter and lifting tripod |
 | **outpost, sentry_tower** | watchtowers round Blidaru: limestone below, timber and clay above (p. 227) | Lighter, all timber or on fieldstone, because they cost only wood in the game |
 | **dock** | dugout boats in numbers on the Danube (Arrian, *Anabasis* 1.3) | Pier, boathouse, hoist and net rack |
+| **boats** (`ships.py`) | dugouts (Arrian) for the fishing boat | All plank boats, their sails, shields and the draco at the bow: no Dacian vessel is known, and their texts say so |
 
 **Next, if wanted:** tower and wall proportions. Their stone parts are higher than the evidence so that they read from the game camera.
 

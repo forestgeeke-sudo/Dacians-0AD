@@ -16,6 +16,6 @@
     <State>packed</State>
   </Pack>
   <VisualActor>
-    <Actor>units/athenians/siege_spear_packed.xml</Actor>
+    <Actor>units/dacians/siege_oxybeles_packed.xml</Actor>
   </VisualActor>
 </Entity>
