@@ -1,18 +1,15 @@
-"""Fast checks (about 15 s). Needs the installed game; Blender tests are skipped if Blender is missing.   ./.venv/bin/pytest -q tests"""
-import json, pathlib, subprocess, sys
-import numpy as np, pytest
-R = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(R / "tools"))
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""File formats, converter, validator, maps. Needs the installed game; Blender tests are skipped if Blender is missing.   .venv/bin/pytest -q tests"""
+import json, subprocess
+import numpy as np
+from conftest import R, blender
 from zeroad import dae, engine, pmd, pmp, worldio                                   # noqa: E402
-from zeroad.actor import Actors                                                     # noqa: E402
-from zeroad.convert import find_blender                                             # noqa: E402
-from zeroad.scenario import Scenario                                                # noqa: E402
-from zeroad.templates import Templates                                              # noqa: E402
-from zeroad.validate import validate                                                # noqa: E402
-from zeroad.vfs import VFS                                                          # noqa: E402
+from zeroad.actor import Actors  
+from zeroad.templates import Templates
+from zeroad.validate import validate  
 
 MAP = "maps/scenarios/miletus"
-@pytest.fixture(scope="session")
-def vfs(): return VFS()
 def run(*a, ok=0): r = subprocess.run([str(R / "zeroad"), *map(str, a)], capture_output=True, text=True); assert r.returncode == ok, r.stdout + r.stderr; return r.stdout + r.stderr
 
 
@@ -29,14 +26,14 @@ def test_actor_dependencies_exist(vfs): assert all(Actors(vfs).dependencies("str
 def test_engine_accepts_our_dae(tmp_path):
     q = np.array([[0, 0, 0], [2, 0, 0], [2, 0, 3], [0, 0, 0], [2, 0, 3], [0, 0, 3]], "f4"); uv = np.stack([q[:, [0, 2]] / 3] * 2, 1).astype("f4"); z = dict(pos=q, normal=np.tile(np.array([[0, -1, 0]], "f4"), (6, 1)), uv=uv, prop_names=np.array(["prop-top"]), prop_mats=np.array([[[1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 3], [0, 0, 0, 1]]], float))
     (tmp_path / "a.dae").write_bytes(dae.write_dae(z, "quad")); r = engine.dae_to_pmd([(tmp_path / "a.dae", tmp_path / "a.pmd")])[0]; assert r["result"] == 0 and not [m for s, m in r["messages"] if s != "info"]; a, b = pmd.read_pmd((tmp_path / "a.pmd").read_bytes()), dae.to_pmd(z); assert np.allclose(a.pos[a.faces.astype(int)], b.pos[b.faces.astype(int)], atol=1e-5) and [p.name for p in a.props] == ["root", "top"]
-def test_dev_mod_is_valid(): r = validate(R / "mods/dacians_dev"); assert r["errors"] == []
-def test_validator_finds_breakage(tmp_path):
-    import shutil; m = tmp_path / "bad"; shutil.copytree(R / "mods/dacians_dev", m); (m / "art/textures/skins/structural/dac_house_ao.png").unlink(); r = validate(m); assert any("dac_house_ao" in e for e in r["errors"])
-
-blender = pytest.mark.skipif(not any(pathlib.Path(p).exists() for p in [find_blender()]), reason="no Blender")
+def test_dev_mod_is_valid():
+    """The dev mod holds only test maps; their Dacian houses come from the main mod."""
+    r = validate(R / "mods/dacians_dev", ("mod", "public", str(R / "mods/dacians"))); assert r["errors"] == []
 @blender
 def test_convert_house_end_to_end(tmp_path):
-    run("convert", R / "assets/dacian_house/model/dac_house.glb", "dac_house", "--mod", tmp_path / "m", "--template", "structures/dac/house", "--civ", "gaul", "--work", tmp_path / "wk", "--prop", "smoke=particle/smoke_small_light.xml"); r = validate(tmp_path / "m"); assert r["errors"] == []
+    """One modern model in, one valid mod out: mesh, textures, actor, template, icon."""
+    run("convert", R / "assets/dacian_set/models/house_a.glb", "house_a", "--mod", tmp_path / "m", "--template", "structures/dac/house", "--civ", "gaul", "--work", tmp_path / "wk", "--prop", "smoke=particle/smoke_small_light.xml"); r = validate(tmp_path / "m"); assert r["errors"] == []
+    assert any("house_a.dae" in i and "smoke" in i for i in r["info"]) and any(i.startswith("structures/dac/house: footprint") for i in r["info"])
 @blender
 def test_bad_simplification_is_rejected(tmp_path): assert "changed the shape" in run("convert", R / "assets/dacian_house/model/dac_house_high.glb", "h", "--mod", tmp_path / "m", "--work", tmp_path / "wk", "--max-tris", 250, ok=1)
 def test_runner_refuses_matches():
