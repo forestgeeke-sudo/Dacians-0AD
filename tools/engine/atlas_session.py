@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Drive Atlas on its own virtual display: open a map, take screenshots, optionally click/type. Never touches the real desktop.
 
   atlas_session.py --display 101 --mods public,dacians_dev,view --mod dacians_dev=DIR --mod view=DIR  shot:OUT.png  [click:X,Y] [move:X,Y] [type:TEXT] [key:Return] [zoom:N] [wait:S] [stable:S] [win]

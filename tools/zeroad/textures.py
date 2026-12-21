@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Game DDS/PNG -> Pillow images. The engine's cached DDS files are stored bottom row first."""
 from __future__ import annotations
 import io, struct

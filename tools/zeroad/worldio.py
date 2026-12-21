@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Scenario <-> editable folder.
 
   original.pmp / original.xml   untouched source; everything not understood is taken from here when packing

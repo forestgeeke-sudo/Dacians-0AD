@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Small transparent PNG previews for many GLBs in one Blender process.   blender -b -P previews.py -- JOBS.json [--size 160]
 JOBS.json: [[input.glb, output.png], ...]. Existing outputs are skipped."""
 import bpy, sys, json, math, os

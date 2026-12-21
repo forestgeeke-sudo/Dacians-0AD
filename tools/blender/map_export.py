@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Edited Blender scene -> unpacked map folder (then `zeroad map-pack`).   blender -b MAP.blend -P map_export.py -- MAP_DIR
 Any instance empty with a `template` property is an entity; one without `uid` (or a duplicate made with Shift+D) becomes a new entity."""
 import bpy, sys, json, math, pathlib

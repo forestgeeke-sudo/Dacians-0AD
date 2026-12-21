@@ -1,12 +1,19 @@
-# Dacians for 0 A.D.: development toolkit
+# Dacians for 0 A.D.
 
-Tools and tests for making original [0 A.D.](https://play0ad.com) civilizations, starting with the Dacians, with modern 3D
-software. Phase 1 proves the pipelines; it is not a playable civilization yet.
+An original Dacian civilization for [0 A.D.](https://play0ad.com), and the tools that build it from modern 3D software.
 
-**Start here:** [PROJECT_STATUS.md](PROJECT_STATUS.md) · [HANDOFF.md](HANDOFF.md) · [ROADMAP.md](ROADMAP.md) ·
-Phase 1 report ([Markdown](reports/0AD_Phase_1_Technical_Report.md), [PDF](reports/0AD_Phase_1_Technical_Report.pdf))
+**State:** the Dacians can be selected, with original buildings, walls and a first original soldier. Other units still borrow from another civilization
+([stand-ins](docs/STANDINS.md)). **No match has been played yet**; gameplay is unverified.
 
-![Dacian houses in Atlas](docs/images/atlas_house_close.jpg)
+| I want to | Read |
+|---|---|
+| try it in the game | [docs/PLAYTEST.md](docs/PLAYTEST.md) |
+| know where the project stands | [PROJECT_STATUS.md](PROJECT_STATUS.md), [ROADMAP.md](ROADMAP.md), [HANDOFF.md](HANDOFF.md) |
+| make a building or unit | [docs/PRODUCTION.md](docs/PRODUCTION.md) |
+| know how it should look, and why | [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md), [docs/HISTORICAL_SOURCES.md](docs/HISTORICAL_SOURCES.md) |
+| understand the engine's formats | [docs/FINDINGS.md](docs/FINDINGS.md), [docs/GPU_RENDERING.md](docs/GPU_RENDERING.md) |
+| reuse something | [LICENSE.md](LICENSE.md), [CREDITS.md](CREDITS.md) |
+| read about Phase 1 | report as [Markdown](reports/0AD_Phase_1_Technical_Report.md) or [PDF](reports/0AD_Phase_1_Technical_Report.pdf) |
 
 ## Install
 
@@ -14,9 +21,9 @@ Needs: 0 A.D. **0.28.0** (Flatpak `com.play0ad.zeroad` or native), Python 3.11+,
 5.3.1), Git LFS. For Atlas checks without a visible window: Xvfb, ImageMagick, libX11, libXtst, rsync (Linux only).
 
 ```bash
-git lfs install && git clone -b phase-1-infrastructure https://github.com/forestgeeke-sudo/Dacians-0AD && cd Dacians-0AD
+git lfs install && git clone -b phase-2-civilization https://github.com/forestgeeke-sudo/Dacians-0AD && cd Dacians-0AD
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/pytest -q tests          # about 15 s
+.venv/bin/pytest -q tests          # about 40 s
 ```
 
 Settings, only if detection fails: `BLENDER=/path/to/blender`, `ZEROAD_DATA=/path/to/data` (folder containing `mods/`),
@@ -25,7 +32,8 @@ Settings, only if detection fails: `BLENDER=/path/to/blender`, `ZEROAD_DATA=/pat
 ## Use
 
 ```bash
-examples/build_dacian_house.sh                                   # everything for the house, from code to validated mod
+examples/build_dacian_set.sh                                     # buildings and infantry pieces, from code to validated mod
+./zeroad batch assets/dacian_set/set.json --only house           # only one building
 
 # modern model -> game files (add --prop, --footprint, --max-tris ... see ./zeroad convert -h)
 ./zeroad convert model.glb my_house --mod mods/my_mod --template structures/dac/my_house --civ gaul
@@ -53,9 +61,15 @@ blender -b map.blend -P tools/blender/map_export.py -- W
 | `zeroad`, `tools/zeroad/` | command line and Python library (file formats, converter, validator, catalog, maps) |
 | `tools/blender/` | headless Blender scripts |
 | `tools/engine/` | isolated game/Atlas runner, engine converter bridge |
-| `assets/dacian_house/` | original source: texture and model code, `.blend`, `.glb`, textures |
-| `mods/dacians_dev/` | development mod (house, test scenario, test random map) |
+| `mods/dacians/` | **the mod**; mostly generated, see [docs/PRODUCTION.md](docs/PRODUCTION.md) |
+| `assets/dacian_set/`, `assets/dacian_infantry/`, `assets/dacian_civ/` | masters: buildings, soldiers, civilization files and showcase map |
+| `assets/dacian_house/` | Phase 1 house, superseded |
+| `mods/dacians_dev/` | two test maps for the map tools |
+| `examples/` | rebuild script, example map edit |
 | `catalog/sample/` | 60-entry sample of the asset catalog |
 | `tests/`, `logs/`, `docs/`, `reports/` | tests, evidence, documentation, reports |
 
-Licences and credits: [docs/LICENSING.md](docs/LICENSING.md).
+## Licence
+
+Code, tools and gameplay templates: **GPL-2.0-or-later**. Artwork, models and textures: **CC BY-SA 3.0**. Parts come from 0 A.D. by Wildfire Games and keep
+their credit: [LICENSE.md](LICENSE.md), [CREDITS.md](CREDITS.md). This project is not affiliated with Wildfire Games.

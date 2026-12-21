@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Overview renders of an imported map.   blender -b MAP.blend -P render_map.py -- OUT_PREFIX [--at X,Z] [--dist 60] [--size 1600] [--samples 32]
 Writes OUT_top.png (north up) and OUT_rts.png (game-like camera aimed at --at)."""
 import bpy, sys, math, argparse

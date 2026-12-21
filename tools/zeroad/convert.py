@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """One command: modern 3D building -> 0 A.D. mod files (mesh, textures, actor, entity template, icon)."""
 from __future__ import annotations
 import json, os, pathlib, shutil, subprocess

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Actor XML -> resolved object tree. Follows CObjectBase::Load / BuildVariation (v0.28.0).
 
 Difference from the engine: when no selection matches, the engine picks a variant at random by

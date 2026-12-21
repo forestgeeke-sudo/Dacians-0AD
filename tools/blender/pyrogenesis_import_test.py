@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Runs the community Pyrogenesis Actor Importer headlessly on source actors; writes GLB + JSON statistics per actor.
 blender-4.5 -b --factory-startup -P pyrogenesis_import_test.py -- ADDON_PARENT_DIR ART_DIR OUT_DIR actor.xml ..."""
 import bpy, sys, json, time, pathlib, importlib, traceback

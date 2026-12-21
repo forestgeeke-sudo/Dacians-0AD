@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Minimal COLLADA 1.4 writer for static 0 A.D. meshes, plus helpers for the neutral geometry of prepare_asset.py.
 Replaces Blender's exporter, which was removed in Blender 5. Only what the engine's converter reads is written."""
 from __future__ import annotations

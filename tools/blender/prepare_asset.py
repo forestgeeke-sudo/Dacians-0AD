@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Stage 1 of the converter: any modern model -> neutral geometry (.npz) + game textures (.png). Works in Blender 4.5 and 5.x.
 blender -b -P prepare_asset.py -- SOURCE OUT_DIR NAME [options]      (normally called by `python -m zeroad convert`)
 """

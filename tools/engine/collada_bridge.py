@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Runs the engine's own COLLADA converter (libCollada) outside the game. Started by zeroad.engine inside the game's runtime.
 argv: LIB SKELETONS_XML_OR_- IN.dae OUT.pmd|OUT.psa [IN OUT ...]   Prints one JSON line per file."""
 import ctypes, json, sys

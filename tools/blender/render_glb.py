@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Render GLB (or .blend) files from standard views, headless.
 blender -b -P render_glb.py -- OUT_DIR [--views rts,front,three] [--size 900] [--samples 48] [--frame N] FILE...
 `rts` approximates the game's default camera: 35 degree pitch from the south-west, narrow FOV."""

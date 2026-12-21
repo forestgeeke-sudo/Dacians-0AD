@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Read-only view of the game's layered mod file system (zip archives and loose folders).
 
 Later mounts win, as in the engine. Packed mods store compiled files next to the source name:

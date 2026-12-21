@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Entity template inheritance, following CParamNode::ApplyLayer and CTemplateLoader (v0.28.0)."""
 from __future__ import annotations
 import copy

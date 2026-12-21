@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Original procedural trim sheet for the Dacian house. No photographic or third-party input.
 python build_textures.py [out_dir]  ->  base (alpha = 0 where player colour shows), normal (alpha = height), spec
 """
