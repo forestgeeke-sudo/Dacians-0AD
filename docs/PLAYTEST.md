@@ -1,0 +1,80 @@
+# First playtest
+
+For a person with 0 A.D. **0.28.0** from Flatpak on Linux.
+
+> **Nobody has played this yet.** No match has been run, by people or by AI. The files pass our checks and the buildings and soldiers show correctly in the scenario editor, but
+> whether the civilization *plays* properly is unverified. That is what you are testing. Many units still borrow another civilization's look and statistics ([list](STANDINS.md)).
+
+## 1. Install
+
+Close the game. In a terminal, in the project folder:
+
+```bash
+git lfs pull                                                  # fetches the showcase map
+MODS=~/.var/app/com.play0ad.zeroad/data/0ad/mods
+mkdir -p "$MODS" && cp -rT mods/dacians "$MODS/dacians"
+```
+Use a copy, not a link: the Flatpak game cannot follow links to other folders. No project folder yet? See *Install* in the [README](../README.md).
+
+## 2. Switch it on
+
+1. Start 0 A.D. and open **Settings > Mod Selection**.
+2. In the list of available mods choose **Dacians (development)** and press **Enable**.
+3. For the first test, disable other gameplay mods, so that any problem is ours.
+4. Press **Save and Restart**.
+
+If it is missing or greyed out, check that `mod.json` is directly inside `mods/dacians` and that the game is 0.28.0.
+
+## 3. Look before you play (5 minutes)
+
+- **Learn to Play > Structure Tree**, choose *Dacians*: do all buildings and units have a picture and a name?
+- **Scenario Editor > File > Open > `dacians_showcase`**: every original building and soldier on one map.
+
+## 4. First match (20-30 minutes)
+
+1. **Single-player > Matches**. Map type *Random*, map *Mainland*, size *Tiny* or *Small*, two players.
+2. Your civilization: **Dacians**. Opponent: *Petra Bot*, difficulty **Sandbox** (it does not attack).
+3. Tick the cheats option if you want to skip waiting; say so in your notes.
+4. Play a normal opening: gather, build houses, train soldiers, advance a phase, build walls, attack something.
+
+A second match as another civilization against a Dacian bot shows whether the computer player can use them.
+
+## 5. What to look at
+
+**Start**
+- [ ] The match starts without red error text
+- [ ] Civic centre, workers, foot soldiers and a rider appear, and all can be selected and moved
+
+**Economy and building**
+- [ ] Workers gather all four resources and deliver them at the storehouse and farmstead
+- [ ] Workers can build every building in their list; foundations have the right size and nobody gets stuck
+- [ ] Smoke, player colour, damage and collapse look right; nothing floats or sinks on a slope
+- [ ] Advancing to the next phase works
+
+**Defence**
+- [ ] Walls join without gaps, soldiers can stand on them, and they stand *on* the walkway
+- [ ] The gate opens, closes, locks and lets units through
+- [ ] Towers shoot, and soldiers can enter and leave
+
+**Soldiers**
+- [ ] Swordsman, spearman, javelin thrower and slinger walk, fight, gather, build and die naturally
+- [ ] Weapons and shields stay in the hands; cloak and tunic do not tear
+- [ ] Common, advanced and elite ranks are easy to tell apart
+
+**Feel**
+- [ ] At normal distance you can tell the buildings apart, and Dacians from Gauls
+- [ ] Nothing seems far too strong, weak, cheap or slow (only an impression at this stage)
+- [ ] The game stays smooth with many Dacian buildings on screen
+
+## 6. Report
+
+Write down what you did, what you expected and what happened. Useful extras:
+
+- **Screenshots:** F2
+- **Log:** `~/.var/app/com.play0ad.zeroad/.local/state/0ad/log/mainlog.html` and `interestinglog.html`. Copy them before you start the game again
+- Project version: `git log -1 --oneline`
+
+## 7. Update or remove
+
+Update: `git pull`, delete the installed `dacians` folder, repeat step 1. Remove: disable it in *Mod Selection*, then delete that folder.
+Saved games and replays made with the mod need the same version of it.
