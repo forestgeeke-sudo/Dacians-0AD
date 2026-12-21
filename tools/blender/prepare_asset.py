@@ -47,22 +47,10 @@ sc = o.scale * (o.fit / max(np.ptp(P[:, 0]), np.ptp(P[:, 1])) if o.fit else 1); 
 me.transform(M); props = [(n, M @ w) for n, w in props]; step("import", parts=len(new), tris=sum(len(p.vertices) - 2 for p in me.polygons), scale=sc, materials=len([m for m in me.materials if m]))
 
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from zeroad.solid import solid_box as _solid
 def solid_box(me):
-    """Ground-contact box: cells crossed by geometry 0.3-1.6 m above ground, largest connected blob, robust to small loose items."""
-    me.calc_loop_triangles(); v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3); t = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get("vertices", t); t = v[t.reshape(-1, 3)]
-    t = t[(t[:, :, 2].max(1) > .3) & (t[:, :, 2].min(1) < 1.6)]
-    if not len(t): return None
-    pts = np.concatenate([(t * w[:, None][None]).sum(1) for w in np.array([[i, j, 12 - i - j] for i in range(13) for j in range(13 - i)]) / 12]); pts = pts[(pts[:, 2] > .3) & (pts[:, 2] < 1.6)]
-    if not len(pts): return None
-    c = .25; q = np.floor(pts[:, :2] / c).astype(int); lo = q.min(0); g = np.zeros(q.max(0) - lo + 3, bool); g[tuple((q - lo + 1).T)] = True
-    for _ in range(2): g |= np.roll(g, 1, 0) | np.roll(g, -1, 0) | np.roll(g, 1, 1) | np.roll(g, -1, 1)      # close small gaps
-    lab = np.arange(g.size).reshape(g.shape) * g
-    for _ in range(4 * max(g.shape)):
-        n = np.maximum.reduce([lab, np.roll(lab, 1, 0), np.roll(lab, -1, 0), np.roll(lab, 1, 1), np.roll(lab, -1, 1)]) * g
-        if (n == lab).all(): break
-        lab = n
-    ids, cn = np.unique(lab[lab > 0], return_counts=True); i = np.argwhere(lab == ids[cn.argmax()]); a_, b_ = (i.min(0) + lo - 1 + 2) * c, (i.max(0) + lo - 1 - 1) * c
-    return [float(x) for x in (*a_, *b_)]
+    me.calc_loop_triangles(); v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", v); t = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get("vertices", t); return _solid(v.reshape(-1, 3)[t.reshape(-1, 3)])
 def bounds(me): v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3); return v.min(0), v.max(0)
 box = solid_box(me)
 if box and not o.no_center:                                                # static obstructions and footprints are always centred on the entity

@@ -1,0 +1,12079 @@
+{
+"summary": {
+"predicted": {
+"buildings": 482,
+"median_ratio": 1.0,
+"within_10pct": 0.59,
+"within_20pct": 0.78,
+"p5": 0.48,
+"p95": 1.33
+},
+"predicted_fp": {
+"buildings": 482,
+"median_ratio": 0.967,
+"within_10pct": 0.59,
+"within_20pct": 0.8,
+"p5": 0.57,
+"p95": 1.3
+},
+"shipped_footprint_minus_obstruction_m": {
+"median": 2.0,
+"p10": 1.0,
+"p90": 5.0
+},
+"shipped_footprint_height_over_model_top": 0.75,
+"errors": 0
+},
+"rows": [
+{
+"id": "structures/athen/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+28.0,
+16.5
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+29.5,
+18.5
+],
+"height": 12.0,
+"top": 10.2,
+"centre": [
+-1.0,
+4.75
+]
+},
+{
+"id": "structures/athen/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+20.0,
+21.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+21.5,
+22.5
+],
+"height": 12.0,
+"top": 12.6,
+"centre": [
+0.0,
+0.75
+]
+},
+{
+"id": "structures/athen/civil_centre",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+29.5,
+10.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+31.0,
+12.0
+],
+"height": 8.0,
+"top": 13.4,
+"centre": [
+-1.25,
+9.25
+]
+},
+{
+"id": "structures/athen/corral",
+"obstruction": [
+16.0,
+15.0
+],
+"predicted": [
+16.0,
+14.5
+],
+"footprint": [
+18.0,
+17.0
+],
+"predicted_fp": [
+17.0,
+16.0
+],
+"height": 5.0,
+"top": 8.4,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/athen/defense_tower",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+5.5,
+6.5
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+7.5,
+8.5
+],
+"height": 15.0,
+"top": 20.9,
+"centre": [
+0.0,
+-0.5
+]
+},
+{
+"id": "structures/athen/dock",
+"obstruction": [
+22.0,
+26.0
+],
+"predicted": [
+22.0,
+32.5
+],
+"footprint": [
+26.0,
+30.0
+],
+"predicted_fp": [
+24.0,
+34.5
+],
+"height": 8.0,
+"top": 11.7,
+"centre": [
+0.0,
+1.75
+]
+},
+{
+"id": "structures/athen/farmstead",
+"obstruction": [
+16.0,
+11.0
+],
+"predicted": [
+16.0,
+12.0
+],
+"footprint": [
+18.0,
+13.0
+],
+"predicted_fp": [
+17.5,
+13.5
+],
+"height": 8.0,
+"top": 7.8,
+"centre": [
+0.88,
+-0.38
+]
+},
+{
+"id": "structures/athen/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/athen/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+9.0,
+9.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+11.0,
+11.0
+],
+"height": 12.0,
+"top": 9.7,
+"centre": [
+4.62,
+5.0
+]
+},
+{
+"id": "structures/athen/fortress",
+"obstruction": [
+24.0,
+26.0
+],
+"predicted": [
+24.0,
+22.0
+],
+"footprint": [
+26.0,
+28.0
+],
+"predicted_fp": [
+26.0,
+23.5
+],
+"height": 8.0,
+"top": 20.5,
+"centre": [
+0.0,
+-0.62
+]
+},
+{
+"id": "structures/athen/gymnasium",
+"obstruction": [
+28.0,
+28.0
+],
+"predicted": [
+27.0,
+31.5
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+29.0,
+33.0
+],
+"height": 8.0,
+"top": 13.3,
+"centre": [
+0.12,
+-3.0
+]
+},
+{
+"id": "structures/athen/house",
+"obstruction": [
+14.0,
+14.0
+],
+"predicted": [
+16.5,
+13.5
+],
+"footprint": [
+16.0,
+16.0
+],
+"predicted_fp": [
+17.5,
+15.0
+],
+"height": 5.0,
+"top": 9.6,
+"centre": [
+0.25,
+0.25
+]
+},
+{
+"id": "structures/athen/market",
+"obstruction": [
+30.0,
+26.0
+],
+"predicted": [
+11.0,
+14.0
+],
+"footprint": [
+33.0,
+29.0
+],
+"predicted_fp": [
+13.0,
+16.0
+],
+"height": 8.0,
+"top": 6.6,
+"centre": [
+-7.12,
+6.25
+]
+},
+{
+"id": "structures/athen/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/athen/range",
+"obstruction": [
+26.0,
+24.0
+],
+"predicted": [
+25.0,
+23.5
+],
+"footprint": [
+27.0,
+25.0
+],
+"predicted_fp": [
+27.0,
+25.0
+],
+"height": 12.0,
+"top": 13.0,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/athen/royal_stoa",
+"obstruction": [
+28.0,
+20.0
+],
+"predicted": [
+26.5,
+11.0
+],
+"footprint": [
+29.0,
+21.0
+],
+"predicted_fp": [
+28.5,
+13.0
+],
+"height": 10.0,
+"top": 13.3,
+"centre": [
+0.0,
+4.0
+]
+},
+{
+"id": "structures/athen/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+5.5,
+5.5
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+7.5,
+7.5
+],
+"height": 9.0,
+"top": 13.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/athen/stable",
+"obstruction": [
+23.0,
+23.0
+],
+"predicted": [
+22.0,
+21.5
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+24.0,
+23.0
+],
+"height": 12.0,
+"top": 11.3,
+"centre": [
+0.62,
+-0.25
+]
+},
+{
+"id": "structures/athen/storehouse",
+"obstruction": [
+13.0,
+14.0
+],
+"predicted": [
+14.0,
+15.0
+],
+"footprint": [
+15.0,
+16.0
+],
+"predicted_fp": [
+16.0,
+16.0
+],
+"height": 8.0,
+"top": 12.0,
+"centre": [
+0.75,
+0.25
+]
+},
+{
+"id": "structures/athen/temple",
+"obstruction": [
+17.5,
+27.0
+],
+"predicted": [
+16.5,
+24.0
+],
+"footprint": [
+19.0,
+28.0
+],
+"predicted_fp": [
+18.0,
+25.0
+],
+"height": 12.0,
+"top": 17.8,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/athen/tower_artillery",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+6.5,
+7.0
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+8.5,
+8.5
+],
+"height": 15.0,
+"top": 22.3,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/athen/tower_bolt",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+7.0,
+7.5
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.5,
+8.5
+],
+"height": 15.0,
+"top": 22.9,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/athen/wall_long",
+"obstruction": [
+36.0,
+5.0
+],
+"predicted": [
+36.0,
+5.5
+],
+"footprint": [
+37.0,
+6.0
+],
+"predicted_fp": [
+37.5,
+6.5
+],
+"height": 9.0,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/athen/wall_medium",
+"obstruction": [
+24.0,
+5.0
+],
+"predicted": [
+24.0,
+5.5
+],
+"footprint": [
+25.0,
+6.0
+],
+"predicted_fp": [
+25.0,
+6.5
+],
+"height": 12.5,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/athen/wall_short",
+"obstruction": [
+12.0,
+5.0
+],
+"predicted": [
+12.0,
+5.5
+],
+"footprint": [
+13.0,
+6.0
+],
+"predicted_fp": [
+13.5,
+6.5
+],
+"height": 12.5,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/athen/wall_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+7.0,
+7.0
+],
+"footprint": [
+8.0,
+8.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 19.0,
+"top": 19.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/athen/wonder",
+"obstruction": [
+27.0,
+57.0
+],
+"predicted": [
+25.5,
+55.5
+],
+"footprint": [
+28.0,
+58.0
+],
+"predicted_fp": [
+26.5,
+56.5
+],
+"height": 12.0,
+"top": 23.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/bench",
+"obstruction": [
+1.5,
+4.0
+],
+"predicted": [
+1.0,
+3.5
+],
+"footprint": [
+1.5,
+4.25
+],
+"predicted_fp": [
+2.0,
+4.5
+],
+"height": 4.0,
+"top": 1.1,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/brit/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+28.5,
+32.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+30.0,
+33.0
+],
+"height": 12.0,
+"top": 15.7,
+"centre": [
+-0.25,
+0.12
+]
+},
+{
+"id": "structures/brit/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+22.5,
+22.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+24.5,
+23.0
+],
+"height": 5.0,
+"top": 13.2,
+"centre": [
+0.25,
+0.88
+]
+},
+{
+"id": "structures/brit/corral",
+"obstruction": [
+10.0,
+19.0
+],
+"predicted": [
+10.0,
+19.5
+],
+"footprint": [
+12.0,
+21.0
+],
+"predicted_fp": [
+11.0,
+20.5
+],
+"height": 5.0,
+"top": 7.5,
+"centre": [
+-0.12,
+0.25
+]
+},
+{
+"id": "structures/brit/dock",
+"obstruction": [
+10.0,
+22.0
+],
+"predicted": [
+12.0,
+23.0
+],
+"footprint": [
+12.0,
+24.0
+],
+"predicted_fp": [
+13.5,
+24.5
+],
+"height": 8.0,
+"top": 11.2,
+"centre": [
+-0.12,
+-0.25
+]
+},
+{
+"id": "structures/brit/farmstead",
+"obstruction": [
+10.0,
+10.0
+],
+"predicted": [
+9.0,
+11.0
+],
+"footprint": [
+12.0,
+12.0
+],
+"predicted_fp": [
+11.0,
+12.5
+],
+"height": 8.0,
+"top": 9.6,
+"centre": [
+0.25,
+-0.38
+]
+},
+{
+"id": "structures/brit/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/brit/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+19.0,
+18.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+20.5,
+20.0
+],
+"height": 12.0,
+"top": 12.5,
+"centre": [
+-0.12,
+-0.12
+]
+},
+{
+"id": "structures/brit/kennel",
+"obstruction": [
+7.5,
+6.75
+],
+"predicted": [
+6.0,
+5.0
+],
+"footprint": [
+8.0,
+7.0
+],
+"predicted_fp": [
+7.5,
+6.5
+],
+"height": 5.0,
+"top": 6.7,
+"centre": [
+-0.25,
+0.0
+]
+},
+{
+"id": "structures/brit/market",
+"obstruction": [
+25.0,
+23.0
+],
+"predicted": [
+20.5,
+20.0
+],
+"footprint": [
+26.0,
+24.0
+],
+"predicted_fp": [
+22.5,
+22.0
+],
+"height": 8.0,
+"top": 11.5,
+"centre": [
+0.25,
+0.12
+]
+},
+{
+"id": "structures/brit/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/brit/range",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+20.5,
+18.5
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+22.5,
+20.0
+],
+"height": 12.0,
+"top": 11.4,
+"centre": [
+0.5,
+-0.5
+]
+},
+{
+"id": "structures/brit/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+4.5,
+4.5
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+6.5,
+6.5
+],
+"height": 9.0,
+"top": 15.6,
+"centre": [
+1.5,
+-2.0
+]
+},
+{
+"id": "structures/brit/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+21.0,
+19.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+22.5,
+20.5
+],
+"height": 12.0,
+"top": 12.1,
+"centre": [
+0.38,
+-0.75
+]
+},
+{
+"id": "structures/brit/storehouse",
+"obstruction": [
+16.0,
+16.0
+],
+"predicted": [
+14.0,
+15.0
+],
+"footprint": [
+18.0,
+18.0
+],
+"predicted_fp": [
+15.5,
+17.0
+],
+"height": 8.0,
+"top": 12.1,
+"centre": [
+-0.75,
+-0.12
+]
+},
+{
+"id": "structures/brit/temple",
+"obstruction": [
+22.5,
+22.5
+],
+"predicted": [
+20.0,
+21.0
+],
+"footprint": [
+24.5,
+24.5
+],
+"predicted_fp": [
+22.0,
+22.5
+],
+"height": 8.0,
+"top": 15.8,
+"centre": [
+-0.38,
+-0.75
+]
+},
+{
+"id": "structures/brit/wall_long",
+"obstruction": [
+36.0,
+6.0
+],
+"predicted": [
+37.0,
+9.0
+],
+"footprint": [
+37.0,
+7.0
+],
+"predicted_fp": [
+38.0,
+10.5
+],
+"height": 10.3,
+"top": 12.7,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/brit/wall_medium",
+"obstruction": [
+24.0,
+6.0
+],
+"predicted": [
+24.5,
+8.5
+],
+"footprint": [
+25.0,
+7.0
+],
+"predicted_fp": [
+25.5,
+10.5
+],
+"height": 10.3,
+"top": 12.7,
+"centre": [
+-0.25,
+0.0
+]
+},
+{
+"id": "structures/brit/wall_short",
+"obstruction": [
+12.0,
+6.0
+],
+"predicted": [
+13.0,
+8.5
+],
+"footprint": [
+13.0,
+7.0
+],
+"predicted_fp": [
+14.0,
+10.5
+],
+"height": 10.3,
+"top": 12.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/brit/wall_tower",
+"obstruction": [
+10.0,
+9.0
+],
+"predicted": [
+11.0,
+11.0
+],
+"footprint": [
+11.0,
+10.0
+],
+"predicted_fp": [
+12.0,
+12.0
+],
+"height": 20.0,
+"top": 20.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/apartment",
+"obstruction": [
+13.0,
+13.0
+],
+"predicted": [
+12.0,
+12.0
+],
+"footprint": [
+15.0,
+15.0
+],
+"predicted_fp": [
+14.0,
+14.0
+],
+"height": 5.0,
+"top": 13.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+26.5,
+28.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+28.5,
+29.5
+],
+"height": 12.0,
+"top": 10.3,
+"centre": [
+-0.75,
+-0.62
+]
+},
+{
+"id": "structures/cart/barracks",
+"obstruction": [
+22.0,
+23.0
+],
+"predicted": [
+22.0,
+21.5
+],
+"footprint": [
+24.0,
+25.0
+],
+"predicted_fp": [
+22.5,
+22.5
+],
+"height": 15.0,
+"top": 12.7,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/cart/civil_centre",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+22.0,
+19.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+24.0,
+21.0
+],
+"height": 8.0,
+"top": 15.2,
+"centre": [
+0.0,
+5.0
+]
+},
+{
+"id": "structures/cart/corral",
+"obstruction": [
+16.0,
+14.5
+],
+"predicted": [
+16.0,
+14.0
+],
+"footprint": [
+18.0,
+16.5
+],
+"predicted_fp": [
+17.0,
+15.5
+],
+"height": 5.0,
+"top": 6.8,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/cart/defense_tower",
+"obstruction": [
+9.0,
+9.0
+],
+"predicted": [
+8.5,
+6.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+10.0,
+7.5
+],
+"height": 18.0,
+"top": 20.9,
+"centre": [
+0.5,
+-0.12
+]
+},
+{
+"id": "structures/cart/dock",
+"obstruction": [
+30.0,
+19.0
+],
+"predicted": [
+33.0,
+22.0
+],
+"footprint": [
+34.0,
+23.0
+],
+"predicted_fp": [
+34.0,
+23.0
+],
+"height": 8.0,
+"top": 10.8,
+"centre": [
+-0.12,
+0.25
+]
+},
+{
+"id": "structures/cart/elephant_stable",
+"obstruction": [
+29.0,
+27.0
+],
+"predicted": [
+29.5,
+26.0
+],
+"footprint": [
+31.0,
+29.0
+],
+"predicted_fp": [
+31.0,
+27.0
+],
+"height": 8.0,
+"top": 11.8,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/cart/embassy",
+"obstruction": [
+28.0,
+28.0
+],
+"predicted": [
+25.5,
+25.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+26.5,
+26.5
+],
+"height": 15.0,
+"top": 14.2,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/embassy_celtic",
+"obstruction": [
+15.0,
+12.0
+],
+"predicted": [
+15.0,
+12.0
+],
+"footprint": [
+16.0,
+13.0
+],
+"predicted_fp": [
+16.5,
+13.0
+],
+"height": 11.0,
+"top": 11.2,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/cart/embassy_iberian",
+"obstruction": [
+16.0,
+16.0
+],
+"predicted": [
+14.0,
+13.5
+],
+"footprint": [
+16.0,
+16.0
+],
+"predicted_fp": [
+15.0,
+14.5
+],
+"height": 12.0,
+"top": 8.9,
+"centre": [
+-0.12,
+-0.25
+]
+},
+{
+"id": "structures/cart/embassy_italic",
+"obstruction": [
+11.0,
+14.0
+],
+"predicted": [
+11.0,
+14.0
+],
+"footprint": [
+13.0,
+15.5
+],
+"predicted_fp": [
+12.5,
+15.5
+],
+"height": 12.0,
+"top": 10.3,
+"centre": [
+-0.12,
+-0.25
+]
+},
+{
+"id": "structures/cart/farmstead",
+"obstruction": [
+15.0,
+17.0
+],
+"predicted": [
+17.5,
+16.0
+],
+"footprint": [
+17.0,
+19.0
+],
+"predicted_fp": [
+19.0,
+18.0
+],
+"height": 8.0,
+"top": 11.6,
+"centre": [
+0.25,
+-0.5
+]
+},
+{
+"id": "structures/cart/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/cart/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+20.0,
+19.5
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+21.5,
+21.0
+],
+"height": 12.0,
+"top": 10.8,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/cart/fortress",
+"obstruction": [
+26.0,
+28.0
+],
+"predicted": [
+26.0,
+29.0
+],
+"footprint": [
+30.0,
+32.0
+],
+"predicted_fp": [
+28.0,
+29.5
+],
+"height": 8.0,
+"top": 20.9,
+"centre": [
+-0.12,
+-1.25
+]
+},
+{
+"id": "structures/cart/house",
+"obstruction": [
+13.0,
+13.0
+],
+"predicted": [
+12.0,
+13.0
+],
+"footprint": [
+15.0,
+15.0
+],
+"predicted_fp": [
+13.5,
+14.0
+],
+"height": 5.0,
+"top": 5.7,
+"centre": [
+-0.12,
+-0.88
+]
+},
+{
+"id": "structures/cart/market",
+"obstruction": [
+30.0,
+28.0
+],
+"predicted": [
+26.5,
+24.0
+],
+"footprint": [
+30.0,
+28.0
+],
+"predicted_fp": [
+28.5,
+26.0
+],
+"height": 10.0,
+"top": 10.3,
+"centre": [
+0.5,
+-0.38
+]
+},
+{
+"id": "structures/cart/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/cart/range",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+25.0,
+23.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+26.0,
+24.5
+],
+"height": 12.0,
+"top": 11.7,
+"centre": [
+-0.12,
+-0.12
+]
+},
+{
+"id": "structures/cart/s_wall_long",
+"obstruction": [
+14.0,
+2.0
+],
+"predicted": [
+14.0,
+2.0
+],
+"footprint": [
+15.0,
+3.0
+],
+"predicted_fp": [
+15.5,
+3.0
+],
+"height": 6.0,
+"top": 6.8,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/s_wall_medium",
+"obstruction": [
+9.0,
+2.0
+],
+"predicted": [
+9.5,
+2.0
+],
+"footprint": [
+10.0,
+3.0
+],
+"predicted_fp": [
+11.0,
+3.0
+],
+"height": 6.0,
+"top": 6.8,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/s_wall_short",
+"obstruction": [
+4.0,
+2.0
+],
+"predicted": [
+5.0,
+2.0
+],
+"footprint": [
+5.0,
+3.0
+],
+"predicted_fp": [
+6.5,
+3.0
+],
+"height": 6.0,
+"top": 6.8,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/cart/s_wall_tower",
+"obstruction": [
+3.0,
+3.0
+],
+"predicted": [
+3.5,
+3.0
+],
+"footprint": [
+4.0,
+4.0
+],
+"predicted_fp": [
+5.0,
+4.5
+],
+"height": 8.0,
+"top": 8.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+6.0,
+6.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+8.0,
+7.5
+],
+"height": 9.0,
+"top": 13.4,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/cart/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+20.0,
+21.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+22.0,
+22.0
+],
+"height": 12.0,
+"top": 11.2,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/cart/storehouse",
+"obstruction": [
+14.0,
+14.0
+],
+"predicted": [
+15.0,
+13.5
+],
+"footprint": [
+16.0,
+16.0
+],
+"predicted_fp": [
+16.0,
+15.5
+],
+"height": 8.0,
+"top": 9.8,
+"centre": [
+1.0,
+-0.25
+]
+},
+{
+"id": "structures/cart/super_dock",
+"obstruction": [
+42.0,
+58.0
+],
+"predicted": [
+32.0,
+33.5
+],
+"footprint": [
+42.0,
+58.0
+],
+"predicted_fp": [
+34.0,
+35.5
+],
+"height": 8.0,
+"top": 14.4,
+"centre": [
+0.0,
+22.0
+]
+},
+{
+"id": "structures/cart/temple",
+"obstruction": [
+17.0,
+30.0
+],
+"predicted": [
+15.0,
+29.0
+],
+"footprint": [
+19.0,
+32.0
+],
+"predicted_fp": [
+17.0,
+30.0
+],
+"height": 12.0,
+"top": 17.1,
+"centre": [
+-0.12,
+0.12
+]
+},
+{
+"id": "structures/cart/tophet",
+"obstruction": [
+22.0,
+24.0
+],
+"predicted": [
+19.5,
+17.0
+],
+"footprint": [
+24.0,
+26.0
+],
+"predicted_fp": [
+20.0,
+19.0
+],
+"height": 8.0,
+"top": 16.0,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/cart/tower_artillery",
+"obstruction": [
+9.0,
+9.0
+],
+"predicted": [
+7.0,
+10.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.0,
+11.5
+],
+"height": 18.0,
+"top": 20.7,
+"centre": [
+0.0,
+-1.62
+]
+},
+{
+"id": "structures/cart/tower_bolt",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+6.5,
+8.5
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.5,
+10.5
+],
+"height": 15.0,
+"top": 22.0,
+"centre": [
+0.0,
+-1.0
+]
+},
+{
+"id": "structures/cart/wall_long",
+"obstruction": [
+36.0,
+7.0
+],
+"predicted": [
+36.0,
+7.5
+],
+"footprint": [
+37.0,
+8.0
+],
+"predicted_fp": [
+38.0,
+8.5
+],
+"height": 13.0,
+"top": 15.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/wall_medium",
+"obstruction": [
+24.0,
+7.0
+],
+"predicted": [
+24.0,
+7.5
+],
+"footprint": [
+25.0,
+8.0
+],
+"predicted_fp": [
+25.5,
+8.5
+],
+"height": 13.0,
+"top": 15.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/wall_short",
+"obstruction": [
+12.0,
+7.0
+],
+"predicted": [
+12.0,
+7.5
+],
+"footprint": [
+13.0,
+8.0
+],
+"predicted_fp": [
+13.5,
+8.5
+],
+"height": 13.0,
+"top": 14.4,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/cart/wall_tower",
+"obstruction": [
+11.0,
+11.0
+],
+"predicted": [
+11.0,
+11.0
+],
+"footprint": [
+12.0,
+12.0
+],
+"predicted_fp": [
+12.5,
+12.5
+],
+"height": 20.0,
+"top": 21.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/cart/wonder",
+"obstruction": [
+27.0,
+57.0
+],
+"predicted": [
+29.0,
+58.5
+],
+"footprint": [
+29.0,
+59.0
+],
+"predicted_fp": [
+31.0,
+60.5
+],
+"height": 12.0,
+"top": 24.3,
+"centre": [
+-0.12,
+0.5
+]
+},
+{
+"id": "structures/celt_longhouse",
+"obstruction": [
+10.0,
+14.0
+],
+"predicted": [
+9.0,
+13.0
+],
+"footprint": [
+12.0,
+16.0
+],
+"predicted_fp": [
+10.5,
+14.5
+],
+"height": 10.0,
+"top": 9.1,
+"centre": [
+-1.38,
+-0.75
+]
+},
+{
+"id": "structures/column_doric",
+"obstruction": [
+2.0,
+2.0
+],
+"predicted": [
+1.5,
+1.5
+],
+"footprint": [
+2.5,
+2.5
+],
+"predicted_fp": [
+3.5,
+3.5
+],
+"height": 4.0,
+"top": 9.4,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/column_doric_fallen",
+"obstruction": [
+2.0,
+12.0
+],
+"predicted": [
+2.0,
+6.0
+],
+"footprint": [
+2.5,
+12.5
+],
+"predicted_fp": [
+3.5,
+8.0
+],
+"height": 4.0,
+"top": 4.0,
+"centre": [
+0.12,
+-1.88
+]
+},
+{
+"id": "structures/column_doric_fallen_b",
+"obstruction": [
+2.0,
+2.0
+],
+"predicted": [
+2.0,
+2.0
+],
+"footprint": [
+2.5,
+2.5
+],
+"predicted_fp": [
+3.5,
+3.0
+],
+"height": 4.0,
+"top": 4.2,
+"centre": [
+0.12,
+-0.12
+]
+},
+{
+"id": "structures/fence_long",
+"obstruction": [
+1.5,
+13.0
+],
+"predicted": [
+1.0,
+12.0
+],
+"footprint": [
+0.8,
+13.0
+],
+"predicted_fp": [
+1.5,
+13.5
+],
+"height": 4.0,
+"top": 2.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_rock_long",
+"obstruction": [
+20.0,
+1.5
+],
+"predicted": [
+19.5,
+1.0
+],
+"footprint": [
+21.0,
+2.5
+],
+"predicted_fp": [
+21.0,
+2.0
+],
+"height": 4.0,
+"top": 2.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_rock_medium",
+"obstruction": [
+10.0,
+1.5
+],
+"predicted": [
+10.0,
+1.0
+],
+"footprint": [
+11.0,
+2.5
+],
+"predicted_fp": [
+11.0,
+2.0
+],
+"height": 4.0,
+"top": 2.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_rock_short",
+"obstruction": [
+5.0,
+1.5
+],
+"predicted": [
+5.0,
+1.0
+],
+"footprint": [
+6.0,
+2.5
+],
+"predicted_fp": [
+6.0,
+2.0
+],
+"height": 4.0,
+"top": 2.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_rock_stub",
+"obstruction": [
+2.0,
+2.0
+],
+"predicted": [
+2.0,
+2.0
+],
+"footprint": [
+3.0,
+3.0
+],
+"predicted_fp": [
+3.0,
+3.0
+],
+"height": 4.0,
+"top": 3.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_short",
+"obstruction": [
+1.5,
+6.5
+],
+"predicted": [
+1.0,
+6.0
+],
+"footprint": [
+0.8,
+6.5
+],
+"predicted_fp": [
+1.5,
+7.0
+],
+"height": 4.0,
+"top": 2.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_stone",
+"obstruction": [
+1.5,
+10.5
+],
+"predicted": [
+1.0,
+10.0
+],
+"footprint": [
+1.5,
+11.0
+],
+"predicted_fp": [
+2.0,
+11.0
+],
+"height": 4.0,
+"top": 2.1,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_stone_long",
+"obstruction": [
+20.0,
+1.5
+],
+"predicted": [
+19.5,
+1.0
+],
+"footprint": [
+21.0,
+2.5
+],
+"predicted_fp": [
+21.0,
+2.0
+],
+"height": 4.0,
+"top": 2.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_stone_medium",
+"obstruction": [
+10.0,
+1.5
+],
+"predicted": [
+10.0,
+1.0
+],
+"footprint": [
+11.0,
+2.5
+],
+"predicted_fp": [
+11.0,
+2.0
+],
+"height": 4.0,
+"top": 2.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_stone_short",
+"obstruction": [
+5.0,
+1.5
+],
+"predicted": [
+5.0,
+1.0
+],
+"footprint": [
+6.0,
+2.5
+],
+"predicted_fp": [
+6.0,
+2.0
+],
+"height": 4.0,
+"top": 2.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_stone_stub",
+"obstruction": [
+2.0,
+2.0
+],
+"predicted": [
+2.0,
+2.0
+],
+"footprint": [
+3.0,
+3.0
+],
+"predicted_fp": [
+3.0,
+3.0
+],
+"height": 4.0,
+"top": 3.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/fence_wicker_long",
+"obstruction": [
+15.0,
+1.5
+],
+"predicted": [
+1.0,
+16.0
+],
+"footprint": [
+17.0,
+3.0
+],
+"predicted_fp": [
+1.5,
+17.5
+],
+"height": 4.0,
+"top": 2.9,
+"centre": [
+0.0,
+0.38
+]
+},
+{
+"id": "structures/fence_wicker_medium",
+"obstruction": [
+8.0,
+1.5
+],
+"predicted": [
+1.0,
+8.0
+],
+"footprint": [
+10.0,
+3.0
+],
+"predicted_fp": [
+1.5,
+9.0
+],
+"height": 4.0,
+"top": 2.9,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/fence_wicker_short",
+"obstruction": [
+4.0,
+1.5
+],
+"predicted": [
+1.0,
+4.0
+],
+"footprint": [
+6.0,
+3.0
+],
+"predicted_fp": [
+1.5,
+5.5
+],
+"height": 4.0,
+"top": 2.9,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/gaul/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+27.0,
+14.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+29.0,
+16.0
+],
+"height": 12.0,
+"top": 13.2,
+"centre": [
+-0.88,
+5.75
+]
+},
+{
+"id": "structures/gaul/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+18.0,
+12.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+20.0,
+14.0
+],
+"height": 5.0,
+"top": 12.5,
+"centre": [
+0.62,
+3.75
+]
+},
+{
+"id": "structures/gaul/civil_centre",
+"obstruction": [
+25.0,
+25.0
+],
+"predicted": [
+19.5,
+22.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+21.5,
+24.5
+],
+"height": 8.0,
+"top": 16.1,
+"centre": [
+2.0,
+1.25
+]
+},
+{
+"id": "structures/gaul/corral",
+"obstruction": [
+10.0,
+19.0
+],
+"predicted": [
+10.0,
+19.5
+],
+"footprint": [
+12.0,
+21.0
+],
+"predicted_fp": [
+11.0,
+20.5
+],
+"height": 5.0,
+"top": 7.5,
+"centre": [
+-0.12,
+0.25
+]
+},
+{
+"id": "structures/gaul/defense_tower",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+6.5,
+6.5
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+7.5,
+7.5
+],
+"height": 15.0,
+"top": 19.4,
+"centre": [
+0.0,
+0.25
+]
+},
+{
+"id": "structures/gaul/dock",
+"obstruction": [
+10.0,
+22.0
+],
+"predicted": [
+12.0,
+23.0
+],
+"footprint": [
+12.0,
+24.0
+],
+"predicted_fp": [
+13.5,
+24.5
+],
+"height": 8.0,
+"top": 11.2,
+"centre": [
+-0.12,
+-0.25
+]
+},
+{
+"id": "structures/gaul/farmstead",
+"obstruction": [
+17.0,
+16.0
+],
+"predicted": [
+19.0,
+16.5
+],
+"footprint": [
+19.0,
+18.0
+],
+"predicted_fp": [
+20.5,
+18.0
+],
+"height": 8.0,
+"top": 10.9,
+"centre": [
+0.12,
+-0.25
+]
+},
+{
+"id": "structures/gaul/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/gaul/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+19.0,
+18.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+20.0,
+20.0
+],
+"height": 12.0,
+"top": 10.1,
+"centre": [
+-0.12,
+-0.12
+]
+},
+{
+"id": "structures/gaul/fortress",
+"obstruction": [
+25.0,
+25.0
+],
+"predicted": [
+27.0,
+27.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+28.5,
+28.5
+],
+"height": 8.0,
+"top": 25.1,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/gaul/house",
+"obstruction": [
+11.0,
+11.0
+],
+"predicted": [
+10.0,
+13.0
+],
+"footprint": [
+13.0,
+13.0
+],
+"predicted_fp": [
+11.5,
+14.5
+],
+"height": 5.0,
+"top": 7.4,
+"centre": [
+-0.5,
+0.0
+]
+},
+{
+"id": "structures/gaul/market",
+"obstruction": [
+25.0,
+23.0
+],
+"predicted": [
+18.5,
+19.0
+],
+"footprint": [
+26.0,
+24.0
+],
+"predicted_fp": [
+20.0,
+20.0
+],
+"height": 8.0,
+"top": 11.3,
+"centre": [
+0.5,
+0.38
+]
+},
+{
+"id": "structures/gaul/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/gaul/range",
+"obstruction": [
+26.0,
+24.0
+],
+"predicted": [
+26.0,
+25.0
+],
+"footprint": [
+27.0,
+25.0
+],
+"predicted_fp": [
+28.0,
+27.0
+],
+"height": 12.0,
+"top": 15.1,
+"centre": [
+0.12,
+0.25
+]
+},
+{
+"id": "structures/gaul/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+11.5,
+12.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+13.5,
+13.0
+],
+"height": 9.0,
+"top": 15.8,
+"centre": [
+-0.25,
+1.62
+]
+},
+{
+"id": "structures/gaul/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+20.0,
+19.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+21.5,
+21.0
+],
+"height": 12.0,
+"top": 9.9,
+"centre": [
+0.62,
+-0.5
+]
+},
+{
+"id": "structures/gaul/storehouse",
+"obstruction": [
+13.0,
+15.0
+],
+"predicted": [
+11.5,
+17.0
+],
+"footprint": [
+15.0,
+17.0
+],
+"predicted_fp": [
+13.5,
+18.0
+],
+"height": 8.0,
+"top": 11.7,
+"centre": [
+-0.25,
+0.12
+]
+},
+{
+"id": "structures/gaul/tavern",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+18.0,
+18.0
+],
+"footprint": [
+20.0,
+20.0
+],
+"predicted_fp": [
+20.0,
+20.0
+],
+"height": 5.0,
+"top": 9.8,
+"centre": [
+-0.12,
+-0.88
+]
+},
+{
+"id": "structures/gaul/temple",
+"obstruction": [
+22.5,
+22.5
+],
+"predicted": [
+20.0,
+21.0
+],
+"footprint": [
+24.5,
+24.5
+],
+"predicted_fp": [
+22.0,
+22.5
+],
+"height": 8.0,
+"top": 15.8,
+"centre": [
+-0.38,
+-0.75
+]
+},
+{
+"id": "structures/gaul/wall_long",
+"obstruction": [
+36.0,
+6.0
+],
+"predicted": [
+36.5,
+8.0
+],
+"footprint": [
+37.0,
+7.0
+],
+"predicted_fp": [
+38.5,
+10.0
+],
+"height": 10.3,
+"top": 12.4,
+"centre": [
+-0.25,
+-0.12
+]
+},
+{
+"id": "structures/gaul/wall_medium",
+"obstruction": [
+24.0,
+6.0
+],
+"predicted": [
+24.5,
+9.0
+],
+"footprint": [
+25.0,
+7.0
+],
+"predicted_fp": [
+26.5,
+10.5
+],
+"height": 10.3,
+"top": 12.4,
+"centre": [
+-0.25,
+0.0
+]
+},
+{
+"id": "structures/gaul/wall_short",
+"obstruction": [
+12.0,
+6.0
+],
+"predicted": [
+12.5,
+8.0
+],
+"footprint": [
+13.0,
+7.0
+],
+"predicted_fp": [
+14.5,
+10.0
+],
+"height": 10.3,
+"top": 12.4,
+"centre": [
+-0.25,
+0.0
+]
+},
+{
+"id": "structures/gaul/wall_tower",
+"obstruction": [
+8.0,
+8.0
+],
+"predicted": [
+9.0,
+9.0
+],
+"footprint": [
+9.0,
+9.0
+],
+"predicted_fp": [
+11.0,
+11.0
+],
+"height": 21.5,
+"top": 22.6,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/gaul/wonder",
+"obstruction": [
+40.0,
+41.0
+],
+"predicted": [
+43.0,
+43.0
+],
+"footprint": [
+41.0,
+42.0
+],
+"predicted_fp": [
+44.5,
+44.0
+],
+"height": 10.0,
+"top": 14.4,
+"centre": [
+0.62,
+0.62
+]
+},
+{
+"id": "structures/germ/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+29.5,
+28.5
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+31.0,
+30.5
+],
+"height": 12.0,
+"top": 16.4,
+"centre": [
+0.0,
+0.25
+]
+},
+{
+"id": "structures/germ/barracks",
+"obstruction": [
+23.0,
+22.0
+],
+"predicted": [
+22.5,
+22.0
+],
+"footprint": [
+25.0,
+24.0
+],
+"predicted_fp": [
+24.0,
+23.5
+],
+"height": 5.0,
+"top": 14.1,
+"centre": [
+-0.25,
+0.5
+]
+},
+{
+"id": "structures/germ/blacksmith",
+"obstruction": [
+15.0,
+14.0
+],
+"predicted": [
+11.5,
+10.5
+],
+"footprint": [
+15.0,
+14.0
+],
+"predicted_fp": [
+13.5,
+12.5
+],
+"height": 8.0,
+"top": 10.4,
+"centre": [
+-1.0,
+1.75
+]
+},
+{
+"id": "structures/germ/civil_centre",
+"obstruction": [
+31.0,
+27.0
+],
+"predicted": [
+30.0,
+27.0
+],
+"footprint": [
+33.0,
+29.0
+],
+"predicted_fp": [
+31.5,
+28.5
+],
+"height": 8.0,
+"top": 14.6,
+"centre": [
+0.12,
+0.12
+]
+},
+{
+"id": "structures/germ/corral",
+"obstruction": [
+19.0,
+19.0
+],
+"predicted": [
+18.5,
+18.5
+],
+"footprint": [
+21.0,
+21.0
+],
+"predicted_fp": [
+20.0,
+20.0
+],
+"height": 5.0,
+"top": 7.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/germ/defense_tower",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+7.0,
+7.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.0,
+8.0
+],
+"height": 15.0,
+"top": 20.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/germ/dock",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+21.0,
+23.5
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+22.5,
+24.5
+],
+"height": 8.0,
+"top": 12.0,
+"centre": [
+0.75,
+0.75
+]
+},
+{
+"id": "structures/germ/farmstead",
+"obstruction": [
+15.0,
+12.0
+],
+"predicted": [
+19.0,
+14.0
+],
+"footprint": [
+17.0,
+14.0
+],
+"predicted_fp": [
+21.0,
+16.0
+],
+"height": 8.0,
+"top": 9.1,
+"centre": [
+-0.5,
+-1.25
+]
+},
+{
+"id": "structures/germ/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/germ/forge",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+20.5,
+22.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+22.0,
+23.5
+],
+"height": 12.0,
+"top": 16.1,
+"centre": [
+-0.25,
+-0.38
+]
+},
+{
+"id": "structures/germ/fortress",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+29.0,
+28.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+31.0,
+30.0
+],
+"height": 20.0,
+"top": 27.7,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/germ/great_hall",
+"obstruction": [
+15.0,
+22.0
+],
+"predicted": [
+14.0,
+19.0
+],
+"footprint": [
+17.0,
+24.0
+],
+"predicted_fp": [
+16.0,
+21.0
+],
+"height": 12.0,
+"top": 17.6,
+"centre": [
+0.0,
+1.12
+]
+},
+{
+"id": "structures/germ/house",
+"obstruction": [
+16.0,
+16.0
+],
+"predicted": [
+16.0,
+16.5
+],
+"footprint": [
+20.0,
+20.0
+],
+"predicted_fp": [
+17.5,
+18.0
+],
+"height": 5.0,
+"top": 10.0,
+"centre": [
+-0.62,
+0.0
+]
+},
+{
+"id": "structures/germ/market",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+28.0,
+19.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+30.0,
+21.0
+],
+"height": 8.0,
+"top": 14.1,
+"centre": [
+0.25,
+4.88
+]
+},
+{
+"id": "structures/germ/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/germ/range",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+22.5,
+22.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+24.0,
+24.0
+],
+"height": 12.0,
+"top": 15.1,
+"centre": [
+-0.25,
+-0.12
+]
+},
+{
+"id": "structures/germ/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+6.0,
+6.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+8.0,
+8.0
+],
+"height": 9.0,
+"top": 17.1,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/germ/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+22.5,
+22.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+24.0,
+23.5
+],
+"height": 12.0,
+"top": 14.3,
+"centre": [
+-0.25,
+0.12
+]
+},
+{
+"id": "structures/germ/storehouse",
+"obstruction": [
+16.0,
+16.0
+],
+"predicted": [
+16.0,
+15.0
+],
+"footprint": [
+18.0,
+18.0
+],
+"predicted_fp": [
+17.5,
+17.0
+],
+"height": 8.0,
+"top": 13.0,
+"centre": [
+0.62,
+0.38
+]
+},
+{
+"id": "structures/germ/temple",
+"obstruction": [
+28.0,
+22.0
+],
+"predicted": [
+23.0,
+18.5
+],
+"footprint": [
+30.0,
+24.0
+],
+"predicted_fp": [
+25.0,
+20.5
+],
+"height": 12.0,
+"top": 18.7,
+"centre": [
+0.0,
+-2.0
+]
+},
+{
+"id": "structures/germ/wall_long",
+"obstruction": [
+36.0,
+8.0
+],
+"predicted": [
+34.5,
+10.5
+],
+"footprint": [
+39.0,
+12.0
+],
+"predicted_fp": [
+36.0,
+11.0
+],
+"height": 9.0,
+"top": 12.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/germ/wall_medium",
+"obstruction": [
+24.0,
+8.0
+],
+"predicted": [
+24.0,
+10.5
+],
+"footprint": [
+26.0,
+12.0
+],
+"predicted_fp": [
+25.5,
+11.0
+],
+"height": 9.0,
+"top": 12.7,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/germ/wall_short",
+"obstruction": [
+12.0,
+8.0
+],
+"predicted": [
+12.0,
+10.5
+],
+"footprint": [
+14.0,
+12.0
+],
+"predicted_fp": [
+13.0,
+11.0
+],
+"height": 9.0,
+"top": 12.6,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/germ/wall_tower",
+"obstruction": [
+8.0,
+8.0
+],
+"predicted": [
+9.0,
+12.5
+],
+"footprint": [
+12.0,
+12.0
+],
+"predicted_fp": [
+11.0,
+13.0
+],
+"height": 20.0,
+"top": 21.7,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/han/academy",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+16.5,
+20.0
+],
+"footprint": [
+24.0,
+24.0
+],
+"predicted_fp": [
+18.5,
+22.0
+],
+"height": 10.0,
+"top": 16.7,
+"centre": [
+0.0,
+-2.12
+]
+},
+{
+"id": "structures/han/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+26.5,
+25.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+28.5,
+26.5
+],
+"height": 12.0,
+"top": 14.7,
+"centre": [
+-1.0,
+-0.25
+]
+},
+{
+"id": "structures/han/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+21.0,
+20.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+22.0,
+21.5
+],
+"height": 5.0,
+"top": 14.8,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/han/civil_centre",
+"obstruction": [
+41.0,
+33.0
+],
+"predicted": [
+38.5,
+29.0
+],
+"footprint": [
+43.0,
+35.0
+],
+"predicted_fp": [
+40.5,
+31.0
+],
+"height": 8.0,
+"top": 24.5,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/han/civil_centre_court",
+"obstruction": [
+41.0,
+33.0
+],
+"predicted": [
+29.0,
+29.0
+],
+"footprint": [
+43.0,
+35.0
+],
+"predicted_fp": [
+31.0,
+31.0
+],
+"height": 8.0,
+"top": 24.5,
+"centre": [
+-0.38,
+-0.38
+]
+},
+{
+"id": "structures/han/corral",
+"obstruction": [
+20.0,
+18.0
+],
+"predicted": [
+18.0,
+16.0
+],
+"footprint": [
+22.0,
+20.0
+],
+"predicted_fp": [
+20.0,
+17.5
+],
+"height": 5.0,
+"top": 8.7,
+"centre": [
+-1.38,
+-1.0
+]
+},
+{
+"id": "structures/han/defense_tower",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+5.5,
+6.0
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+7.5,
+8.0
+],
+"height": 15.0,
+"top": 23.3,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/han/defense_tower_great",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+8.0,
+9.0
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+10.0,
+11.0
+],
+"height": 15.0,
+"top": 29.3,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/han/dock",
+"obstruction": [
+26.0,
+32.0
+],
+"predicted": [
+12.0,
+13.0
+],
+"footprint": [
+26.0,
+32.0
+],
+"predicted_fp": [
+14.0,
+15.0
+],
+"height": 8.0,
+"top": 15.8,
+"centre": [
+6.38,
+-8.25
+]
+},
+{
+"id": "structures/han/farmstead",
+"obstruction": [
+16.0,
+16.0
+],
+"predicted": [
+16.0,
+17.0
+],
+"footprint": [
+18.0,
+18.0
+],
+"predicted_fp": [
+18.0,
+19.0
+],
+"height": 5.0,
+"top": 10.8,
+"centre": [
+0.25,
+-0.25
+]
+},
+{
+"id": "structures/han/field_grain",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/han/forge",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+13.0,
+20.0
+],
+"footprint": [
+24.0,
+24.0
+],
+"predicted_fp": [
+15.0,
+22.0
+],
+"height": 8.0,
+"top": 18.3,
+"centre": [
+4.25,
+-1.25
+]
+},
+{
+"id": "structures/han/fortress",
+"obstruction": [
+28.0,
+28.0
+],
+"predicted": [
+27.5,
+27.5
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+29.5,
+29.5
+],
+"height": 8.0,
+"top": 20.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/han/fortress_old",
+"obstruction": [
+34.0,
+34.0
+],
+"predicted": [
+34.5,
+35.0
+],
+"footprint": [
+38.0,
+39.0
+],
+"predicted_fp": [
+35.5,
+36.0
+],
+"height": 8.0,
+"top": 29.8,
+"centre": [
+0.0,
+-1.12
+]
+},
+{
+"id": "structures/han/house",
+"obstruction": [
+16.0,
+15.0
+],
+"predicted": [
+16.0,
+14.0
+],
+"footprint": [
+18.0,
+18.0
+],
+"predicted_fp": [
+18.0,
+16.0
+],
+"height": 5.0,
+"top": 8.2,
+"centre": [
+-0.38,
+-0.38
+]
+},
+{
+"id": "structures/han/laozigate",
+"obstruction": [
+23.0,
+7.0
+],
+"predicted": [
+2.0,
+2.0
+],
+"footprint": [
+24.0,
+8.0
+],
+"predicted_fp": [
+4.0,
+4.0
+],
+"height": 12.0,
+"top": 13.0,
+"centre": [
+-9.75,
+0.0
+]
+},
+{
+"id": "structures/han/market",
+"obstruction": [
+28.0,
+28.0
+],
+"predicted": [
+14.0,
+23.0
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+16.0,
+25.0
+],
+"height": 10.0,
+"top": 11.0,
+"centre": [
+4.12,
+0.38
+]
+},
+{
+"id": "structures/han/ministry",
+"obstruction": [
+28.0,
+32.0
+],
+"predicted": [
+28.0,
+32.5
+],
+"footprint": [
+32.0,
+36.0
+],
+"predicted_fp": [
+30.0,
+34.5
+],
+"height": 8.0,
+"top": 22.0,
+"centre": [
+0.0,
+0.75
+]
+},
+{
+"id": "structures/han/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/han/palisades_long",
+"obstruction": [
+14.0,
+2.0
+],
+"predicted": [
+14.5,
+5.5
+],
+"footprint": [
+15.0,
+3.0
+],
+"predicted_fp": [
+16.5,
+7.0
+],
+"height": 6.0,
+"top": 8.1,
+"centre": [
+-0.25,
+-0.25
+]
+},
+{
+"id": "structures/han/palisades_medium",
+"obstruction": [
+9.0,
+2.0
+],
+"predicted": [
+9.0,
+5.5
+],
+"footprint": [
+10.0,
+3.0
+],
+"predicted_fp": [
+11.0,
+6.5
+],
+"height": 6.0,
+"top": 8.1,
+"centre": [
+-0.12,
+-0.25
+]
+},
+{
+"id": "structures/han/palisades_short",
+"obstruction": [
+4.0,
+2.0
+],
+"predicted": [
+5.0,
+5.5
+],
+"footprint": [
+5.0,
+3.0
+],
+"predicted_fp": [
+6.5,
+6.5
+],
+"height": 6.0,
+"top": 8.1,
+"centre": [
+0.25,
+-0.25
+]
+},
+{
+"id": "structures/han/palisades_tower",
+"obstruction": [
+4.0,
+4.0
+],
+"predicted": [
+2.0,
+2.0
+],
+"footprint": [
+5.0,
+5.0
+],
+"predicted_fp": [
+3.5,
+3.5
+],
+"height": 8.0,
+"top": 9.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/han/practice_range",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+25.5,
+21.5
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+27.0,
+22.5
+],
+"height": 5.0,
+"top": 17.1,
+"centre": [
+-0.25,
+0.0
+]
+},
+{
+"id": "structures/han/range",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+25.5,
+21.5
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+27.0,
+22.5
+],
+"height": 5.0,
+"top": 17.1,
+"centre": [
+-0.25,
+0.0
+]
+},
+{
+"id": "structures/han/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+11.5,
+12.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+13.5,
+13.0
+],
+"height": 9.0,
+"top": 14.6,
+"centre": [
+-0.25,
+1.62
+]
+},
+{
+"id": "structures/han/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+22.0,
+20.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+23.5,
+22.0
+],
+"height": 12.0,
+"top": 14.1,
+"centre": [
+-0.25,
+-1.62
+]
+},
+{
+"id": "structures/han/storehouse",
+"obstruction": [
+14.0,
+16.5
+],
+"predicted": [
+15.0,
+15.0
+],
+"footprint": [
+15.0,
+18.5
+],
+"predicted_fp": [
+17.0,
+17.0
+],
+"height": 10.0,
+"top": 13.4,
+"centre": [
+-1.12,
+3.12
+]
+},
+{
+"id": "structures/han/temple",
+"obstruction": [
+23.0,
+26.0
+],
+"predicted": [
+21.0,
+23.0
+],
+"footprint": [
+25.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+25.0
+],
+"height": 12.0,
+"top": 17.2,
+"centre": [
+-0.12,
+-0.88
+]
+},
+{
+"id": "structures/han/wall_long",
+"obstruction": [
+36.0,
+8.0
+],
+"predicted": [
+36.5,
+7.5
+],
+"footprint": [
+37.0,
+9.0
+],
+"predicted_fp": [
+38.0,
+9.5
+],
+"height": 11.0,
+"top": 11.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/han/wall_medium",
+"obstruction": [
+24.0,
+8.0
+],
+"predicted": [
+24.0,
+7.5
+],
+"footprint": [
+25.0,
+9.0
+],
+"predicted_fp": [
+25.5,
+9.5
+],
+"height": 11.0,
+"top": 11.9,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/han/wall_short",
+"obstruction": [
+12.0,
+8.0
+],
+"predicted": [
+12.0,
+7.5
+],
+"footprint": [
+13.0,
+9.0
+],
+"predicted_fp": [
+13.5,
+9.5
+],
+"height": 11.0,
+"top": 11.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/han/wall_tower",
+"obstruction": [
+10.0,
+10.0
+],
+"predicted": [
+10.0,
+10.0
+],
+"footprint": [
+11.0,
+11.0
+],
+"predicted_fp": [
+11.0,
+10.5
+],
+"height": 23.0,
+"top": 23.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/han/wonder",
+"obstruction": [
+48.0,
+43.0
+],
+"predicted": [
+45.5,
+41.5
+],
+"footprint": [
+48.0,
+43.0
+],
+"predicted_fp": [
+46.5,
+42.5
+],
+"height": 14.0,
+"top": 25.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/hellenic_epic_temple",
+"obstruction": [
+27.0,
+57.0
+],
+"predicted": [
+25.5,
+55.5
+],
+"footprint": [
+28.0,
+58.0
+],
+"predicted_fp": [
+26.5,
+56.5
+],
+"height": 12.0,
+"top": 23.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/hellenic_propylaea",
+"obstruction": [
+26.0,
+30.0
+],
+"predicted": [
+26.0,
+27.5
+],
+"footprint": [
+28.0,
+32.0
+],
+"predicted_fp": [
+27.5,
+28.5
+],
+"height": 8.0,
+"top": 21.0,
+"centre": [
+0.12,
+0.25
+]
+},
+{
+"id": "structures/hellenic_stoa",
+"obstruction": [
+26.0,
+10.5
+],
+"predicted": [
+26.5,
+11.5
+],
+"footprint": [
+28.0,
+12.0
+],
+"predicted_fp": [
+27.5,
+12.5
+],
+"height": 10.0,
+"top": 13.0,
+"centre": [
+0.0,
+-0.75
+]
+},
+{
+"id": "structures/iber/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+27.5,
+28.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+29.0,
+28.5
+],
+"height": 12.0,
+"top": 11.1,
+"centre": [
+-0.25,
+0.25
+]
+},
+{
+"id": "structures/iber/barracks",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+23.0,
+21.0
+],
+"footprint": [
+19.0,
+19.0
+],
+"predicted_fp": [
+25.0,
+22.5
+],
+"height": 12.0,
+"top": 11.6,
+"centre": [
+0.38,
+1.0
+]
+},
+{
+"id": "structures/iber/civil_centre",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+29.0,
+29.5
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+31.0,
+31.0
+],
+"height": 8.0,
+"top": 15.1,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/iber/corral",
+"obstruction": [
+15.0,
+17.0
+],
+"predicted": [
+14.0,
+17.0
+],
+"footprint": [
+17.0,
+19.0
+],
+"predicted_fp": [
+15.5,
+18.0
+],
+"height": 5.0,
+"top": 7.0,
+"centre": [
+0.38,
+-0.12
+]
+},
+{
+"id": "structures/iber/dock",
+"obstruction": [
+14.0,
+24.0
+],
+"predicted": [
+18.0,
+23.0
+],
+"footprint": [
+16.0,
+26.0
+],
+"predicted_fp": [
+19.5,
+25.0
+],
+"height": 8.0,
+"top": 8.5,
+"centre": [
+-1.62,
+-0.5
+]
+},
+{
+"id": "structures/iber/farmstead",
+"obstruction": [
+10.0,
+11.0
+],
+"predicted": [
+11.5,
+12.0
+],
+"footprint": [
+12.0,
+13.0
+],
+"predicted_fp": [
+13.5,
+13.0
+],
+"height": 8.0,
+"top": 8.2,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/iber/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/iber/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+18.0,
+18.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+19.5,
+19.5
+],
+"height": 12.0,
+"top": 9.8,
+"centre": [
+0.12,
+-0.12
+]
+},
+{
+"id": "structures/iber/fortress",
+"obstruction": [
+27.0,
+27.0
+],
+"predicted": [
+29.0,
+30.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+30.5,
+31.5
+],
+"height": 8.0,
+"top": 14.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/iber/house",
+"obstruction": [
+11.0,
+11.0
+],
+"predicted": [
+12.0,
+12.0
+],
+"footprint": [
+13.0,
+13.0
+],
+"predicted_fp": [
+13.5,
+14.0
+],
+"height": 5.0,
+"top": 8.4,
+"centre": [
+-0.38,
+-1.12
+]
+},
+{
+"id": "structures/iber/market",
+"obstruction": [
+16.0,
+20.0
+],
+"predicted": [
+15.0,
+11.0
+],
+"footprint": [
+20.0,
+24.0
+],
+"predicted_fp": [
+17.0,
+13.0
+],
+"height": 8.0,
+"top": 8.8,
+"centre": [
+0.12,
+4.5
+]
+},
+{
+"id": "structures/iber/monument",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+8.0
+],
+"footprint": [
+8.0,
+8.0
+],
+"predicted_fp": [
+7.0,
+9.0
+],
+"height": 8.0,
+"top": 12.3,
+"centre": [
+0.12,
+-0.38
+]
+},
+{
+"id": "structures/iber/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/iber/range",
+"obstruction": [
+24.0,
+20.0
+],
+"predicted": [
+23.0,
+19.0
+],
+"footprint": [
+25.0,
+22.0
+],
+"predicted_fp": [
+25.0,
+20.5
+],
+"height": 12.0,
+"top": 12.1,
+"centre": [
+-0.12,
+-0.38
+]
+},
+{
+"id": "structures/iber/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+10.0,
+11.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+12.0,
+13.0
+],
+"height": 9.0,
+"top": 13.0,
+"centre": [
+0.88,
+-0.12
+]
+},
+{
+"id": "structures/iber/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+22.0,
+19.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+24.0,
+20.0
+],
+"height": 12.0,
+"top": 10.8,
+"centre": [
+0.25,
+-0.75
+]
+},
+{
+"id": "structures/iber/storehouse",
+"obstruction": [
+13.0,
+13.0
+],
+"predicted": [
+12.5,
+12.5
+],
+"footprint": [
+15.0,
+15.0
+],
+"predicted_fp": [
+13.5,
+14.0
+],
+"height": 8.0,
+"top": 6.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/iber/temple",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+21.0,
+21.0
+],
+"footprint": [
+24.0,
+24.0
+],
+"predicted_fp": [
+22.0,
+22.0
+],
+"height": 10.0,
+"top": 14.5,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/iber/wall_long",
+"obstruction": [
+36.0,
+7.0
+],
+"predicted": [
+36.0,
+6.5
+],
+"footprint": [
+37.0,
+8.0
+],
+"predicted_fp": [
+37.5,
+8.5
+],
+"height": 10.0,
+"top": 12.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/iber/wall_medium",
+"obstruction": [
+24.0,
+7.0
+],
+"predicted": [
+24.0,
+6.5
+],
+"footprint": [
+25.0,
+8.0
+],
+"predicted_fp": [
+25.0,
+8.5
+],
+"height": 10.0,
+"top": 12.0,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/iber/wall_short",
+"obstruction": [
+12.0,
+7.0
+],
+"predicted": [
+11.5,
+6.5
+],
+"footprint": [
+13.0,
+8.0
+],
+"predicted_fp": [
+13.0,
+8.5
+],
+"height": 10.0,
+"top": 12.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/iber/wonder",
+"obstruction": [
+41.0,
+41.0
+],
+"predicted": [
+43.0,
+43.0
+],
+"footprint": [
+43.0,
+43.0
+],
+"predicted_fp": [
+45.0,
+44.5
+],
+"height": 14.0,
+"top": 16.9,
+"centre": [
+-0.88,
+-1.88
+]
+},
+{
+"id": "structures/kush/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+26.0,
+27.5
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+28.0,
+29.5
+],
+"height": 12.0,
+"top": 13.3,
+"centre": [
+-0.88,
+0.25
+]
+},
+{
+"id": "structures/kush/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+20.5,
+19.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+22.0,
+21.0
+],
+"height": 12.0,
+"top": 14.2,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/kush/camp_blemmye",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+26.5,
+24.0
+],
+"footprint": [
+29.0,
+29.0
+],
+"predicted_fp": [
+28.5,
+25.0
+],
+"height": 12.0,
+"top": 15.8,
+"centre": [
+1.0,
+1.75
+]
+},
+{
+"id": "structures/kush/camp_noba",
+"obstruction": [
+35.0,
+35.0
+],
+"predicted": [
+29.5,
+30.0
+],
+"footprint": [
+35.0,
+35.0
+],
+"predicted_fp": [
+31.5,
+32.0
+],
+"height": 12.0,
+"top": 8.7,
+"centre": [
+-0.75,
+0.75
+]
+},
+{
+"id": "structures/kush/civil_centre",
+"obstruction": [
+31.0,
+31.0
+],
+"predicted": [
+28.5,
+28.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+30.0,
+29.5
+],
+"height": 10.0,
+"top": 15.2,
+"centre": [
+0.0,
+0.25
+]
+},
+{
+"id": "structures/kush/corral",
+"obstruction": [
+12.0,
+14.0
+],
+"predicted": [
+12.5,
+12.0
+],
+"footprint": [
+15.0,
+17.0
+],
+"predicted_fp": [
+14.0,
+13.0
+],
+"height": 8.0,
+"top": 7.0,
+"centre": [
+0.25,
+0.0
+]
+},
+{
+"id": "structures/kush/defense_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+6.0,
+7.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+7.5,
+8.5
+],
+"height": 15.0,
+"top": 22.0,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/kush/dock",
+"obstruction": [
+22.0,
+20.0
+],
+"predicted": [
+21.0,
+21.0
+],
+"footprint": [
+24.0,
+22.0
+],
+"predicted_fp": [
+22.0,
+23.0
+],
+"height": 8.0,
+"top": 11.4,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/kush/elephant_stable",
+"obstruction": [
+29.0,
+27.0
+],
+"predicted": [
+29.5,
+27.0
+],
+"footprint": [
+31.0,
+29.0
+],
+"predicted_fp": [
+31.5,
+28.5
+],
+"height": 8.0,
+"top": 13.9,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/kush/farmstead",
+"obstruction": [
+18.0,
+16.0
+],
+"predicted": [
+16.0,
+15.5
+],
+"footprint": [
+18.0,
+18.0
+],
+"predicted_fp": [
+17.5,
+17.0
+],
+"height": 8.0,
+"top": 12.4,
+"centre": [
+-0.38,
+0.5
+]
+},
+{
+"id": "structures/kush/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/kush/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+20.0,
+20.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+21.5,
+21.0
+],
+"height": 12.0,
+"top": 15.6,
+"centre": [
+0.38,
+0.62
+]
+},
+{
+"id": "structures/kush/fortress",
+"obstruction": [
+28.0,
+28.0
+],
+"predicted": [
+28.0,
+30.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+29.5,
+32.0
+],
+"height": 8.0,
+"top": 21.5,
+"centre": [
+0.12,
+-0.88
+]
+},
+{
+"id": "structures/kush/house",
+"obstruction": [
+14.0,
+14.0
+],
+"predicted": [
+13.0,
+13.0
+],
+"footprint": [
+16.0,
+16.0
+],
+"predicted_fp": [
+14.5,
+15.0
+],
+"height": 5.0,
+"top": 11.4,
+"centre": [
+0.12,
+0.12
+]
+},
+{
+"id": "structures/kush/market",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+31.5,
+29.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+33.0,
+30.0
+],
+"height": 8.0,
+"top": 9.0,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/kush/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/kush/pyramid_large",
+"obstruction": [
+20.0,
+24.0
+],
+"predicted": [
+17.5,
+23.5
+],
+"footprint": [
+22.0,
+26.0
+],
+"predicted_fp": [
+19.5,
+25.5
+],
+"height": 20.0,
+"top": 28.1,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/kush/pyramid_small",
+"obstruction": [
+16.0,
+16.0
+],
+"predicted": [
+12.0,
+17.0
+],
+"footprint": [
+18.0,
+18.0
+],
+"predicted_fp": [
+13.5,
+18.0
+],
+"height": 15.0,
+"top": 18.4,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/kush/range",
+"obstruction": [
+25.0,
+23.0
+],
+"predicted": [
+25.0,
+22.0
+],
+"footprint": [
+27.0,
+25.0
+],
+"predicted_fp": [
+26.5,
+23.5
+],
+"height": 12.0,
+"top": 12.3,
+"centre": [
+-0.25,
+-0.5
+]
+},
+{
+"id": "structures/kush/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+6.0,
+6.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+7.0,
+8.0
+],
+"height": 9.0,
+"top": 15.0,
+"centre": [
+-0.12,
+0.38
+]
+},
+{
+"id": "structures/kush/shrine",
+"obstruction": [
+20.0,
+21.0
+],
+"predicted": [
+8.0,
+21.0
+],
+"footprint": [
+23.0,
+24.0
+],
+"predicted_fp": [
+10.0,
+23.0
+],
+"height": 12.0,
+"top": 17.2,
+"centre": [
+-5.88,
+0.0
+]
+},
+{
+"id": "structures/kush/stable",
+"obstruction": [
+20.0,
+22.0
+],
+"predicted": [
+23.0,
+21.0
+],
+"footprint": [
+24.0,
+26.0
+],
+"predicted_fp": [
+24.5,
+23.0
+],
+"height": 10.0,
+"top": 11.9,
+"centre": [
+-0.25,
+-0.38
+]
+},
+{
+"id": "structures/kush/storehouse",
+"obstruction": [
+13.0,
+13.0
+],
+"predicted": [
+14.0,
+14.0
+],
+"footprint": [
+15.0,
+15.0
+],
+"predicted_fp": [
+15.0,
+16.0
+],
+"height": 8.0,
+"top": 10.4,
+"centre": [
+0.0,
+0.62
+]
+},
+{
+"id": "structures/kush/temple",
+"obstruction": [
+18.0,
+30.0
+],
+"predicted": [
+19.0,
+30.0
+],
+"footprint": [
+24.0,
+36.0
+],
+"predicted_fp": [
+20.0,
+31.0
+],
+"height": 12.0,
+"top": 15.1,
+"centre": [
+0.0,
+-0.88
+]
+},
+{
+"id": "structures/kush/temple_amun",
+"obstruction": [
+28.0,
+56.0
+],
+"predicted": [
+29.0,
+58.0
+],
+"footprint": [
+32.0,
+62.0
+],
+"predicted_fp": [
+30.5,
+59.5
+],
+"height": 12.0,
+"top": 23.1,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/kush/wall_long",
+"obstruction": [
+36.0,
+5.0
+],
+"predicted": [
+36.5,
+5.5
+],
+"footprint": [
+37.0,
+6.0
+],
+"predicted_fp": [
+38.0,
+6.5
+],
+"height": 12.6,
+"top": 13.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/kush/wall_medium",
+"obstruction": [
+24.0,
+5.0
+],
+"predicted": [
+24.5,
+5.5
+],
+"footprint": [
+25.0,
+6.0
+],
+"predicted_fp": [
+26.0,
+6.5
+],
+"height": 12.6,
+"top": 13.9,
+"centre": [
+-0.25,
+0.0
+]
+},
+{
+"id": "structures/kush/wall_short",
+"obstruction": [
+12.0,
+5.0
+],
+"predicted": [
+13.0,
+5.5
+],
+"footprint": [
+13.0,
+6.0
+],
+"predicted_fp": [
+14.0,
+6.5
+],
+"height": 12.6,
+"top": 13.9,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/kush/wall_tower",
+"obstruction": [
+8.0,
+8.0
+],
+"predicted": [
+8.0,
+8.0
+],
+"footprint": [
+9.0,
+9.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 15.7,
+"top": 17.7,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/kush/wonder",
+"obstruction": [
+44.0,
+60.0
+],
+"predicted": [
+42.0,
+51.0
+],
+"footprint": [
+48.0,
+66.0
+],
+"predicted_fp": [
+44.0,
+53.0
+],
+"height": 20.0,
+"top": 20.5,
+"centre": [
+-0.12,
+-1.5
+]
+},
+{
+"id": "structures/mace/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+28.0,
+16.5
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+29.5,
+18.5
+],
+"height": 12.0,
+"top": 10.2,
+"centre": [
+-1.0,
+4.75
+]
+},
+{
+"id": "structures/mace/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+20.0,
+21.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+21.5,
+22.5
+],
+"height": 12.0,
+"top": 12.6,
+"centre": [
+0.0,
+0.75
+]
+},
+{
+"id": "structures/mace/civil_centre",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+30.0,
+17.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+31.0,
+19.0
+],
+"height": 8.0,
+"top": 11.1,
+"centre": [
+-1.0,
+5.88
+]
+},
+{
+"id": "structures/mace/corral",
+"obstruction": [
+16.0,
+15.0
+],
+"predicted": [
+16.0,
+14.5
+],
+"footprint": [
+18.0,
+17.0
+],
+"predicted_fp": [
+17.0,
+16.0
+],
+"height": 5.0,
+"top": 8.4,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/mace/defense_tower",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+5.5,
+6.5
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+7.5,
+8.5
+],
+"height": 15.0,
+"top": 20.9,
+"centre": [
+0.0,
+-0.5
+]
+},
+{
+"id": "structures/mace/dock",
+"obstruction": [
+22.0,
+26.0
+],
+"predicted": [
+22.0,
+32.5
+],
+"footprint": [
+26.0,
+30.0
+],
+"predicted_fp": [
+24.0,
+34.5
+],
+"height": 8.0,
+"top": 11.7,
+"centre": [
+0.0,
+1.75
+]
+},
+{
+"id": "structures/mace/farmstead",
+"obstruction": [
+16.0,
+11.0
+],
+"predicted": [
+16.0,
+12.0
+],
+"footprint": [
+18.0,
+13.0
+],
+"predicted_fp": [
+17.5,
+13.5
+],
+"height": 8.0,
+"top": 7.8,
+"centre": [
+0.88,
+-0.38
+]
+},
+{
+"id": "structures/mace/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/mace/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+9.0,
+9.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+11.0,
+11.0
+],
+"height": 12.0,
+"top": 9.7,
+"centre": [
+4.62,
+5.0
+]
+},
+{
+"id": "structures/mace/fortress",
+"obstruction": [
+24.0,
+26.0
+],
+"predicted": [
+24.0,
+22.0
+],
+"footprint": [
+26.0,
+28.0
+],
+"predicted_fp": [
+26.0,
+23.5
+],
+"height": 8.0,
+"top": 20.5,
+"centre": [
+0.0,
+-0.62
+]
+},
+{
+"id": "structures/mace/house",
+"obstruction": [
+14.0,
+14.0
+],
+"predicted": [
+16.5,
+13.5
+],
+"footprint": [
+16.0,
+16.0
+],
+"predicted_fp": [
+17.5,
+15.0
+],
+"height": 5.0,
+"top": 9.6,
+"centre": [
+0.25,
+0.25
+]
+},
+{
+"id": "structures/mace/library",
+"obstruction": [
+25.0,
+30.0
+],
+"predicted": [
+24.5,
+30.0
+],
+"footprint": [
+29.0,
+34.0
+],
+"predicted_fp": [
+26.0,
+31.0
+],
+"height": 9.0,
+"top": 17.0,
+"centre": [
+0.0,
+1.88
+]
+},
+{
+"id": "structures/mace/market",
+"obstruction": [
+30.0,
+26.0
+],
+"predicted": [
+11.0,
+14.0
+],
+"footprint": [
+33.0,
+29.0
+],
+"predicted_fp": [
+13.0,
+16.0
+],
+"height": 8.0,
+"top": 6.6,
+"centre": [
+-7.12,
+6.25
+]
+},
+{
+"id": "structures/mace/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/mace/range",
+"obstruction": [
+26.0,
+24.0
+],
+"predicted": [
+25.0,
+23.5
+],
+"footprint": [
+27.0,
+25.0
+],
+"predicted_fp": [
+27.0,
+25.0
+],
+"height": 12.0,
+"top": 13.0,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/mace/royal_stoa",
+"obstruction": [
+28.0,
+20.0
+],
+"predicted": [
+26.5,
+11.0
+],
+"footprint": [
+29.0,
+21.0
+],
+"predicted_fp": [
+28.5,
+13.0
+],
+"height": 10.0,
+"top": 13.3,
+"centre": [
+0.0,
+4.0
+]
+},
+{
+"id": "structures/mace/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+5.5,
+5.5
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+7.5,
+7.5
+],
+"height": 9.0,
+"top": 13.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/mace/stable",
+"obstruction": [
+23.0,
+23.0
+],
+"predicted": [
+22.0,
+21.5
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+24.0,
+23.0
+],
+"height": 12.0,
+"top": 11.3,
+"centre": [
+0.62,
+-0.25
+]
+},
+{
+"id": "structures/mace/storehouse",
+"obstruction": [
+13.0,
+14.0
+],
+"predicted": [
+14.0,
+15.0
+],
+"footprint": [
+15.0,
+16.0
+],
+"predicted_fp": [
+16.0,
+16.0
+],
+"height": 8.0,
+"top": 12.0,
+"centre": [
+0.75,
+0.25
+]
+},
+{
+"id": "structures/mace/temple",
+"obstruction": [
+17.5,
+30.0
+],
+"predicted": [
+16.5,
+28.5
+],
+"footprint": [
+19.0,
+31.5
+],
+"predicted_fp": [
+18.0,
+30.0
+],
+"height": 12.0,
+"top": 17.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/mace/tower_artillery",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+6.5,
+7.0
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+8.5,
+8.5
+],
+"height": 15.0,
+"top": 22.3,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/mace/tower_bolt",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+7.0,
+7.5
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.5,
+8.5
+],
+"height": 15.0,
+"top": 22.9,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/mace/wall_long",
+"obstruction": [
+36.0,
+5.0
+],
+"predicted": [
+36.0,
+5.5
+],
+"footprint": [
+37.0,
+6.0
+],
+"predicted_fp": [
+37.5,
+6.5
+],
+"height": 12.5,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/mace/wall_medium",
+"obstruction": [
+24.0,
+5.0
+],
+"predicted": [
+24.0,
+5.5
+],
+"footprint": [
+25.0,
+6.0
+],
+"predicted_fp": [
+25.0,
+6.5
+],
+"height": 12.5,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/mace/wall_short",
+"obstruction": [
+12.0,
+5.0
+],
+"predicted": [
+12.0,
+5.5
+],
+"footprint": [
+13.0,
+6.0
+],
+"predicted_fp": [
+13.5,
+6.5
+],
+"height": 12.5,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/mace/wall_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+7.0,
+7.0
+],
+"footprint": [
+8.0,
+8.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 19.0,
+"top": 19.9,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/mace/wonder",
+"obstruction": [
+46.0,
+56.0
+],
+"predicted": [
+46.0,
+56.0
+],
+"footprint": [
+48.0,
+58.0
+],
+"predicted_fp": [
+47.0,
+57.0
+],
+"height": 12.0,
+"top": 18.2,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/maur/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+28.0,
+18.5
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+30.0,
+20.5
+],
+"height": 12.0,
+"top": 19.7,
+"centre": [
+-1.5,
+4.75
+]
+},
+{
+"id": "structures/maur/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+18.0,
+20.0
+],
+"footprint": [
+24.0,
+26.0
+],
+"predicted_fp": [
+20.0,
+22.0
+],
+"height": 5.0,
+"top": 17.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/maur/civil_centre",
+"obstruction": [
+36.0,
+30.0
+],
+"predicted": [
+36.0,
+31.0
+],
+"footprint": [
+40.0,
+34.0
+],
+"predicted_fp": [
+37.0,
+32.0
+],
+"height": 8.0,
+"top": 20.3,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/maur/corral",
+"obstruction": [
+14.0,
+15.0
+],
+"predicted": [
+13.0,
+14.0
+],
+"footprint": [
+16.0,
+17.0
+],
+"predicted_fp": [
+15.0,
+16.0
+],
+"height": 5.0,
+"top": 6.6,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/maur/defense_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+5.0,
+6.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+7.0,
+8.0
+],
+"height": 15.0,
+"top": 22.5,
+"centre": [
+-0.12,
+-0.62
+]
+},
+{
+"id": "structures/maur/dock",
+"obstruction": [
+25.0,
+20.0
+],
+"predicted": [
+28.0,
+22.0
+],
+"footprint": [
+30.0,
+25.0
+],
+"predicted_fp": [
+29.0,
+24.0
+],
+"height": 8.0,
+"top": 13.2,
+"centre": [
+0.0,
+-0.62
+]
+},
+{
+"id": "structures/maur/elephant_stable",
+"obstruction": [
+29.0,
+27.0
+],
+"predicted": [
+28.5,
+27.0
+],
+"footprint": [
+31.0,
+29.0
+],
+"predicted_fp": [
+30.0,
+28.0
+],
+"height": 8.0,
+"top": 18.0,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/maur/farmstead",
+"obstruction": [
+10.0,
+14.0
+],
+"predicted": [
+11.0,
+10.5
+],
+"footprint": [
+12.0,
+16.0
+],
+"predicted_fp": [
+12.5,
+12.5
+],
+"height": 8.0,
+"top": 10.0,
+"centre": [
+0.0,
+2.25
+]
+},
+{
+"id": "structures/maur/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/maur/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+20.5,
+18.5
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+22.0,
+20.5
+],
+"height": 12.0,
+"top": 10.7,
+"centre": [
+0.0,
+1.0
+]
+},
+{
+"id": "structures/maur/fortress",
+"obstruction": [
+25.0,
+25.0
+],
+"predicted": [
+11.0,
+25.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+13.0,
+27.0
+],
+"height": 8.0,
+"top": 18.2,
+"centre": [
+8.12,
+0.0
+]
+},
+{
+"id": "structures/maur/house",
+"obstruction": [
+9.0,
+9.0
+],
+"predicted": [
+8.5,
+9.0
+],
+"footprint": [
+11.0,
+11.0
+],
+"predicted_fp": [
+10.5,
+10.5
+],
+"height": 5.0,
+"top": 9.0,
+"centre": [
+-0.25,
+-0.12
+]
+},
+{
+"id": "structures/maur/market",
+"obstruction": [
+30.8,
+30.8
+],
+"predicted": [
+27.5,
+27.5
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+29.5,
+29.5
+],
+"height": 8.0,
+"top": 7.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/maur/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/maur/palace",
+"obstruction": [
+26.0,
+26.0
+],
+"predicted": [
+28.0,
+27.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+30.0,
+29.0
+],
+"height": 10.0,
+"top": 19.1,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/maur/pillar_ashoka",
+"obstruction": [
+4.0,
+4.0
+],
+"predicted": [
+5.5,
+5.5
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+6.5,
+6.5
+],
+"height": 5.0,
+"top": 11.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/maur/range",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+25.0,
+22.5
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+26.5,
+24.5
+],
+"height": 12.0,
+"top": 14.8,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/maur/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+6.0,
+6.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+7.0,
+8.0
+],
+"height": 9.0,
+"top": 14.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/maur/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+22.0,
+22.5
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+23.5,
+24.0
+],
+"height": 12.0,
+"top": 16.1,
+"centre": [
+-0.38,
+-0.25
+]
+},
+{
+"id": "structures/maur/storehouse",
+"obstruction": [
+13.0,
+13.0
+],
+"predicted": [
+13.0,
+11.0
+],
+"footprint": [
+15.0,
+15.0
+],
+"predicted_fp": [
+14.5,
+13.0
+],
+"height": 8.0,
+"top": 12.3,
+"centre": [
+-0.62,
+0.88
+]
+},
+{
+"id": "structures/maur/temple",
+"obstruction": [
+15.0,
+30.5
+],
+"predicted": [
+13.5,
+28.0
+],
+"footprint": [
+16.0,
+30.5
+],
+"predicted_fp": [
+14.5,
+29.5
+],
+"height": 12.0,
+"top": 18.5,
+"centre": [
+0.0,
+-0.88
+]
+},
+{
+"id": "structures/maur/tower_double",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+6.0,
+6.5
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.0,
+8.5
+],
+"height": 15.0,
+"top": 25.1,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/maur/wall_long",
+"obstruction": [
+36.0,
+4.0
+],
+"predicted": [
+36.0,
+4.5
+],
+"footprint": [
+37.0,
+5.0
+],
+"predicted_fp": [
+37.0,
+6.5
+],
+"height": 10.5,
+"top": 18.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/maur/wall_medium",
+"obstruction": [
+24.0,
+4.0
+],
+"predicted": [
+24.0,
+4.5
+],
+"footprint": [
+25.0,
+5.0
+],
+"predicted_fp": [
+25.0,
+6.5
+],
+"height": 10.5,
+"top": 18.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/maur/wall_short",
+"obstruction": [
+12.0,
+4.0
+],
+"predicted": [
+12.0,
+4.5
+],
+"footprint": [
+13.0,
+5.0
+],
+"predicted_fp": [
+13.0,
+6.5
+],
+"height": 10.5,
+"top": 18.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/maur/wall_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+7.0,
+7.0
+],
+"footprint": [
+8.0,
+8.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 20.0,
+"top": 19.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/mausoleum",
+"obstruction": [
+36.0,
+44.0
+],
+"predicted": [
+36.0,
+44.0
+],
+"footprint": [
+37.0,
+45.0
+],
+"predicted_fp": [
+37.5,
+45.5
+],
+"height": 36.0,
+"top": 39.5,
+"centre": [
+-0.12,
+0.12
+]
+},
+{
+"id": "structures/merc_camp_egyptian",
+"obstruction": [
+23.5,
+23.5
+],
+"predicted": [
+11.0,
+25.5
+],
+"footprint": [
+25.5,
+25.5
+],
+"predicted_fp": [
+13.0,
+27.0
+],
+"height": 12.0,
+"top": 14.5,
+"centre": [
+7.5,
+0.0
+]
+},
+{
+"id": "structures/mill_field_wheat",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/obelisk",
+"obstruction": [
+4.0,
+4.0
+],
+"predicted": [
+1.5,
+1.5
+],
+"footprint": [
+4.5,
+4.5
+],
+"predicted_fp": [
+3.5,
+3.5
+],
+"height": 10.0,
+"top": 15.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/palisades_curve",
+"obstruction": [
+3.0,
+9.0
+],
+"predicted": [
+3.5,
+11.0
+],
+"footprint": [
+4.0,
+10.0
+],
+"predicted_fp": [
+5.0,
+12.5
+],
+"height": 6.0,
+"top": 6.4,
+"centre": [
+-0.25,
+-0.38
+]
+},
+{
+"id": "structures/palisades_end",
+"obstruction": [
+1.5,
+2.0
+],
+"predicted": [
+3.0,
+4.0
+],
+"footprint": [
+1.5,
+3.0
+],
+"predicted_fp": [
+4.5,
+5.0
+],
+"height": 5.0,
+"top": 6.2,
+"centre": [
+0.12,
+1.38
+]
+},
+{
+"id": "structures/palisades_fort",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+10.0,
+8.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+11.5,
+9.5
+],
+"height": 9.0,
+"top": 14.7,
+"centre": [
+-0.25,
+0.12
+]
+},
+{
+"id": "structures/palisades_long",
+"obstruction": [
+14.0,
+2.0
+],
+"predicted": [
+15.0,
+3.0
+],
+"footprint": [
+15.0,
+3.0
+],
+"predicted_fp": [
+16.5,
+4.0
+],
+"height": 6.0,
+"top": 6.4,
+"centre": [
+0.12,
+-0.12
+]
+},
+{
+"id": "structures/palisades_medium",
+"obstruction": [
+9.0,
+2.0
+],
+"predicted": [
+11.0,
+3.0
+],
+"footprint": [
+10.0,
+3.0
+],
+"predicted_fp": [
+12.0,
+4.0
+],
+"height": 6.0,
+"top": 6.4,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/palisades_outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+6.0,
+6.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 15.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/palisades_short",
+"obstruction": [
+4.0,
+2.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+5.0,
+3.0
+],
+"predicted_fp": [
+7.0,
+3.5
+],
+"height": 6.0,
+"top": 6.4,
+"centre": [
+-0.12,
+0.12
+]
+},
+{
+"id": "structures/palisades_spike_angle",
+"obstruction": [
+3.5,
+1.5
+],
+"predicted": [
+1.5,
+1.0
+],
+"footprint": [
+3.5,
+1.0
+],
+"predicted_fp": [
+3.5,
+1.5
+],
+"height": 9.0,
+"top": 4.1,
+"centre": [
+-0.5,
+0.0
+]
+},
+{
+"id": "structures/palisades_spikes_small",
+"obstruction": [
+3.0,
+11.0
+],
+"predicted": [
+3.0,
+11.0
+],
+"footprint": [
+3.0,
+11.0
+],
+"predicted_fp": [
+4.5,
+12.0
+],
+"height": 2.0,
+"top": 2.0,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/palisades_spikes_tall",
+"obstruction": [
+3.0,
+11.0
+],
+"predicted": [
+4.0,
+11.0
+],
+"footprint": [
+3.0,
+11.0
+],
+"predicted_fp": [
+5.5,
+13.0
+],
+"height": 2.0,
+"top": 4.5,
+"centre": [
+-0.38,
+-0.25
+]
+},
+{
+"id": "structures/palisades_straight",
+"obstruction": [
+2.0,
+9.0
+],
+"predicted": [
+2.5,
+11.0
+],
+"footprint": [
+3.0,
+10.0
+],
+"predicted_fp": [
+4.0,
+12.5
+],
+"height": 6.0,
+"top": 6.4,
+"centre": [
+0.25,
+-0.12
+]
+},
+{
+"id": "structures/palisades_tower",
+"obstruction": [
+4.0,
+4.0
+],
+"predicted": [
+5.0,
+5.0
+],
+"footprint": [
+5.0,
+5.0
+],
+"predicted_fp": [
+6.5,
+6.0
+],
+"height": 8.0,
+"top": 8.3,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/palisades_watchtower",
+"obstruction": [
+5.0,
+5.0
+],
+"predicted": [
+2.0,
+2.0
+],
+"footprint": [
+5.0,
+5.0
+],
+"predicted_fp": [
+4.0,
+4.0
+],
+"height": 12.0,
+"top": 10.2,
+"centre": [
+-1.38,
+1.62
+]
+},
+{
+"id": "structures/pers/apartment_block",
+"obstruction": [
+23.0,
+12.0
+],
+"predicted": [
+23.0,
+12.0
+],
+"footprint": [
+25.0,
+14.0
+],
+"predicted_fp": [
+24.5,
+14.0
+],
+"height": 10.0,
+"top": 13.4,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/pers/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+26.0,
+17.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+28.0,
+19.0
+],
+"height": 12.0,
+"top": 13.8,
+"centre": [
+-1.38,
+5.12
+]
+},
+{
+"id": "structures/pers/barracks",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+17.5,
+18.0
+],
+"footprint": [
+19.0,
+19.0
+],
+"predicted_fp": [
+19.0,
+20.0
+],
+"height": 12.0,
+"top": 11.5,
+"centre": [
+-0.5,
+-0.62
+]
+},
+{
+"id": "structures/pers/civil_centre",
+"obstruction": [
+38.5,
+22.5
+],
+"predicted": [
+38.5,
+23.0
+],
+"footprint": [
+40.0,
+24.0
+],
+"predicted_fp": [
+40.0,
+24.0
+],
+"height": 18.0,
+"top": 17.3,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/pers/corral",
+"obstruction": [
+18.0,
+11.0
+],
+"predicted": [
+17.0,
+10.0
+],
+"footprint": [
+20.0,
+13.0
+],
+"predicted_fp": [
+19.0,
+11.5
+],
+"height": 5.0,
+"top": 6.2,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/pers/defense_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+7.0,
+6.5
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.5,
+7.5
+],
+"height": 15.0,
+"top": 20.6,
+"centre": [
+0.12,
+-0.25
+]
+},
+{
+"id": "structures/pers/dock",
+"obstruction": [
+23.0,
+15.0
+],
+"predicted": [
+21.0,
+14.0
+],
+"footprint": [
+23.5,
+16.0
+],
+"predicted_fp": [
+22.5,
+16.0
+],
+"height": 8.0,
+"top": 10.7,
+"centre": [
+1.25,
+0.12
+]
+},
+{
+"id": "structures/pers/elephant_stable",
+"obstruction": [
+29.0,
+27.0
+],
+"predicted": [
+29.0,
+25.5
+],
+"footprint": [
+31.0,
+29.0
+],
+"predicted_fp": [
+31.0,
+27.5
+],
+"height": 8.0,
+"top": 14.1,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/farmstead",
+"obstruction": [
+18.0,
+18.0
+],
+"predicted": [
+18.0,
+18.0
+],
+"footprint": [
+20.0,
+20.0
+],
+"predicted_fp": [
+19.5,
+20.0
+],
+"height": 8.0,
+"top": 10.8,
+"centre": [
+-0.25,
+0.12
+]
+},
+{
+"id": "structures/pers/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/pers/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+11.5,
+13.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+13.5,
+15.0
+],
+"height": 12.0,
+"top": 11.9,
+"centre": [
+3.25,
+-2.88
+]
+},
+{
+"id": "structures/pers/fortress",
+"obstruction": [
+25.0,
+25.0
+],
+"predicted": [
+24.0,
+23.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+25.5,
+24.5
+],
+"height": 8.0,
+"top": 15.3,
+"centre": [
+-0.5,
+-0.12
+]
+},
+{
+"id": "structures/pers/hall",
+"obstruction": [
+25.0,
+25.0
+],
+"predicted": [
+23.0,
+26.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+24.0,
+28.0
+],
+"height": 8.0,
+"top": 12.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/house",
+"obstruction": [
+13.0,
+14.0
+],
+"predicted": [
+13.0,
+14.0
+],
+"footprint": [
+15.0,
+16.0
+],
+"predicted_fp": [
+15.0,
+16.0
+],
+"height": 5.0,
+"top": 9.2,
+"centre": [
+-0.12,
+-0.12
+]
+},
+{
+"id": "structures/pers/house_a",
+"obstruction": [
+17.0,
+12.0
+],
+"predicted": [
+17.0,
+13.5
+],
+"footprint": [
+19.0,
+14.0
+],
+"predicted_fp": [
+18.5,
+15.0
+],
+"height": 8.0,
+"top": 7.2,
+"centre": [
+-0.25,
+1.5
+]
+},
+{
+"id": "structures/pers/house_b",
+"obstruction": [
+15.0,
+12.0
+],
+"predicted": [
+16.0,
+12.0
+],
+"footprint": [
+17.0,
+14.0
+],
+"predicted_fp": [
+18.0,
+14.0
+],
+"height": 10.0,
+"top": 10.3,
+"centre": [
+0.62,
+0.12
+]
+},
+{
+"id": "structures/pers/inn",
+"obstruction": [
+28.0,
+15.0
+],
+"predicted": [
+28.0,
+15.0
+],
+"footprint": [
+30.0,
+17.0
+],
+"predicted_fp": [
+29.0,
+17.0
+],
+"height": 10.0,
+"top": 11.3,
+"centre": [
+0.12,
+-0.12
+]
+},
+{
+"id": "structures/pers/market",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+12.0,
+20.0
+],
+"footprint": [
+26.0,
+26.0
+],
+"predicted_fp": [
+14.0,
+22.0
+],
+"height": 8.0,
+"top": 12.5,
+"centre": [
+-7.12,
+-1.25
+]
+},
+{
+"id": "structures/pers/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/pers/range",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+24.5,
+23.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+26.5,
+24.5
+],
+"height": 12.0,
+"top": 12.4,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+5.0,
+5.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+6.5,
+6.5
+],
+"height": 9.0,
+"top": 14.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/stable",
+"obstruction": [
+18.0,
+16.0
+],
+"predicted": [
+18.0,
+15.5
+],
+"footprint": [
+22.0,
+20.0
+],
+"predicted_fp": [
+20.0,
+17.5
+],
+"height": 5.0,
+"top": 12.9,
+"centre": [
+-0.38,
+-0.25
+]
+},
+{
+"id": "structures/pers/storehouse",
+"obstruction": [
+13.0,
+13.0
+],
+"predicted": [
+11.5,
+11.5
+],
+"footprint": [
+15.0,
+15.0
+],
+"predicted_fp": [
+13.0,
+13.5
+],
+"height": 8.0,
+"top": 12.6,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/pers/tachara",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+29.5,
+29.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+31.5,
+30.5
+],
+"height": 8.0,
+"top": 12.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/tachara_food",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+29.5,
+29.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+31.5,
+30.5
+],
+"height": 8.0,
+"top": 12.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/tachara_metal",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+29.5,
+29.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+31.5,
+30.5
+],
+"height": 8.0,
+"top": 12.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/tachara_stone",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+29.5,
+29.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+31.5,
+30.5
+],
+"height": 8.0,
+"top": 12.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/tachara_wood",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+29.5,
+29.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+31.5,
+30.5
+],
+"height": 8.0,
+"top": 12.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/temple",
+"obstruction": [
+17.5,
+17.5
+],
+"predicted": [
+16.0,
+17.0
+],
+"footprint": [
+19.0,
+19.0
+],
+"predicted_fp": [
+18.0,
+18.5
+],
+"height": 12.0,
+"top": 19.0,
+"centre": [
+0.12,
+-0.38
+]
+},
+{
+"id": "structures/pers/tower_babylon",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+5.5,
+6.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+7.5,
+8.0
+],
+"height": 15.0,
+"top": 22.4,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/pers/wall_long",
+"obstruction": [
+36.0,
+6.0
+],
+"predicted": [
+36.0,
+6.0
+],
+"footprint": [
+37.0,
+7.0
+],
+"predicted_fp": [
+37.5,
+7.5
+],
+"height": 11.6,
+"top": 13.2,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/wall_medium",
+"obstruction": [
+24.0,
+6.0
+],
+"predicted": [
+24.0,
+6.0
+],
+"footprint": [
+25.0,
+7.0
+],
+"predicted_fp": [
+25.5,
+7.5
+],
+"height": 11.6,
+"top": 13.2,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/wall_short",
+"obstruction": [
+12.0,
+6.0
+],
+"predicted": [
+12.0,
+6.0
+],
+"footprint": [
+13.0,
+7.0
+],
+"predicted_fp": [
+13.5,
+7.5
+],
+"height": 11.6,
+"top": 13.2,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/wall_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+7.5,
+7.5
+],
+"footprint": [
+8.0,
+8.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 14.4,
+"top": 15.1,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/pers/warehouse",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+23.0,
+27.0
+],
+"footprint": [
+26.0,
+26.0
+],
+"predicted_fp": [
+25.0,
+28.5
+],
+"height": 12.0,
+"top": 17.2,
+"centre": [
+-0.38,
+1.25
+]
+},
+{
+"id": "structures/pers/wonder",
+"obstruction": [
+59.0,
+59.0
+],
+"predicted": [
+57.0,
+58.0
+],
+"footprint": [
+62.0,
+62.0
+],
+"predicted_fp": [
+59.0,
+60.0
+],
+"height": 10.0,
+"top": 34.0,
+"centre": [
+0.0,
+-0.5
+]
+},
+{
+"id": "structures/pirates/dock",
+"obstruction": [
+26.0,
+26.0
+],
+"predicted": [
+25.5,
+25.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+27.5,
+26.5
+],
+"height": 8.0,
+"top": 13.2,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/ptol/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+26.0,
+27.5
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+28.0,
+29.5
+],
+"height": 12.0,
+"top": 13.3,
+"centre": [
+-0.88,
+0.25
+]
+},
+{
+"id": "structures/ptol/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+20.5,
+21.0
+],
+"footprint": [
+23.0,
+23.0
+],
+"predicted_fp": [
+22.5,
+22.0
+],
+"height": 12.0,
+"top": 13.2,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/ptol/civil_centre",
+"obstruction": [
+39.0,
+31.0
+],
+"predicted": [
+38.5,
+21.0
+],
+"footprint": [
+41.0,
+33.0
+],
+"predicted_fp": [
+39.0,
+23.0
+],
+"height": 8.0,
+"top": 25.0,
+"centre": [
+0.0,
+4.88
+]
+},
+{
+"id": "structures/ptol/corral",
+"obstruction": [
+12.0,
+20.0
+],
+"predicted": [
+12.5,
+19.5
+],
+"footprint": [
+14.0,
+22.0
+],
+"predicted_fp": [
+13.5,
+21.0
+],
+"height": 5.0,
+"top": 6.4,
+"centre": [
+0.5,
+-0.25
+]
+},
+{
+"id": "structures/ptol/defense_tower",
+"obstruction": [
+9.0,
+9.0
+],
+"predicted": [
+7.5,
+8.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.5,
+9.0
+],
+"height": 18.0,
+"top": 23.5,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/ptol/dock",
+"obstruction": [
+25.0,
+29.0
+],
+"predicted": [
+29.5,
+28.0
+],
+"footprint": [
+30.0,
+34.0
+],
+"predicted_fp": [
+30.5,
+30.0
+],
+"height": 8.0,
+"top": 16.6,
+"centre": [
+0.0,
+-1.88
+]
+},
+{
+"id": "structures/ptol/elephant_stable",
+"obstruction": [
+29.0,
+27.0
+],
+"predicted": [
+29.5,
+27.0
+],
+"footprint": [
+31.0,
+29.0
+],
+"predicted_fp": [
+31.5,
+28.5
+],
+"height": 8.0,
+"top": 13.9,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/ptol/farmstead",
+"obstruction": [
+18.0,
+16.0
+],
+"predicted": [
+19.0,
+17.0
+],
+"footprint": [
+20.0,
+18.0
+],
+"predicted_fp": [
+20.5,
+18.5
+],
+"height": 8.0,
+"top": 10.4,
+"centre": [
+0.25,
+0.5
+]
+},
+{
+"id": "structures/ptol/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/ptol/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+20.5,
+18.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+21.5,
+19.5
+],
+"height": 12.0,
+"top": 12.3,
+"centre": [
+0.0,
+0.25
+]
+},
+{
+"id": "structures/ptol/fortress",
+"obstruction": [
+24.0,
+26.0
+],
+"predicted": [
+24.5,
+24.0
+],
+"footprint": [
+26.0,
+28.0
+],
+"predicted_fp": [
+25.5,
+25.5
+],
+"height": 8.0,
+"top": 18.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/ptol/house",
+"obstruction": [
+13.0,
+12.0
+],
+"predicted": [
+13.0,
+11.0
+],
+"footprint": [
+15.0,
+14.0
+],
+"predicted_fp": [
+15.0,
+12.0
+],
+"height": 5.0,
+"top": 7.9,
+"centre": [
+0.12,
+-0.25
+]
+},
+{
+"id": "structures/ptol/library",
+"obstruction": [
+25.0,
+30.0
+],
+"predicted": [
+23.0,
+30.0
+],
+"footprint": [
+29.0,
+34.0
+],
+"predicted_fp": [
+25.0,
+32.0
+],
+"height": 9.0,
+"top": 17.7,
+"centre": [
+0.0,
+1.88
+]
+},
+{
+"id": "structures/ptol/market",
+"obstruction": [
+25.0,
+25.0
+],
+"predicted": [
+9.0,
+25.0
+],
+"footprint": [
+27.0,
+27.0
+],
+"predicted_fp": [
+11.0,
+27.0
+],
+"height": 8.0,
+"top": 8.9,
+"centre": [
+8.12,
+-0.38
+]
+},
+{
+"id": "structures/ptol/mercenary_camp",
+"obstruction": [
+23.5,
+23.5
+],
+"predicted": [
+11.0,
+25.5
+],
+"footprint": [
+25.5,
+25.5
+],
+"predicted_fp": [
+13.0,
+27.0
+],
+"height": 12.0,
+"top": 14.5,
+"centre": [
+7.5,
+0.0
+]
+},
+{
+"id": "structures/ptol/military_colony",
+"obstruction": [
+32.0,
+31.0
+],
+"predicted": [
+32.5,
+32.0
+],
+"footprint": [
+34.0,
+33.0
+],
+"predicted_fp": [
+34.5,
+34.0
+],
+"height": 12.0,
+"top": 13.2,
+"centre": [
+0.0,
+0.12
+]
+},
+{
+"id": "structures/ptol/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/ptol/range",
+"obstruction": [
+26.0,
+26.0
+],
+"predicted": [
+25.0,
+23.0
+],
+"footprint": [
+27.0,
+27.0
+],
+"predicted_fp": [
+26.5,
+24.5
+],
+"height": 12.0,
+"top": 12.6,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/ptol/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+7.0,
+7.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+8.0,
+8.5
+],
+"height": 9.0,
+"top": 13.9,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/ptol/stable",
+"obstruction": [
+23.0,
+23.0
+],
+"predicted": [
+23.0,
+21.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+24.5,
+23.0
+],
+"height": 12.0,
+"top": 11.9,
+"centre": [
+-0.25,
+-0.38
+]
+},
+{
+"id": "structures/ptol/storehouse",
+"obstruction": [
+17.0,
+16.0
+],
+"predicted": [
+16.5,
+16.0
+],
+"footprint": [
+19.0,
+18.0
+],
+"predicted_fp": [
+18.0,
+17.5
+],
+"height": 8.0,
+"top": 14.2,
+"centre": [
+0.0,
+0.38
+]
+},
+{
+"id": "structures/ptol/temple",
+"obstruction": [
+17.5,
+35.5
+],
+"predicted": [
+14.5,
+28.0
+],
+"footprint": [
+19.0,
+37.0
+],
+"predicted_fp": [
+16.5,
+30.0
+],
+"height": 12.0,
+"top": 19.0,
+"centre": [
+0.0,
+2.88
+]
+},
+{
+"id": "structures/ptol/temple_2",
+"obstruction": [
+27.0,
+30.0
+],
+"predicted": [
+29.0,
+31.0
+],
+"footprint": [
+30.0,
+33.0
+],
+"predicted_fp": [
+30.5,
+32.0
+],
+"height": 12.0,
+"top": 23.1,
+"centre": [
+0.0,
+-0.5
+]
+},
+{
+"id": "structures/ptol/tower_artillery",
+"obstruction": [
+9.0,
+9.0
+],
+"predicted": [
+8.0,
+8.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+9.5,
+9.5
+],
+"height": 18.0,
+"top": 21.9,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/ptol/tower_bolt",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+7.5,
+7.5
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 15.0,
+"top": 22.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/ptol/wall_long",
+"obstruction": [
+38.0,
+5.0
+],
+"predicted": [
+38.0,
+5.5
+],
+"footprint": [
+39.0,
+6.0
+],
+"predicted_fp": [
+39.5,
+7.0
+],
+"height": 10.8,
+"top": 13.4,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/ptol/wall_medium",
+"obstruction": [
+25.0,
+5.0
+],
+"predicted": [
+25.5,
+5.5
+],
+"footprint": [
+26.0,
+6.0
+],
+"predicted_fp": [
+26.5,
+7.0
+],
+"height": 10.8,
+"top": 13.4,
+"centre": [
+0.25,
+0.0
+]
+},
+{
+"id": "structures/ptol/wall_short",
+"obstruction": [
+15.0,
+5.0
+],
+"predicted": [
+15.5,
+5.5
+],
+"footprint": [
+16.0,
+6.0
+],
+"predicted_fp": [
+16.5,
+7.0
+],
+"height": 10.8,
+"top": 13.4,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/ptol/wall_tower",
+"obstruction": [
+9.0,
+9.0
+],
+"predicted": [
+8.5,
+8.5
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+9.5,
+9.5
+],
+"height": 16.0,
+"top": 18.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/ptol/wonder",
+"obstruction": [
+44.0,
+60.0
+],
+"predicted": [
+42.0,
+62.0
+],
+"footprint": [
+48.0,
+66.0
+],
+"predicted_fp": [
+43.0,
+63.5
+],
+"height": 20.0,
+"top": 28.5,
+"centre": [
+0.0,
+-0.62
+]
+},
+{
+"id": "structures/rome/amphitheater_pompeii",
+"obstruction": [
+62.0,
+86.0
+],
+"predicted": [
+63.0,
+79.5
+],
+"footprint": [
+66.0,
+90.0
+],
+"predicted_fp": [
+64.5,
+81.5
+],
+"height": 20.0,
+"top": 15.5,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/arch",
+"obstruction": [
+18.0,
+9.0
+],
+"predicted": [
+6.0,
+8.5
+],
+"footprint": [
+20.0,
+11.0
+],
+"predicted_fp": [
+8.0,
+10.5
+],
+"height": 8.0,
+"top": 22.9,
+"centre": [
+-5.88,
+0.0
+]
+},
+{
+"id": "structures/rome/army_camp",
+"obstruction": [
+35.0,
+40.0
+],
+"predicted": [
+15.0,
+38.5
+],
+"footprint": [
+37.0,
+42.0
+],
+"predicted_fp": [
+17.0,
+40.5
+],
+"height": 12.0,
+"top": 14.9,
+"centre": [
+-9.5,
+0.0
+]
+},
+{
+"id": "structures/rome/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+24.0,
+14.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+26.0,
+16.0
+],
+"height": 12.0,
+"top": 11.2,
+"centre": [
+-2.5,
+6.0
+]
+},
+{
+"id": "structures/rome/barracks",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+19.0,
+18.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+20.5,
+20.0
+],
+"height": 5.0,
+"top": 12.5,
+"centre": [
+-0.75,
+-0.88
+]
+},
+{
+"id": "structures/rome/civil_centre",
+"obstruction": [
+37.0,
+37.0
+],
+"predicted": [
+36.5,
+18.0
+],
+"footprint": [
+40.0,
+40.0
+],
+"predicted_fp": [
+37.5,
+20.0
+],
+"height": 8.0,
+"top": 23.2,
+"centre": [
+0.0,
+9.0
+]
+},
+{
+"id": "structures/rome/corral",
+"obstruction": [
+14.0,
+20.0
+],
+"predicted": [
+14.0,
+19.0
+],
+"footprint": [
+16.0,
+22.0
+],
+"predicted_fp": [
+15.5,
+20.5
+],
+"height": 5.0,
+"top": 8.0,
+"centre": [
+0.12,
+-0.12
+]
+},
+{
+"id": "structures/rome/defense_tower",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+11.5,
+12.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+13.5,
+14.0
+],
+"height": 15.0,
+"top": 22.6,
+"centre": [
+-0.25,
+1.5
+]
+},
+{
+"id": "structures/rome/dock",
+"obstruction": [
+20.0,
+24.0
+],
+"predicted": [
+22.5,
+28.0
+],
+"footprint": [
+24.0,
+28.0
+],
+"predicted_fp": [
+24.0,
+30.0
+],
+"height": 8.0,
+"top": 15.7,
+"centre": [
+0.0,
+1.0
+]
+},
+{
+"id": "structures/rome/farmstead",
+"obstruction": [
+20.0,
+16.0
+],
+"predicted": [
+23.0,
+14.0
+],
+"footprint": [
+22.0,
+18.0
+],
+"predicted_fp": [
+24.5,
+16.0
+],
+"height": 8.0,
+"top": 12.8,
+"centre": [
+0.88,
+2.62
+]
+},
+{
+"id": "structures/rome/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/rome/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+17.5,
+17.5
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+19.5,
+19.0
+],
+"height": 12.0,
+"top": 11.9,
+"centre": [
+0.25,
+-0.25
+]
+},
+{
+"id": "structures/rome/fortress",
+"obstruction": [
+25.0,
+25.0
+],
+"predicted": [
+11.0,
+24.5
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+13.0,
+26.5
+],
+"height": 8.0,
+"top": 18.7,
+"centre": [
+7.62,
+0.25
+]
+},
+{
+"id": "structures/rome/house",
+"obstruction": [
+14.0,
+14.0
+],
+"predicted": [
+15.0,
+15.0
+],
+"footprint": [
+16.0,
+16.0
+],
+"predicted_fp": [
+16.0,
+17.0
+],
+"height": 5.0,
+"top": 11.2,
+"centre": [
+-0.38,
+-0.12
+]
+},
+{
+"id": "structures/rome/market",
+"obstruction": [
+32.0,
+26.0
+],
+"predicted": [
+30.0,
+15.0
+],
+"footprint": [
+36.0,
+30.0
+],
+"predicted_fp": [
+32.0,
+17.0
+],
+"height": 8.0,
+"top": 14.8,
+"centre": [
+0.0,
+5.25
+]
+},
+{
+"id": "structures/rome/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/rome/range",
+"obstruction": [
+26.0,
+24.0
+],
+"predicted": [
+25.5,
+23.0
+],
+"footprint": [
+27.0,
+25.0
+],
+"predicted_fp": [
+27.5,
+25.0
+],
+"height": 12.0,
+"top": 13.9,
+"centre": [
+0.25,
+-0.12
+]
+},
+{
+"id": "structures/rome/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+11.5,
+12.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+13.5,
+13.0
+],
+"height": 9.0,
+"top": 14.1,
+"centre": [
+-0.25,
+1.62
+]
+},
+{
+"id": "structures/rome/siege_wall_long",
+"obstruction": [
+36.0,
+4.0
+],
+"predicted": [
+37.0,
+5.0
+],
+"footprint": [
+37.0,
+5.0
+],
+"predicted_fp": [
+38.5,
+6.5
+],
+"height": 6.7,
+"top": 8.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/siege_wall_medium",
+"obstruction": [
+24.0,
+4.0
+],
+"predicted": [
+24.5,
+4.5
+],
+"footprint": [
+25.0,
+5.0
+],
+"predicted_fp": [
+26.5,
+6.0
+],
+"height": 6.7,
+"top": 8.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/siege_wall_short",
+"obstruction": [
+12.0,
+4.0
+],
+"predicted": [
+12.5,
+4.0
+],
+"footprint": [
+13.0,
+5.0
+],
+"predicted_fp": [
+14.5,
+5.5
+],
+"height": 6.7,
+"top": 8.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/siege_wall_tower",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.5,
+7.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+8.0,
+8.0
+],
+"height": 12.5,
+"top": 14.5,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/rome/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+22.0,
+21.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+23.5,
+22.5
+],
+"height": 12.0,
+"top": 11.9,
+"centre": [
+-0.38,
+0.0
+]
+},
+{
+"id": "structures/rome/storehouse",
+"obstruction": [
+14.0,
+13.0
+],
+"predicted": [
+14.0,
+13.0
+],
+"footprint": [
+16.0,
+15.0
+],
+"predicted_fp": [
+15.5,
+15.0
+],
+"height": 8.0,
+"top": 11.5,
+"centre": [
+0.0,
+0.62
+]
+},
+{
+"id": "structures/rome/temple",
+"obstruction": [
+17.5,
+30.0
+],
+"predicted": [
+14.0,
+28.0
+],
+"footprint": [
+19.0,
+31.5
+],
+"predicted_fp": [
+15.0,
+29.0
+],
+"height": 12.0,
+"top": 19.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/temple_mars",
+"obstruction": [
+20.0,
+40.0
+],
+"predicted": [
+19.0,
+39.0
+],
+"footprint": [
+24.0,
+44.0
+],
+"predicted_fp": [
+20.5,
+40.5
+],
+"height": 12.0,
+"top": 29.2,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/tent",
+"obstruction": [
+8.0,
+8.0
+],
+"predicted": [
+7.5,
+8.0
+],
+"footprint": [
+11.0,
+11.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 5.0,
+"top": 4.4,
+"centre": [
+0.75,
+0.12
+]
+},
+{
+"id": "structures/rome/tower_artillery",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+7.0,
+9.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+9.0,
+10.5
+],
+"height": 15.0,
+"top": 21.6,
+"centre": [
+0.0,
+-1.0
+]
+},
+{
+"id": "structures/rome/tower_bolt",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+7.0,
+9.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+9.0,
+10.5
+],
+"height": 15.0,
+"top": 22.1,
+"centre": [
+0.0,
+-0.88
+]
+},
+{
+"id": "structures/rome/wall_long",
+"obstruction": [
+36.0,
+8.0
+],
+"predicted": [
+36.5,
+8.0
+],
+"footprint": [
+37.0,
+9.0
+],
+"predicted_fp": [
+37.5,
+9.0
+],
+"height": 9.9,
+"top": 11.8,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/wall_medium",
+"obstruction": [
+24.0,
+8.0
+],
+"predicted": [
+24.5,
+8.0
+],
+"footprint": [
+25.0,
+9.0
+],
+"predicted_fp": [
+25.5,
+9.0
+],
+"height": 9.9,
+"top": 11.8,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/wall_short",
+"obstruction": [
+12.0,
+8.0
+],
+"predicted": [
+12.5,
+8.0
+],
+"footprint": [
+13.0,
+9.0
+],
+"predicted_fp": [
+13.5,
+9.0
+],
+"height": 9.9,
+"top": 11.8,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/rome/wall_tower",
+"obstruction": [
+10.0,
+10.0
+],
+"predicted": [
+10.0,
+10.0
+],
+"footprint": [
+11.0,
+11.0
+],
+"predicted_fp": [
+11.5,
+11.5
+],
+"height": 20.0,
+"top": 20.9,
+"centre": [
+-0.12,
+0.12
+]
+},
+{
+"id": "structures/rome/wonder",
+"obstruction": [
+36.0,
+44.0
+],
+"predicted": [
+35.0,
+44.0
+],
+"footprint": [
+38.0,
+46.0
+],
+"predicted_fp": [
+36.0,
+45.0
+],
+"height": 12.0,
+"top": 28.6,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/sele/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+26.0,
+27.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+28.0,
+29.0
+],
+"height": 12.0,
+"top": 18.4,
+"centre": [
+-0.38,
+0.62
+]
+},
+{
+"id": "structures/sele/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+20.5,
+22.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+22.0,
+23.0
+],
+"height": 12.0,
+"top": 12.9,
+"centre": [
+0.0,
+0.88
+]
+},
+{
+"id": "structures/sele/civil_centre",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+31.0,
+22.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+33.0,
+24.0
+],
+"height": 8.0,
+"top": 16.1,
+"centre": [
+0.0,
+4.25
+]
+},
+{
+"id": "structures/sele/corral",
+"obstruction": [
+16.0,
+15.0
+],
+"predicted": [
+15.0,
+15.5
+],
+"footprint": [
+18.0,
+17.0
+],
+"predicted_fp": [
+17.0,
+17.5
+],
+"height": 5.0,
+"top": 7.2,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/sele/defense_tower",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+6.5,
+7.0
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+8.5,
+9.0
+],
+"height": 15.0,
+"top": 21.4,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/sele/dock",
+"obstruction": [
+22.0,
+26.0
+],
+"predicted": [
+25.5,
+25.0
+],
+"footprint": [
+26.0,
+30.0
+],
+"predicted_fp": [
+27.5,
+26.5
+],
+"height": 8.0,
+"top": 13.2,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/sele/elephant_stable",
+"obstruction": [
+29.0,
+27.0
+],
+"predicted": [
+29.0,
+25.0
+],
+"footprint": [
+31.0,
+29.0
+],
+"predicted_fp": [
+30.0,
+27.0
+],
+"height": 8.0,
+"top": 15.9,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/sele/farmstead",
+"obstruction": [
+18.0,
+15.0
+],
+"predicted": [
+18.0,
+16.0
+],
+"footprint": [
+20.0,
+17.0
+],
+"predicted_fp": [
+19.0,
+18.0
+],
+"height": 8.0,
+"top": 12.8,
+"centre": [
+-0.38,
+0.38
+]
+},
+{
+"id": "structures/sele/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/sele/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+21.0,
+23.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+22.0,
+24.0
+],
+"height": 12.0,
+"top": 11.5,
+"centre": [
+0.62,
+0.12
+]
+},
+{
+"id": "structures/sele/fortress",
+"obstruction": [
+24.0,
+26.0
+],
+"predicted": [
+24.5,
+26.0
+],
+"footprint": [
+26.0,
+28.0
+],
+"predicted_fp": [
+26.5,
+28.0
+],
+"height": 8.0,
+"top": 23.5,
+"centre": [
+0.0,
+0.62
+]
+},
+{
+"id": "structures/sele/house",
+"obstruction": [
+13.0,
+14.0
+],
+"predicted": [
+15.0,
+15.5
+],
+"footprint": [
+15.0,
+16.0
+],
+"predicted_fp": [
+16.5,
+17.0
+],
+"height": 5.0,
+"top": 12.4,
+"centre": [
+0.5,
+0.25
+]
+},
+{
+"id": "structures/sele/library",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+16.5,
+23.0
+],
+"footprint": [
+26.0,
+26.0
+],
+"predicted_fp": [
+18.5,
+24.5
+],
+"height": 8.0,
+"top": 16.2,
+"centre": [
+0.0,
+0.25
+]
+},
+{
+"id": "structures/sele/market",
+"obstruction": [
+30.0,
+26.0
+],
+"predicted": [
+6.0,
+15.0
+],
+"footprint": [
+33.0,
+29.0
+],
+"predicted_fp": [
+8.0,
+17.0
+],
+"height": 8.0,
+"top": 10.9,
+"centre": [
+0.0,
+3.12
+]
+},
+{
+"id": "structures/sele/military_colony",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+30.0,
+31.0
+],
+"footprint": [
+31.0,
+31.0
+],
+"predicted_fp": [
+31.5,
+33.0
+],
+"height": 8.0,
+"top": 15.7,
+"centre": [
+0.12,
+-0.5
+]
+},
+{
+"id": "structures/sele/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/sele/range",
+"obstruction": [
+25.0,
+25.0
+],
+"predicted": [
+25.0,
+24.0
+],
+"footprint": [
+26.5,
+26.0
+],
+"predicted_fp": [
+26.5,
+25.5
+],
+"height": 12.0,
+"top": 10.3,
+"centre": [
+-0.25,
+0.25
+]
+},
+{
+"id": "structures/sele/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+8.0,
+8.5
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+9.5,
+9.5
+],
+"height": 9.0,
+"top": 14.9,
+"centre": [
+-0.25,
+0.0
+]
+},
+{
+"id": "structures/sele/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+24.0,
+22.5
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+25.0,
+24.0
+],
+"height": 12.0,
+"top": 11.1,
+"centre": [
+0.38,
+0.0
+]
+},
+{
+"id": "structures/sele/storehouse",
+"obstruction": [
+15.0,
+13.0
+],
+"predicted": [
+14.0,
+13.0
+],
+"footprint": [
+17.0,
+15.0
+],
+"predicted_fp": [
+16.0,
+14.5
+],
+"height": 8.0,
+"top": 14.5,
+"centre": [
+-0.38,
+0.38
+]
+},
+{
+"id": "structures/sele/temple",
+"obstruction": [
+17.5,
+30.0
+],
+"predicted": [
+21.5,
+30.0
+],
+"footprint": [
+19.0,
+31.5
+],
+"predicted_fp": [
+23.5,
+31.5
+],
+"height": 12.0,
+"top": 18.0,
+"centre": [
+-0.25,
+0.25
+]
+},
+{
+"id": "structures/sele/tower_artillery",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+7.0,
+7.0
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 15.0,
+"top": 21.7,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/sele/wall_long",
+"obstruction": [
+34.0,
+5.0
+],
+"predicted": [
+34.0,
+5.5
+],
+"footprint": [
+35.0,
+6.0
+],
+"predicted_fp": [
+35.5,
+6.5
+],
+"height": 11.4,
+"top": 13.1,
+"centre": [
+-0.12,
+0.0
+]
+},
+{
+"id": "structures/sele/wall_medium",
+"obstruction": [
+21.0,
+5.0
+],
+"predicted": [
+22.0,
+5.5
+],
+"footprint": [
+22.0,
+6.0
+],
+"predicted_fp": [
+23.5,
+6.5
+],
+"height": 11.4,
+"top": 13.1,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/sele/wall_short",
+"obstruction": [
+11.0,
+5.0
+],
+"predicted": [
+11.5,
+5.5
+],
+"footprint": [
+12.0,
+6.0
+],
+"predicted_fp": [
+13.0,
+6.5
+],
+"height": 11.4,
+"top": 13.1,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/sele/wall_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+7.0,
+7.0
+],
+"footprint": [
+8.0,
+8.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 19.0,
+"top": 20.9,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/sele/wonder",
+"obstruction": [
+27.0,
+57.0
+],
+"predicted": [
+33.0,
+62.0
+],
+"footprint": [
+29.0,
+59.0
+],
+"predicted_fp": [
+35.0,
+63.5
+],
+"height": 12.0,
+"top": 23.0,
+"centre": [
+-0.38,
+0.62
+]
+},
+{
+"id": "structures/sele_colonnade",
+"obstruction": [
+1.5,
+1.5
+],
+"predicted": [
+1.0,
+1.0
+],
+"footprint": [
+1.6,
+1.6
+],
+"predicted_fp": [
+3.0,
+2.5
+],
+"height": 4.0,
+"top": 11.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/shrine_chinese",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+6.0,
+6.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.0,
+8.0
+],
+"height": 20.0,
+"top": 26.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/shrine_egyptian",
+"obstruction": [
+20.0,
+21.0
+],
+"predicted": [
+8.0,
+21.0
+],
+"footprint": [
+24.0,
+25.0
+],
+"predicted_fp": [
+10.0,
+23.0
+],
+"height": 8.0,
+"top": 17.2,
+"centre": [
+-5.88,
+0.0
+]
+},
+{
+"id": "structures/shrine_kushite",
+"obstruction": [
+20.0,
+21.0
+],
+"predicted": [
+8.0,
+21.0
+],
+"footprint": [
+24.0,
+25.0
+],
+"predicted_fp": [
+10.0,
+23.0
+],
+"height": 8.0,
+"top": 17.2,
+"centre": [
+-5.88,
+0.0
+]
+},
+{
+"id": "structures/shrine_persian",
+"obstruction": [
+10.5,
+10.5
+],
+"predicted": [
+10.0,
+10.0
+],
+"footprint": [
+12.5,
+12.5
+],
+"predicted_fp": [
+11.5,
+11.5
+],
+"height": 14.0,
+"top": 17.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/spart/arsenal",
+"obstruction": [
+29.0,
+29.0
+],
+"predicted": [
+28.0,
+26.0
+],
+"footprint": [
+30.0,
+30.0
+],
+"predicted_fp": [
+30.0,
+28.0
+],
+"height": 12.0,
+"top": 11.4,
+"centre": [
+0.12,
+0.38
+]
+},
+{
+"id": "structures/spart/barracks",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+21.0,
+20.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+22.5,
+21.5
+],
+"height": 12.0,
+"top": 12.0,
+"centre": [
+0.12,
+1.88
+]
+},
+{
+"id": "structures/spart/civil_centre",
+"obstruction": [
+30.0,
+30.0
+],
+"predicted": [
+30.5,
+19.0
+],
+"footprint": [
+32.0,
+32.0
+],
+"predicted_fp": [
+32.5,
+21.0
+],
+"height": 8.0,
+"top": 14.3,
+"centre": [
+0.0,
+6.12
+]
+},
+{
+"id": "structures/spart/corral",
+"obstruction": [
+16.0,
+15.0
+],
+"predicted": [
+15.0,
+15.0
+],
+"footprint": [
+18.0,
+17.0
+],
+"predicted_fp": [
+17.0,
+16.5
+],
+"height": 5.0,
+"top": 7.4,
+"centre": [
+0.0,
+-0.5
+]
+},
+{
+"id": "structures/spart/defense_tower",
+"obstruction": [
+7.0,
+8.0
+],
+"predicted": [
+6.5,
+7.5
+],
+"footprint": [
+10.0,
+10.5
+],
+"predicted_fp": [
+8.0,
+9.5
+],
+"height": 15.0,
+"top": 20.9,
+"centre": [
+0.0,
+-0.5
+]
+},
+{
+"id": "structures/spart/dock",
+"obstruction": [
+22.0,
+28.0
+],
+"predicted": [
+21.5,
+28.0
+],
+"footprint": [
+24.0,
+30.0
+],
+"predicted_fp": [
+23.5,
+29.5
+],
+"height": 8.0,
+"top": 9.7,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/spart/farmstead",
+"obstruction": [
+16.0,
+11.0
+],
+"predicted": [
+15.0,
+16.5
+],
+"footprint": [
+18.0,
+13.0
+],
+"predicted_fp": [
+17.0,
+17.5
+],
+"height": 8.0,
+"top": 9.9,
+"centre": [
+0.12,
+-0.25
+]
+},
+{
+"id": "structures/spart/field",
+"obstruction": [
+22.0,
+22.0
+],
+"predicted": [
+21.0,
+33.5
+],
+"footprint": [
+28.0,
+28.0
+],
+"predicted_fp": [
+23.0,
+35.0
+],
+"height": 2.0,
+"top": 4.2,
+"centre": [
+-6.0,
+0.0
+]
+},
+{
+"id": "structures/spart/forge",
+"obstruction": [
+17.0,
+17.0
+],
+"predicted": [
+20.0,
+19.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+21.5,
+20.5
+],
+"height": 12.0,
+"top": 13.0,
+"centre": [
+-0.12,
+-0.12
+]
+},
+{
+"id": "structures/spart/fortress",
+"obstruction": [
+24.0,
+26.0
+],
+"predicted": [
+27.0,
+27.0
+],
+"footprint": [
+26.0,
+28.0
+],
+"predicted_fp": [
+29.0,
+29.0
+],
+"height": 8.0,
+"top": 23.3,
+"centre": [
+0.38,
+0.25
+]
+},
+{
+"id": "structures/spart/house",
+"obstruction": [
+14.0,
+14.0
+],
+"predicted": [
+15.0,
+12.5
+],
+"footprint": [
+16.0,
+16.0
+],
+"predicted_fp": [
+16.0,
+13.5
+],
+"height": 5.0,
+"top": 8.5,
+"centre": [
+-0.38,
+0.25
+]
+},
+{
+"id": "structures/spart/market",
+"obstruction": [
+30.0,
+26.0
+],
+"predicted": [
+31.0,
+23.5
+],
+"footprint": [
+33.0,
+29.0
+],
+"predicted_fp": [
+32.5,
+25.5
+],
+"height": 8.0,
+"top": 10.5,
+"centre": [
+-0.38,
+3.0
+]
+},
+{
+"id": "structures/spart/outpost",
+"obstruction": [
+6.0,
+6.0
+],
+"predicted": [
+6.0,
+2.0
+],
+"footprint": [
+7.0,
+7.0
+],
+"predicted_fp": [
+7.0,
+4.0
+],
+"height": 13.0,
+"top": 13.4,
+"centre": [
+0.0,
+-2.38
+]
+},
+{
+"id": "structures/spart/persian_stoa",
+"obstruction": [
+26.0,
+12.0
+],
+"predicted": [
+25.0,
+11.0
+],
+"footprint": [
+28.0,
+14.0
+],
+"predicted_fp": [
+26.5,
+12.5
+],
+"height": 10.0,
+"top": 11.4,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/spart/range",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+23.5,
+21.5
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+25.5,
+23.5
+],
+"height": 12.0,
+"top": 6.6,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/spart/royal_stoa",
+"obstruction": [
+26.0,
+23.5
+],
+"predicted": [
+25.0,
+11.0
+],
+"footprint": [
+27.0,
+24.5
+],
+"predicted_fp": [
+26.5,
+13.0
+],
+"height": 10.0,
+"top": 11.4,
+"centre": [
+0.0,
+5.88
+]
+},
+{
+"id": "structures/spart/sentry_tower",
+"obstruction": [
+9.0,
+7.5
+],
+"predicted": [
+6.0,
+7.0
+],
+"footprint": [
+9.5,
+8.5
+],
+"predicted_fp": [
+8.0,
+9.0
+],
+"height": 9.0,
+"top": 14.1,
+"centre": [
+0.0,
+-0.38
+]
+},
+{
+"id": "structures/spart/stable",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+24.0,
+21.0
+],
+"footprint": [
+25.0,
+25.0
+],
+"predicted_fp": [
+25.0,
+22.5
+],
+"height": 12.0,
+"top": 10.3,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/spart/storehouse",
+"obstruction": [
+13.0,
+14.0
+],
+"predicted": [
+17.5,
+16.0
+],
+"footprint": [
+15.0,
+16.0
+],
+"predicted_fp": [
+19.0,
+17.5
+],
+"height": 8.0,
+"top": 11.4,
+"centre": [
+0.25,
+0.25
+]
+},
+{
+"id": "structures/spart/syssiton",
+"obstruction": [
+15.0,
+25.0
+],
+"predicted": [
+14.0,
+23.5
+],
+"footprint": [
+18.0,
+28.0
+],
+"predicted_fp": [
+15.5,
+25.5
+],
+"height": 12.0,
+"top": 16.1,
+"centre": [
+0.0,
+0.25
+]
+},
+{
+"id": "structures/spart/temple",
+"obstruction": [
+17.5,
+35.5
+],
+"predicted": [
+14.0,
+33.0
+],
+"footprint": [
+19.0,
+37.0
+],
+"predicted_fp": [
+16.0,
+35.0
+],
+"height": 12.0,
+"top": 15.0,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/spart/tower_bolt",
+"obstruction": [
+7.5,
+7.5
+],
+"predicted": [
+6.5,
+7.0
+],
+"footprint": [
+10.0,
+10.0
+],
+"predicted_fp": [
+8.5,
+9.0
+],
+"height": 15.0,
+"top": 23.2,
+"centre": [
+0.0,
+-0.25
+]
+},
+{
+"id": "structures/spart/wall_long",
+"obstruction": [
+36.0,
+5.0
+],
+"predicted": [
+36.0,
+5.5
+],
+"footprint": [
+37.0,
+6.0
+],
+"predicted_fp": [
+37.5,
+6.5
+],
+"height": 12.5,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/spart/wall_medium",
+"obstruction": [
+24.0,
+5.0
+],
+"predicted": [
+24.0,
+5.5
+],
+"footprint": [
+25.0,
+6.0
+],
+"predicted_fp": [
+25.0,
+6.5
+],
+"height": 12.5,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/spart/wall_short",
+"obstruction": [
+12.0,
+5.0
+],
+"predicted": [
+12.0,
+5.5
+],
+"footprint": [
+13.0,
+6.0
+],
+"predicted_fp": [
+13.5,
+6.5
+],
+"height": 12.5,
+"top": 13.7,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/spart/wall_tower",
+"obstruction": [
+7.0,
+7.0
+],
+"predicted": [
+7.0,
+7.0
+],
+"footprint": [
+8.0,
+8.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 19.0,
+"top": 19.9,
+"centre": [
+0.0,
+-0.12
+]
+},
+{
+"id": "structures/spart/wonder",
+"obstruction": [
+34.0,
+63.0
+],
+"predicted": [
+17.0,
+40.0
+],
+"footprint": [
+35.0,
+64.0
+],
+"predicted_fp": [
+19.0,
+42.0
+],
+"height": 12.0,
+"top": 18.7,
+"centre": [
+1.12,
+4.38
+]
+},
+{
+"id": "structures/stall_big",
+"obstruction": [
+10.0,
+9.0
+],
+"predicted": [
+11.0,
+9.0
+],
+"footprint": [
+12.0,
+11.0
+],
+"predicted_fp": [
+13.0,
+11.0
+],
+"height": 8.0,
+"top": 5.5,
+"centre": [
+0.62,
+0.12
+]
+},
+{
+"id": "structures/stall_med",
+"obstruction": [
+13.0,
+6.0
+],
+"predicted": [
+15.0,
+6.5
+],
+"footprint": [
+15.0,
+8.0
+],
+"predicted_fp": [
+17.0,
+7.5
+],
+"height": 8.0,
+"top": 4.8,
+"centre": [
+0.12,
+0.0
+]
+},
+{
+"id": "structures/stall_small_a",
+"obstruction": [
+4.0,
+4.0
+],
+"predicted": [
+6.5,
+4.5
+],
+"footprint": [
+6.0,
+6.0
+],
+"predicted_fp": [
+8.0,
+6.0
+],
+"height": 8.0,
+"top": 4.6,
+"centre": [
+0.0,
+0.25
+]
+},
+{
+"id": "structures/stall_small_b",
+"obstruction": [
+4.0,
+4.0
+],
+"predicted": [
+6.5,
+5.0
+],
+"footprint": [
+6.0,
+6.0
+],
+"predicted_fp": [
+8.0,
+6.0
+],
+"height": 8.0,
+"top": 4.6,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/table_rectangle",
+"obstruction": [
+3.5,
+4.75
+],
+"predicted": [
+1.0,
+1.0
+],
+"footprint": [
+4.0,
+5.25
+],
+"predicted_fp": [
+3.0,
+3.0
+],
+"height": 4.0,
+"top": 2.0,
+"centre": [
+-1.25,
+-2.0
+]
+},
+{
+"id": "structures/table_square",
+"obstruction": [
+4.0,
+4.0
+],
+"predicted": [
+1.0,
+1.0
+],
+"footprint": [
+4.5,
+4.5
+],
+"predicted_fp": [
+3.0,
+3.0
+],
+"height": 4.0,
+"top": 2.0,
+"centre": [
+-1.5,
+1.5
+]
+},
+{
+"id": "structures/tent_arab",
+"obstruction": [
+10.0,
+10.0
+],
+"predicted": [
+11.5,
+10.5
+],
+"footprint": [
+12.0,
+11.0
+],
+"predicted_fp": [
+13.0,
+11.5
+],
+"height": 5.0,
+"top": 5.8,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/tent_bedouin",
+"obstruction": [
+10.0,
+10.0
+],
+"predicted": [
+10.0,
+11.5
+],
+"footprint": [
+12.0,
+12.0
+],
+"predicted_fp": [
+12.0,
+13.0
+],
+"height": 5.0,
+"top": 5.2,
+"centre": [
+0.38,
+-0.75
+]
+},
+{
+"id": "structures/tent_desert",
+"obstruction": [
+10.0,
+10.0
+],
+"predicted": [
+15.0,
+10.0
+],
+"footprint": [
+12.0,
+11.0
+],
+"predicted_fp": [
+15.5,
+11.5
+],
+"height": 5.0,
+"top": 6.3,
+"centre": [
+0.0,
+0.0
+]
+},
+{
+"id": "structures/tent_mace",
+"obstruction": [
+8.0,
+8.0
+],
+"predicted": [
+8.0,
+8.0
+],
+"footprint": [
+9.0,
+9.0
+],
+"predicted_fp": [
+9.5,
+9.0
+],
+"height": 5.0,
+"top": 4.5,
+"centre": [
+0.12,
+-0.62
+]
+},
+{
+"id": "structures/tent_rome",
+"obstruction": [
+8.0,
+8.0
+],
+"predicted": [
+7.5,
+8.0
+],
+"footprint": [
+11.0,
+11.0
+],
+"predicted_fp": [
+9.0,
+9.0
+],
+"height": 5.0,
+"top": 4.4,
+"centre": [
+0.75,
+0.12
+]
+},
+{
+"id": "structures/trading_post_celtic",
+"obstruction": [
+20.0,
+20.0
+],
+"predicted": [
+18.0,
+18.0
+],
+"footprint": [
+22.0,
+22.0
+],
+"predicted_fp": [
+20.0,
+20.0
+],
+"height": 8.0,
+"top": 9.8,
+"centre": [
+-0.12,
+-0.88
+]
+},
+{
+"id": "structures/trading_post_desert",
+"obstruction": [
+24.0,
+24.0
+],
+"predicted": [
+12.0,
+20.0
+],
+"footprint": [
+26.0,
+26.0
+],
+"predicted_fp": [
+14.0,
+22.0
+],
+"height": 8.0,
+"top": 12.5,
+"centre": [
+-7.12,
+-1.25
+]
+}
+]
+}
