@@ -31,3 +31,9 @@ Run python tools/audio/voice_audition.py from repo root (numpy, scipy, ffmpeg). 
 - male_attack: https://freesound.org/people/mf_gloom/sounds/517858/
 - female_labor: https://freesound.org/people/Keskaowl/sounds/507730/
 - female_labor2: https://freesound.org/people/DarkAliceNite/sounds/188363/
+
+## Owner listening feedback — 2026-12-21
+- Approved #4 group battle cry (14.64s), #5–7 fighting grunts, #8–9 attack grunts, #10–11 male lifting grunts, and #12 first female lifting grunt (26.24s).
+- Rejected #13–14 female lifting grunts; seek additional short, natural alternatives matching #12.
+- #1–3 solo battle cries remain unapproved (no explicit feedback); do not include in approved set yet.
+- Approval is for audition candidates, not final engine integration. Group cry should be a sparse collective rally cue; verify no intelligible modern/Norse words and actual event hooks. Acquire full-resolution CC0 masters and compare in-game before release.
