@@ -9,8 +9,9 @@ set -euo pipefail; cd "$(dirname "$0")/.."
 S=assets/dacian_set; I=assets/dacian_infantry; LOGS="${LOGS:-$HOME/.cache/dacians-0ad/build-logs}"; mkdir -p "$LOGS"
 PY="${ZEROAD_PYTHON:-}"; for p in "$PY" .venv/bin/python "$HOME/Projects/0ad-dev/.venv/bin/python" python3; do command -v "$p" >/dev/null 2>&1 && PY="$p" && break; done
 BL="${BLENDER:-$(PYTHONPATH=tools "$PY" -c 'from zeroad.convert import find_blender as f; print(f())')}"
+mkdir -p "$HOME/.cache/dacians-0ad"; exec 9>"$HOME/.cache/dacians-0ad/build.lock"; flock -n 9 || { echo "waiting for another build to finish"; flock 9; }      # `zeroad batch` always uses the same work folder
 PIDS=(); NAMES=()
-start() { local n="$1"; shift; echo "  $n"; "$@" >"$LOGS/$n.log" 2>&1 & PIDS+=($!); NAMES+=("$n"); }
+start() { local n="$1"; shift; echo "  $n"; "$@" >"$LOGS/$n.log" 2>&1 9>&- & PIDS+=($!); NAMES+=("$n"); }
 finish() {                                          # wait for every started step; stop with the log of the first that failed
   local bad=0 i; for i in "${!PIDS[@]}"; do wait "${PIDS[$i]}" || { echo "FAILED: ${NAMES[$i]}" >&2; tail -n 20 "$LOGS/${NAMES[$i]}.log" >&2; bad=1; }; done
   PIDS=(); NAMES=(); [ $bad = 0 ] || exit 1; }
@@ -27,7 +28,10 @@ if [ "${1:-}" != --convert-only ]; then
 fi
 echo "Game files"; start buildings ./zeroad batch $S/set.json; finish
 start infantry-pieces ./zeroad batch $I/set.json; finish
-start infantry-bodies ./zeroad skin $I/models/dac_body.blend $I/models/dac_body_cloak.blend --rig $I/rig/m_armor_pants_tunic_long.dae --mod mods/dacians --group skeletal/dac
+skins() { local rig="$1" n f=(); shift; for n in "$@"; do [ -f "$I/models/$n.blend" ] && f+=("$I/models/$n.blend"); done      # bodies that exist, one rig each
+  [ ${#f[@]} = 0 ] || start "bodies-$rig" ./zeroad skin "${f[@]}" --rig "$I/rig/$rig.dae" --mod mods/dacians --group skeletal/dac; }
+skins m_armor_pants_tunic_long dac_body dac_body_cloak dac_robe
+skins f_dress dac_dress
 start infantry-actors "$PY" $I/build_actors.py; finish
-cp $I/textures/dac_infantry_b.png mods/dacians/art/textures/skins/skeletal/dac/          # second tunic colour; batch copies only the first
+cp $I/textures/*.png mods/dacians/art/textures/skins/skeletal/dac/          # all colour variants; batch copies only the first sheet
 echo "Check"; ./zeroad validate mods/dacians | grep -v '^INFO'

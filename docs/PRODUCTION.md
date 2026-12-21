@@ -17,6 +17,9 @@ it. The tools write the **game files** into `mods/dacians`. Never edit game file
 2. Look at a shipped building of the same type: `./zeroad template structures/gaul/storehouse` (sizes, cost), `./zeroad export-actor structures/gauls/storehouse.xml /tmp/s.glb`
    (shape; keep it out of the repository).
 
+**One build at a time.** `batch` keeps its working files in `~/.cache/dacians-0ad/batch` whatever folder you start it from. Two builds at once, even from two copies of the project, can
+put one copy's model into the other. This happened on 2026-12-21. `examples/build_dacian_set.sh` waits for itself, but a `batch` you start by hand does not.
+
 ## A building
 
 ### 1. Model
@@ -119,7 +122,7 @@ A soldier is a **body** bound to the game's skeleton, plus **pieces** (weapon, s
 1. **Body.** Model it around the rest pose of `assets/dacian_infantry/rig/m_armor_pants_tunic_long.dae` (about 3.9 units to the top of the neck, front -Y). Name the vertex groups like the
    rig's bones and give each vertex one to four. `assets/dacian_infantry/build.py` does it by script:
    `$BL -b --factory-startup --python-exit-code 1 -P assets/dacian_infantry/build.py`
-2. **Bind it.** Unknown bone names stop the command.
+2. **Bind it.** Use the rig the body was made for (`f_dress.dae` for the woman's dress). Unknown bone names stop the command.
    ```bash
    ./zeroad skin assets/dacian_infantry/models/dac_body.blend --rig assets/dacian_infantry/rig/m_armor_pants_tunic_long.dae --mod mods/dacians --group skeletal/dac
    ```
