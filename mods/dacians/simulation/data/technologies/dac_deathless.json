@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Town Phase.",
-	"icon": "armor_corinthian.png",
+	"icon": "skull_swords.png",
 	"researchTime": 50,
 	"tooltip": "Infantry +5% health.",
 	"modifications": [

@@ -6,7 +6,7 @@
 		"civ": "dac"
 	},
 	"icon": "wall.png",
-	"tooltip": "City Walls and Defense Towers +20% health.",
+	"tooltip": "City Walls and Stone Towers +20% health.",
 	"modifications": [
 		{
 			"value": "Health/Max",
@@ -15,6 +15,6 @@
 	],
 	"affects": [
 		"Wall",
-		"DefenseTower"
+		"StoneTower"
 	]
 }
