@@ -9,6 +9,7 @@ import math, pathlib, sys
 import bpy
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/blender"))
 from neutral_path import neutral
+from keep import commit, describe, staging
 H = neutral(pathlib.Path(__file__).parent); OUT = H / "models"; OUT.mkdir(exist_ok=True)
 C = lambda i, j: (768 + 128 * i + 6, 512 + 128 * j + 6, 116, 116)
 UV = dict(tunic=(0, 0, 512, 512), sleeve=(512, 0, 256, 512), trousers=(768, 0, 256, 512), cloak=(0, 512, 512, 512), shield=(512, 512, 256, 512), skin=C(0, 0), shoe=C(1, 0), felt=C(0, 1), back=C(1, 1), blade=C(0, 2), wood=C(1, 2), iron=C(0, 3), bronze=C(1, 3))
@@ -219,8 +220,7 @@ def emit(name, m):
     for i, w in enumerate(m.w):
         for b, x in (w or {}).items(): (ob.vertex_groups.get(b) or ob.vertex_groups.new(name=b)).add([i], x, "REPLACE")
     mt = bpy.data.materials.new("dac_infantry"); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; bs.inputs["Roughness"].default_value = .85; im = nt.nodes.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(str(H / "textures/dac_infantry.png")); im.image.alpha_mode = "CHANNEL_PACKED"; nt.links.new(im.outputs["Color"], bs.inputs["Base Color"]); me.materials.append(mt); me.validate()
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f"{name}.blend"), relative_remap=True); bpy.ops.export_scene.gltf(filepath=str(OUT / f"{name}.glb"), export_format="GLB", export_image_format="JPEG"); me.calc_loop_triangles(); print("BUILT", name, len(me.loop_triangles), "tris")
-    b = OUT / f"{name}.blend1"; b.exists() and b.unlink()
+    new = staging(OUT); bpy.ops.wm.save_as_mainfile(filepath=str(new / f"{name}.blend"), relative_remap=True); now = describe(); bpy.ops.export_scene.gltf(filepath=str(new / f"{name}.glb"), export_format="GLB", export_image_format="JPEG"); me.calc_loop_triangles(); print("BUILT", name, len(me.loop_triangles), "tris"); commit(new, OUT, name, now)
 
 
 ALL = dict(dac_body=lambda: body(False), dac_body_cloak=lambda: body(True), dac_robe=lambda: body(True, "robe"), dac_dress=lambda: body(False, "dress"), dac_sica=sica, dac_falx=falx, dac_shield_oval=shield, dac_pileus=pileus, dac_helmet=helmet, dac_headscarf=headscarf, dac_draco=draco)

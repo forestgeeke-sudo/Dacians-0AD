@@ -6,7 +6,9 @@ from __future__ import annotations
 import argparse, hashlib, json, math, pathlib, shutil
 from concurrent.futures import ThreadPoolExecutor
 from lxml import etree
+from PIL import Image
 from .convert import dump, ensure_mod, footprint, prepare, write_mesh
+from .pictures import save
 
 
 def fill(e, d):
@@ -78,7 +80,7 @@ def batch(vfs, manifest, only=(), jobs=4, blender_work=None):
         if miss: raise SystemExit(f"{a['name']}: attach points missing in the model: {miss} (found {sorted(pts)})")
         dump(actor(a, D, tex, pts), mod / "art/actors" / a.get("actor", rel)); info = dict(triangles=[r["tris"] for r in r0], vertices=[r["verts"] for r in r0], engine_error=[r["check"]["max_position_error"] for r in r0])
         if a.get("template"):
-            icon = f"structures/{D['civ']}/{a['name']}.png"; ip = mod / "art/textures/ui/session/portraits" / icon; ip.parent.mkdir(parents=True, exist_ok=True); shutil.copy(r0[0]["dir"] / f"{a['meshes'][0]}_icon.png", ip); rp = r0[0]["rep"]; box = lambda k: [f(r["rep"][k][i] for r in r0) for i, f in enumerate((min, min, max, max))]; fp = footprint(box("solid"), box("outline"), max(r["rep"]["bounds"][1][2] for r in r0))
+            icon = f"structures/{D['civ']}/{a['name']}.png"; ip = mod / "art/textures/ui/session/portraits" / icon; ip.parent.mkdir(parents=True, exist_ok=True); save(Image.open(r0[0]["dir"] / f"{a['meshes'][0]}_icon.png"), ip); rp = r0[0]["rep"]; box = lambda k: [f(r["rep"][k][i] for r in r0) for i, f in enumerate((min, min, max, max))]; fp = footprint(box("solid"), box("outline"), max(r["rep"]["bounds"][1][2] for r in r0))
             for k in ("obstruction", "footprint"):
                 if a.get(k): fp[k] = tuple(a[k])
             if a.get("height"): fp["height"] = a["height"]

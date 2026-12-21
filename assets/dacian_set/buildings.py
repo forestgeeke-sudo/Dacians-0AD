@@ -8,6 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from kit import Kit, V, UP, DEEP, N, HERE
 sys.path.insert(0, str(HERE.parents[1] / "tools/blender"))
 from neutral_path import neutral
+from keep import commit, describe, staging
 rect = lambda x0, x1, y0, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
@@ -318,9 +319,9 @@ def export(name, K, out):
     def tex(f, nc): i = nt.nodes.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(str(HERE / "textures" / f), check_existing=True); i.image.colorspace_settings.name = "Non-Color" if nc else "sRGB"; i.image.alpha_mode = "CHANNEL_PACKED"; return i
     b = tex("dac_trim.png", 0); nt.links.new(b.outputs["Color"], bs.inputs["Base Color"]); q = tex("dac_trim_norm.png", 1); nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(q.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bs.inputs["Normal"])
     for k, (loc, rot) in K.props.items(): e = bpy.data.objects.new(k, None); e.empty_display_size = .4; e.location = loc; e.rotation_euler = (0, 0, rot); e.parent = ob; bpy.context.scene.collection.objects.link(e)
-    bpy.context.scene["zeroad"] = "assets/dacian_set/buildings.py " + name; out.mkdir(parents=True, exist_ok=True); bpy.context.view_layer.objects.active = ob; bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=str(out / f"{name}.blend"), relative_remap=True, compress=True)
+    bpy.context.scene["zeroad"] = "assets/dacian_set/buildings.py " + name; new = staging(out); bpy.context.view_layer.objects.active = ob; bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=str(new / f"{name}.blend"), relative_remap=True, compress=True); now = describe()
     nt.links.remove(bs.inputs["Normal"].links[0]); b.image.scale(1024, 1024)      # the GLB is self-contained with a half-size colour sheet; full textures stay shared
-    bpy.ops.export_scene.gltf(filepath=str(out / f"{name}.glb"), export_format="GLB", export_yup=True, export_extras=True, export_image_format="AUTO"); return bad
+    bpy.ops.export_scene.gltf(filepath=str(new / f"{name}.glb"), export_format="GLB", export_yup=True, export_extras=True, export_image_format="AUTO"); commit(new, out, name, now); return bad
 
 
 if __name__ == "__main__":
