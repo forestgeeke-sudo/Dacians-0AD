@@ -1,0 +1,356 @@
+{
+ "comment": "Source of truth for the generated building files. Rebuild: examples/build_dacian_set.sh",
+ "mod": "../../mods/dacians",
+ "label": "Dacians (development)",
+ "civ": "dac",
+ "models": "models",
+ "textures": "textures/dac_trim",
+ "group": "structural/dac",
+ "actor_dir": "structures/dacians",
+ "material": "player_trans_ao_norm_spec.xml",
+ "ao": 512,
+ "destruction": "small",
+ "assets": [
+  {
+   "name": "house",
+   "meshes": [
+    "house_a",
+    "house_b"
+   ],
+   "template": "structures/dac/house",
+   "parent": "template_structure_civic_house",
+   "generic_name": "House",
+   "history": "Two-room beam house on a stone base with a shingle roof, after the terrace houses of Sarmizegetusa Regia. Only the smaller room was plastered with clay.",
+   "props": [
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ]
+  },
+  {
+   "name": "civil_centre",
+   "meshes": [
+    "civil_centre"
+   ],
+   "template": "structures/dac/civil_centre",
+   "parent": "template_structure_civic_civil_centre",
+   "specific_name": "Dava",
+   "history": "A royal terrace: limestone retaining walls and stairway, a twenty-sided hall with a porch like the one excavated on terrace II of Sarmizegetusa Regia, and a small dwelling tower.",
+   "defensive": true,
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml",
+   "destruction": "medium",
+   "ao": 1024,
+   "props": [
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ],
+   "extra": {
+    "Trainer": {
+     "Entities": [
+      "units/{civ}/infantry_spearman_b",
+      "units/{civ}/infantry_javelineer_b",
+      "units/{civ}/cavalry_javelineer_b"
+     ]
+    }
+   }
+  },
+  {
+   "name": "storehouse",
+   "meshes": [
+    "storehouse"
+   ],
+   "template": "structures/dac/storehouse",
+   "parent": "template_structure_economic_storehouse",
+   "history": "Timber store with a loading gable. Iron blooms, dressed limestone and felled fir recall the workshops of the Orastie Mountains."
+  },
+  {
+   "name": "farmstead",
+   "meshes": [
+    "farmstead"
+   ],
+   "template": "structures/dac/farmstead",
+   "parent": "template_structure_economic_farmstead",
+   "history": "Round clay-walled house with a porch, like the round house on terrace V of Sarmizegetusa Regia, with a raised granary and a wattle yard.",
+   "props": [
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ],
+   "no_center": true,
+   "obstruction": [
+    15,
+    13
+   ],
+   "footprint": [
+    17,
+    15
+   ]
+  },
+  {
+   "name": "barracks",
+   "meshes": [
+    "barracks"
+   ],
+   "template": "structures/dac/barracks",
+   "parent": "template_structure_military_barracks",
+   "history": "Timber quarters stood beside the dwelling towers of Costesti-Cetatuie; their exact form is unknown. This hall, wing and yard are an interpretation.",
+   "destruction": "medium",
+   "ao": 1024,
+   "props": [
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ]
+  },
+  {
+   "name": "defense_tower",
+   "meshes": [
+    "defense_tower"
+   ],
+   "template": "structures/dac/defense_tower",
+   "parent": "template_structure_defensive_tower_stone",
+   "generic_name": "Tower House",
+   "history": "Dwelling towers with thick limestone bases, walls of lightly fired brick and tiled roofs guarded Costesti-Cetatuie and Blidaru. An outside stair led to the upper door.",
+   "defensive": true,
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml",
+   "height": 15
+  },
+  {
+   "name": "wall_gate_leaf",
+   "meshes": [
+    "wall_gate_leaf"
+   ],
+   "actor": "props/structures/dacians/wall_gate_leaf.xml",
+   "destruction": "",
+   "no_center": true,
+   "ao": 256
+  },
+  {
+   "name": "wall_long",
+   "meshes": [
+    "wall_long"
+   ],
+   "template": "structures/dac/wall_long",
+   "parent": "template_structure_defensive_wall_long",
+   "generic_name": "Murus Dacicus",
+   "history": "Two faces of dressed limestone, tied by oak beams set in swallow-tail sockets, with a fill of earth and rubble. The stone stood about two metres high; clay and timber continued above it.",
+   "no_center": true,
+   "auto_stages": false,
+   "obstruction": [
+    36,
+    5
+   ],
+   "footprint": [
+    37,
+    6
+   ],
+   "height": 7.6,
+   "destruction": "medium",
+   "turrets": {
+    "y": 7.7,
+    "x": [
+     1.5,
+     -1.5,
+     4.5,
+     -4.5,
+     7.5,
+     -7.5,
+     10.5,
+     -10.5
+    ],
+    "z": [
+     1,
+     -1
+    ]
+   },
+   "scaffold": "props/structures/construction/scaf_9x3_wall.xml"
+  },
+  {
+   "name": "wall_medium",
+   "meshes": [
+    "wall_medium"
+   ],
+   "template": "structures/dac/wall_medium",
+   "parent": "template_structure_defensive_wall_medium",
+   "generic_name": "Murus Dacicus",
+   "history": "Two faces of dressed limestone, tied by oak beams set in swallow-tail sockets, with a fill of earth and rubble. The stone stood about two metres high; clay and timber continued above it.",
+   "no_center": true,
+   "auto_stages": false,
+   "obstruction": [
+    24,
+    5
+   ],
+   "footprint": [
+    25,
+    6
+   ],
+   "height": 7.6,
+   "destruction": "medium",
+   "turrets": {
+    "y": 7.7,
+    "x": [
+     1.5,
+     -1.5,
+     4.5,
+     -4.5
+    ],
+    "z": [
+     1,
+     -1
+    ]
+   }
+  },
+  {
+   "name": "wall_short",
+   "meshes": [
+    "wall_short"
+   ],
+   "template": "structures/dac/wall_short",
+   "parent": "template_structure_defensive_wall_short",
+   "generic_name": "Murus Dacicus",
+   "history": "Two faces of dressed limestone, tied by oak beams set in swallow-tail sockets, with a fill of earth and rubble. The stone stood about two metres high; clay and timber continued above it.",
+   "no_center": true,
+   "auto_stages": false,
+   "obstruction": [
+    12,
+    5
+   ],
+   "footprint": [
+    13,
+    6
+   ],
+   "height": 7.6,
+   "destruction": "medium"
+  },
+  {
+   "name": "wall_tower",
+   "meshes": [
+    "wall_tower"
+   ],
+   "template": "structures/dac/wall_tower",
+   "parent": "template_structure_defensive_wall_tower",
+   "generic_name": "Curtain Tower",
+   "history": "The corner towers of Blidaru were eight metres square, with limestone walls two metres thick.",
+   "defensive": true,
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml",
+   "no_center": true,
+   "auto_stages": false,
+   "obstruction": [
+    8,
+    8
+   ],
+   "footprint": [
+    9,
+    9
+   ],
+   "height": 15,
+   "extra": {
+    "WallPiece": {
+     "Length": 8
+    }
+   }
+  },
+  {
+   "name": "wall_gate",
+   "meshes": [
+    "wall_gate"
+   ],
+   "template": "structures/dac/wall_gate",
+   "parent": "template_structure_defensive_wall_gate",
+   "generic_name": "Fortified Gate",
+   "history": "Gates were set beside or inside towers so that attackers exposed a flank. The width of the passage is a concession to the game.",
+   "no_center": true,
+   "auto_stages": false,
+   "footprint": [
+    37,
+    8
+   ],
+   "height": 12,
+   "destruction": "medium",
+   "ao": 1024,
+   "states": {
+    "gate_closed": [
+     [
+      "leaf_l_closed",
+      "props/structures/dacians/wall_gate_leaf.xml"
+     ],
+     [
+      "leaf_r_closed",
+      "props/structures/dacians/wall_gate_leaf.xml"
+     ]
+    ],
+    "gate_opening": [
+     [
+      "leaf_l_open",
+      "props/structures/dacians/wall_gate_leaf.xml"
+     ],
+     [
+      "leaf_r_open",
+      "props/structures/dacians/wall_gate_leaf.xml"
+     ]
+    ],
+    "gate_open": [
+     [
+      "leaf_l_open",
+      "props/structures/dacians/wall_gate_leaf.xml"
+     ],
+     [
+      "leaf_r_open",
+      "props/structures/dacians/wall_gate_leaf.xml"
+     ]
+    ],
+    "gate_closing": [
+     [
+      "leaf_l_closed",
+      "props/structures/dacians/wall_gate_leaf.xml"
+     ],
+     [
+      "leaf_r_closed",
+      "props/structures/dacians/wall_gate_leaf.xml"
+     ]
+    ]
+   },
+   "turrets": {
+    "y": 7.1,
+    "x": [
+     1.5,
+     -1.5,
+     4.5,
+     -4.5
+    ],
+    "z": [
+     0
+    ]
+   },
+   "extra": {
+    "Obstruction": {
+     "Obstructions": {
+      "Right": {
+       "@width": 12,
+       "@depth": 7,
+       "@x": 12,
+       "@z": 0
+      },
+      "Left": {
+       "@width": 12,
+       "@depth": 7,
+       "@x": -12,
+       "@z": 0
+      },
+      "Door": {
+       "@width": 12,
+       "@depth": 7,
+       "@x": 0,
+       "@z": 0
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -13,6 +13,16 @@ def native_collada():
         if p and os.path.exists(p): return p
 
 
+def skeletons(vfs) -> bytes:
+    """All skeleton definitions of the game in one document, as the engine loads them."""
+    from lxml import etree
+    if getattr(vfs, "_skel", None) is None:
+        out = etree.Element("skeletons")
+        for n in vfs.list("art/skeletons/", ".xml"): out.extend(etree.fromstring(vfs.read(n), etree.XMLParser(remove_comments=True)))
+        vfs._skel = etree.tostring(out)
+    return vfs._skel
+
+
 def dae_to_pmd(pairs, skeletons: bytes = None):
     """[(in.dae, out.pmd)] through libCollada; returns the converter's result and messages per file."""
     with tempfile.TemporaryDirectory(dir=pathlib.Path.home() / ".cache") as t:

@@ -19,6 +19,22 @@ class Kit:
 
     # ---- primitives
     def face(self, pts, uv, out=None, sm=False, idx=None):
+        """The game clamps model textures at u = 0 and 1 (ObjectEntry.cpp), so a strip may not repeat: shift it into range, or cut faces longer than the sheet."""
+        us = [t[0] for t in uv]; a, b = min(us), max(us); w = b - a
+        if w > 1.0005:
+            k = math.ceil(w - 5e-4); P = [V(p) for p in (pts if idx is None else [self.verts[i] for i in idx])]
+            for j in range(k):
+                lo, hi = a + w * j / k, a + w * (j + 1) / k; poly = list(zip(P, uv))
+                for lim, sg in ((lo, 1), (hi, -1)):
+                    o = []
+                    for (p0, t0), (p1, t1) in zip(poly, poly[1:] + poly[:1]):
+                        d0, d1 = sg * (t0[0] - lim), sg * (t1[0] - lim)
+                        if d0 >= -1e-7: o.append((p0, t0))
+                        if (d0 < -1e-7) != (d1 < -1e-7) and abs(d0 - d1) > 1e-9: f = d0 / (d0 - d1); q = (p0 + (p1 - p0) * f, tuple(x + (y - x) * f for x, y in zip(t0, t1))); (abs(d0) > 1e-7 and abs(d1) > 1e-7) and o.append(q)
+                    poly = o
+                len(poly) > 2 and self.face([p for p, _ in poly], [(t[0] - lo, t[1]) for _, t in poly], out, sm)
+            return
+        sh = -math.floor(a + 1e-6); sh -= max(0, b + sh - 1); uv = [(t[0] + sh, t[1]) for t in uv] if abs(sh) > 1e-9 else uv
         """pts counter-clockwise from outside, or any order plus `out`, a direction pointing outwards."""
         if idx is None: pts = [V(p) for p in pts]; idx = list(range(len(self.verts), len(self.verts) + len(pts))); self.verts.extend(pts)
         if out is not None:

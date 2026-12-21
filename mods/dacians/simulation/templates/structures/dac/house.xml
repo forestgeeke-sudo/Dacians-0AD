@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure_civic_house">
+  <Footprint>
+    <Square width="14.0" depth="10.0"/>
+    <Height>5.4</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_2x2</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>House</GenericName>
+    <History>Two-room beam house on a stone base with a shingle roof, after the terrace houses of Sarmizegetusa Regia. Only the smaller room was plastered with clay.</History>
+    <Icon>structures/dac/house.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="12.0" depth="8.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>10.6</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/house.xml</Actor>
+    <FoundationActor>structures/fndn_3x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

@@ -103,7 +103,7 @@ class ActorExporter:
         if real.endswith(".dae"):                                                  # mods may ship COLLADA: let the engine's converter read it
             import tempfile, pathlib; from . import engine
             with tempfile.TemporaryDirectory(dir=pathlib.Path.home() / ".cache") as t:
-                a, b = pathlib.Path(t) / "a.dae", pathlib.Path(t) / "a.pmd"; a.write_bytes(self.vfs.read(real)); r = engine.dae_to_pmd([(a, b)], self.vfs.read("art/skeletons/skeletons.xml") if self.vfs.exists("art/skeletons/skeletons.xml") else None)[0]
+                a, b = pathlib.Path(t) / "a.dae", pathlib.Path(t) / "a.pmd"; a.write_bytes(self.vfs.read(real)); r = engine.dae_to_pmd([(a, b)], engine.skeletons(self.vfs))[0]
                 if not b.exists(): self.warn.append(f"DAE conversion failed: {ref}: {r['messages'][-1:]}"); return None
                 return P.read_pmd(b.read_bytes())
         return P.read_pmd(self.vfs.read(real))

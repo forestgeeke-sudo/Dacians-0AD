@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="units/gaul/catafalque">
+  <!-- TEMPORARY stand-in for units/gaul/catafalque: replace with original content. -->
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Dacian Catafalque</GenericName>
+    <SpecificName disable=""/>
+    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+  </Identity>
+</Entity>

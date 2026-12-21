@@ -1,0 +1,70 @@
+{
+	"Code": "dac",
+	"Culture": "dac",
+	"Music": [
+		{
+			"File": "Celtic_Pride.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Cisalpine_Gaul.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Harvest_Festival.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Water's_Edge.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Sunrise.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "Harvest_Moon.ogg",
+			"Type": "peace"
+		}
+	],
+	"CivBonuses": [],
+	"WallSets": [
+		"structures/wallset_palisade",
+		"structures/dac/wallset_stone"
+	],
+	"StartEntities": [
+		{
+			"Template": "structures/dac/civil_centre"
+		},
+		{
+			"Template": "units/dac/support_civilian",
+			"Count": 4
+		},
+		{
+			"Template": "units/dac/infantry_spearman_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/dac/infantry_javelineer_b",
+			"Count": 2
+		},
+		{
+			"Template": "units/dac/cavalry_javelineer_b"
+		}
+	],
+	"AINames": [
+		"Burebista",
+		"Decebalus",
+		"Diurpaneus",
+		"Scorilo",
+		"Cotiso",
+		"Comosicus",
+		"Dromichaetes",
+		"Oroles",
+		"Rubobostes"
+	],
+	"SkirmishReplacements": {
+		"skirmish/structures/default_house_5": "structures/{civ}/house"
+	},
+	"SelectableInGameSetup": true
+}

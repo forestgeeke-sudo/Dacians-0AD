@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_player">
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Dacians</GenericName>
+    <History>The Dacians lived north of the lower Danube and around the Carpathians. Burebista united them in the first century BC. Under Decebalus their mountain capital, Sarmizegetusa Regia, was guarded by a ring of fortresses built of limestone, timber and clay, until Trajan conquered the kingdom in AD 106. Miners, smiths and farmers, they left terraced settlements, stone sanctuaries and superb ironwork.</History>
+    <Icon>emblems/emblem_dacians.png</Icon>
+  </Identity>
+</Entity>

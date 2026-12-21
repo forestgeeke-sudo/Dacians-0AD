@@ -1,0 +1,38 @@
+{
+ "comment": "Hand-held and worn pieces of the Dacian infantry. Bodies are bound with `zeroad skin`; see examples/build_dacian_set.sh",
+ "mod": "../../mods/dacians",
+ "civ": "dac",
+ "models": "models",
+ "textures": "textures/dac_infantry",
+ "group": "skeletal/dac",
+ "actor_dir": "props/units",
+ "material": "player_trans_norm_spec.xml",
+ "ao": 0,
+ "destruction": "",
+ "assets": [
+  {
+   "name": "dac_sica",
+   "meshes": [
+    "dac_sica"
+   ],
+   "actor": "props/units/weapons/dac_sica.xml",
+   "no_center": true
+  },
+  {
+   "name": "dac_shield_oval",
+   "meshes": [
+    "dac_shield_oval"
+   ],
+   "actor": "props/units/shields/dac_shield_oval.xml",
+   "no_center": true
+  },
+  {
+   "name": "dac_pileus",
+   "meshes": [
+    "dac_pileus"
+   ],
+   "actor": "props/units/helmets/dac_pileus.xml",
+   "no_center": true
+  }
+ ]
+}

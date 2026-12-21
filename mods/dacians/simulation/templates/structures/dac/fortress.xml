@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="structures/gaul/fortress">
+  <!-- TEMPORARY stand-in for structures/gaul/fortress: replace with original content. -->
+  <Identity>
+    <Civ>dac</Civ>
+    <SpecificName disable=""/>
+    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+  </Identity>
+</Entity>

@@ -5,8 +5,9 @@ import bpy, sys, math, argparse, pathlib
 from mathutils import Vector
 a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("files", nargs="+"); a.add_argument("--views", default="rts")
 a.add_argument("--size", type=int, default=900); a.add_argument("--samples", type=int, default=48); a.add_argument("--frame", type=int); a.add_argument("--zoom", type=float, default=1.0)
-a.add_argument("--ground", type=int, default=1); a.add_argument("--player", default="", help="R,G,B 0-255: preview player colour where an opaque base texture has alpha < 1")
+a.add_argument("--transparent", action="store_true"); a.add_argument("--ground", type=int, default=1); a.add_argument("--player", default="", help="R,G,B 0-255: preview player colour where an opaque base texture has alpha < 1")
 o = a.parse_args(sys.argv[sys.argv.index("--") + 1:])
+if o.transparent: o.ground = 0
 V = {"rts": (-45, 35), "front": (0, 4), "three": (-35, 14), "back": (145, 20), "side": (-90, 6), "right": (90, 6), "top": (0, 89), "close": (-25, 10)}
 def gpu():
     p = bpy.context.preferences.addons["cycles"].preferences
@@ -61,4 +62,4 @@ for f in o.files:
         loc = [inv @ (p - c) for p in pts[:: max(1, len(pts) // 4000)]]
         D = max(max(abs(p.x) / t, abs(p.y) / (t * .75)) + p.z for p in loc) * 1.06 / o.zoom
         cam.location = c + d * D; cam.data.clip_end = D * 6; cam.data.clip_start = D * .01
-        s.render.filepath = str(pathlib.Path(o.out).resolve() / f"{pathlib.Path(f).stem}_{v}.png"); bpy.ops.render.render(write_still=True)
+        s.render.film_transparent = o.transparent; s.render.filepath = str(pathlib.Path(o.out).resolve() / f"{pathlib.Path(f).stem}_{v}.png"); bpy.ops.render.render(write_still=True)

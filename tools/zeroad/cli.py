@@ -14,6 +14,9 @@ def main(argv=None):
     c.add_argument("--generic-name"); c.add_argument("--specific-name"); c.add_argument("--history"); c.add_argument("--group", default="structural"); c.add_argument("--actor-dir", default="structures"); c.add_argument("--material"); c.add_argument("--spec", help="specular texture for kept UVs"); c.add_argument("--prop", action="append", default=[], metavar="POINT=ACTOR"); c.add_argument("--destruction", default="small", choices=["", "small", "medium", "large"])
     c.add_argument("--buildable-by", action="append", default=[]); c.add_argument("--max-tris", type=int, default=8000); c.add_argument("--min-overlap", type=float, default=.93, help="reject simplification below this silhouette overlap (0-1)"); c.add_argument("--uv", default="auto", choices=["auto", "keep", "bake"]); c.add_argument("--tex", type=int, default=1024); c.add_argument("--ao", type=int, default=512); c.add_argument("--scale", type=float, default=1); c.add_argument("--fit", type=float, default=0); c.add_argument("--rotate", type=float, default=0); c.add_argument("--no-center", action="store_true")
     c.add_argument("--footprint", help="WxD override"); c.add_argument("--obstruction", help="WxD override"); c.add_argument("--work"); c.add_argument("--no-engine-check", action="store_true")
+    c = s.add_parser("batch", help="convert a building set that shares one texture sheet (docs/PRODUCTION.md)"); c.add_argument("manifest"); c.add_argument("--only", nargs="*", default=[]); c.add_argument("--jobs", type=int, default=4)
+    c = s.add_parser("skin", help="bind an original .blend mesh to a skeleton of the game (docs/PRODUCTION.md)"); c.add_argument("blend", nargs="+"); c.add_argument("--rig", required=True, help="COLLADA file that supplies the skeleton"); c.add_argument("--mod", required=True); c.add_argument("--group", required=True)
+    c = s.add_parser("scaffold-civ", help="labelled stand-in templates for everything a new civ still lacks"); c.add_argument("source"); c.add_argument("civ"); c.add_argument("mod"); c.add_argument("--config", help="JSON with exclude, names, actors, icons"); c.add_argument("--table", help="write a Markdown list of the stand-ins")
     c = s.add_parser("validate", help="check a mod folder"); c.add_argument("mod"); c.add_argument("--json")
     c = s.add_parser("export-actor", help="game actor -> GLB"); c.add_argument("actor"); c.add_argument("out"); c.add_argument("--select", nargs="*", default=[]); c.add_argument("--anim", help="animation name or * (skinned actors)"); c.add_argument("--tex", type=int, default=1024)
     c = s.add_parser("deps", help="every file an actor needs, over all variants"); c.add_argument("actor")
@@ -28,6 +31,14 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.c == "convert":
         from .convert import convert; r = convert(a, _vfs(a)); r.pop("prepare"); print(json.dumps(r, indent=1))
+    elif a.c == "batch":
+        from .batch import batch
+        for n, r in batch(_vfs(a), a.manifest, a.only, a.jobs).items(): print(n, json.dumps(r))
+    elif a.c == "skin":
+        from .skin import skin; v = _vfs(a)
+        for b in a.blend: print(json.dumps(skin(v, b, a.mod, a.group, a.rig)))
+    elif a.c == "scaffold-civ":
+        from .civ import scaffold; k = json.loads(pathlib.Path(a.config).read_text()) if a.config else {}; r = scaffold(_vfs(a), a.source, a.civ, a.mod, k.get("exclude", ()), a.table, k.get("names"), k.get("actors"), k.get("icons")); print(f"{len(r)} stand-in templates")
     elif a.c == "validate":
         from .validate import validate; r = validate(a.mod, ("mod", "public", *a.mods)); [print("INFO ", x) for x in r["info"]]; [print("WARN ", x) for x in r["warnings"]]; [print("ERROR", x) for x in r["errors"]]; print(f"{len(r['errors'])} errors, {len(r['warnings'])} warnings")
         if a.json: pathlib.Path(a.json).write_text(json.dumps(r, indent=1))

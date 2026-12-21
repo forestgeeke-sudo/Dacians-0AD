@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="units/gaul/cavalry_javelineer_b">
+  <!-- TEMPORARY stand-in for units/gaul/cavalry_javelineer_b: replace with original content. -->
+  <Identity>
+    <Civ>dac</Civ>
+    <SelectionGroupName>units/dac/cavalry_javelineer_b</SelectionGroupName>
+    <SpecificName disable=""/>
+    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+  </Identity>
+  <Promotion>
+    <Entity>units/dac/cavalry_javelineer_a</Entity>
+  </Promotion>
+</Entity>

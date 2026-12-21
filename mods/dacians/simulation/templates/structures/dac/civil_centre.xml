@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure_civic_civil_centre">
+  <Footprint>
+    <Square width="24.0" depth="26.0"/>
+    <Height>9.4</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>dac</Civ>
+    <SpecificName>Dava</SpecificName>
+    <History>A royal terrace: limestone retaining walls and stairway, a twenty-sided hall with a porch like the one excavated on terrace II of Sarmizegetusa Regia, and a small dwelling tower.</History>
+    <Icon>structures/dac/civil_centre.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="23.0" depth="25.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>17.1</HeightOffset>
+  </StatusBars>
+  <Trainer>
+    <Entities datatype="tokens">units/{civ}/infantry_spearman_b units/{civ}/infantry_javelineer_b units/{civ}/cavalry_javelineer_b</Entities>
+  </Trainer>
+  <VisualActor>
+    <Actor>structures/dacians/civil_centre.xml</Actor>
+    <FoundationActor>structures/fndn_6x7.xml</FoundationActor>
+  </VisualActor>
+</Entity>

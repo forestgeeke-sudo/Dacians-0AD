@@ -1,0 +1,10 @@
+{
+  "name": "dacians",
+  "version": "0.2.0",
+  "label": "Dacians (development)",
+  "url": "https://github.com/forestgeeke-sudo/Dacians-0AD",
+  "description": "Playable development version of the Dacian civilization. Original buildings and a first original soldier; most other units are temporary stand-ins.",
+  "dependencies": [
+    "0ad=0.28.0"
+  ]
+}

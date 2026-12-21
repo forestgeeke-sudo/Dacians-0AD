@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_wallset">
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Murus Dacicus</GenericName>
+    <History>Limestone-faced walls tied with oak beams protected the fortresses of the Orastie Mountains, a UNESCO World Heritage site since 1999.</History>
+    <Icon>structures/dac/wall_long.png</Icon>
+  </Identity>
+  <WallSet>
+    <Templates>
+      <Tower>structures/dac/wall_tower</Tower>
+      <Gate>structures/dac/wall_gate</Gate>
+      <WallLong>structures/dac/wall_long</WallLong>
+      <WallMedium>structures/dac/wall_medium</WallMedium>
+      <WallShort>structures/dac/wall_short</WallShort>
+    </Templates>
+    <MaxTowerOverlap>0.80</MaxTowerOverlap>
+    <MinTowerOverlap>0.05</MinTowerOverlap>
+  </WallSet>
+</Entity>

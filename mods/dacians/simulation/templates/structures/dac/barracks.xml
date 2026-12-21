@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure_military_barracks">
+  <Footprint>
+    <Square width="21.0" depth="20.0"/>
+    <Height>6.3</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_5x5</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>dac</Civ>
+    <History>Timber quarters stood beside the dwelling towers of Costesti-Cetatuie; their exact form is unknown. This hall, wing and yard are an interpretation.</History>
+    <Icon>structures/dac/barracks.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="19.0" depth="18.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>12.1</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/barracks.xml</Actor>
+    <FoundationActor>structures/fndn_5x5.xml</FoundationActor>
+  </VisualActor>
+</Entity>

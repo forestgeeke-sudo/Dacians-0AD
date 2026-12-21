@@ -1,0 +1,8 @@
+{
+ "exclude": ["assembly", "hero_", "champion_fanatic", "champion_infantry_trumpeter", "support_female_citizen", "tavern", "range", "rotarymill"],
+ "names": {"Gallic Laborer": "Dacian Laborer", "Gallic Noble Cavalry": "Noble Cavalry", "Druid": "Priest", "Gallic Catafalque": "Dacian Catafalque", "Sanctuary of Corent": "Sanctuary"},
+ "actors": {"units/dac/infantry_spearman_b": "units/dacians/infantry_spearman_b.xml", "units/dac/infantry_spearman_a": "units/dacians/infantry_spearman_a.xml", "units/dac/infantry_spearman_e": "units/dacians/infantry_spearman_e.xml",
+  "units/dac/infantry_javelineer_b": "units/dacians/infantry_javelineer_b.xml", "units/dac/infantry_javelineer_a": "units/dacians/infantry_javelineer_a.xml", "units/dac/infantry_javelineer_e": "units/dacians/infantry_javelineer_e.xml",
+  "units/dac/infantry_slinger_b": "units/dacians/infantry_slinger_b.xml", "units/dac/infantry_slinger_a": "units/dacians/infantry_slinger_a.xml", "units/dac/infantry_slinger_e": "units/dacians/infantry_slinger_e.xml"},
+ "icons": {"units/dac/infantry_spearman": "units/dac/infantry_spearman.png", "units/dac/infantry_javelineer": "units/dac/infantry_javelineer.png", "units/dac/infantry_slinger": "units/dac/infantry_slinger.png"}
+}

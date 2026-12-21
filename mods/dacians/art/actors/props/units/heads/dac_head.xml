@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shipped bearded and long-haired heads, combined for the Dacian commoners whom ancient writers called "long-haired". -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="4" name="long-hair-beard">
+      <mesh>props/new/head_beard_longhair.dae</mesh>
+    </variant>
+    <variant frequency="1" name="beard-large">
+      <mesh>props/new/head_beard_large.dae</mesh>
+    </variant>
+    <variant frequency="1" name="beard-small">
+      <mesh>props/new/head_beard_small.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="face-a">
+      <textures>
+        <texture file="props/head/celt_a.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="face-b">
+      <textures>
+        <texture file="props/head/celt_b.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="face-c">
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="hair-dark-brown">
+      <color>75 61 38</color>
+    </variant>
+    <variant frequency="3" name="hair-brown">
+      <color>99 82 53</color>
+    </variant>
+    <variant frequency="2" name="hair-medium-brown">
+      <color>138 110 61</color>
+    </variant>
+    <variant frequency="1" name="hair-fair">
+      <color>186 154 92</color>
+    </variant>
+  </group>
+  <material>objectcolor_norm_spec.xml</material>
+</actor>

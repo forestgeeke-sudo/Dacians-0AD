@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="base" file="structures/defensive_building.xml">
+      <props>
+        <prop actor="particle/smoke_small_light.xml" attachpoint="smoke"/>
+      </props>
+      <textures>
+        <texture file="structural/dac/dac_trim.png" name="baseTex"/>
+        <texture file="structural/dac/dac_trim_norm.png" name="normTex"/>
+        <texture file="structural/dac/dac_trim_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="civil_centre">
+      <mesh>structural/dac/civil_centre.dae</mesh>
+      <textures>
+        <texture file="structural/dac/ao/civil_centre.png" name="aoTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="ungarrisoned"/>
+    <variant name="garrisoned">
+      <props>
+        <prop actor="props/special/common/garrison_flag_celt.xml" attachpoint="garrisoned" selectable="false"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="alive"/>
+    <variant file="structures/destruction_medium.xml">
+      <props>
+        <prop attachpoint="smoke"/>
+      </props>
+    </variant>
+  </group>
+  <material>player_trans_ao_norm_spec.xml</material>
+</actor>

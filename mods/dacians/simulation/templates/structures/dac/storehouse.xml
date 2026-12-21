@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure_economic_storehouse">
+  <Footprint>
+    <Square width="13.0" depth="14.5"/>
+    <Height>5.7</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_3x3</SpawnEntityOnDeath>
+  </Health>
+  <Identity>
+    <Civ>dac</Civ>
+    <History>Timber store with a loading gable. Iron blooms, dressed limestone and felled fir recall the workshops of the Orastie Mountains.</History>
+    <Icon>structures/dac/storehouse.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="11.0" depth="12.5"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>11.1</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/storehouse.xml</Actor>
+    <FoundationActor>structures/fndn_3x3.xml</FoundationActor>
+  </VisualActor>
+</Entity>

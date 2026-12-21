@@ -42,7 +42,7 @@ def validate(mod, base=("mod", "public"), schema=None):
             if real:
                 if real.endswith(".dae"):
                     with tempfile.TemporaryDirectory(dir=pathlib.Path.home() / ".cache") as t:
-                        t = pathlib.Path(t); (t / "a.dae").write_bytes(v.read(real)); q = engine.dae_to_pmd([(t / "a.dae", t / "a.pmd")], v.read("art/skeletons/skeletons.xml") if v.exists("art/skeletons/skeletons.xml") else None)[0]
+                        t = pathlib.Path(t); (t / "a.dae").write_bytes(v.read(real)); q = engine.dae_to_pmd([(t / "a.dae", t / "a.pmd")], engine.skeletons(v))[0]
                         err += [f"{real}: {m}" for s, m in q["messages"] if s == "error"]; warn += [f"{real}: {m}" for s, m in q["messages"] if s == "warning"]; m = pmd.read_pmd((t / "a.pmd").read_bytes()) if (t / "a.pmd").exists() else None
                 else: m = pmd.read_pmd(v.read(real))
                 if m is None: err.append(f"{real}: conversion produced nothing"); continue
@@ -73,7 +73,7 @@ def validate(mod, base=("mod", "public"), schema=None):
                         c = T.load(u)["Entity"].get_v("Builder/Entities", "").split(); uc = T.load(u)["Entity"].get_v("Identity/Civ", "")
                         if n in [x.replace("{civ}", uc).replace("{native}", uc) for x in c]: by.append(u)
                 info.append(f"{n}: footprint {fs and (fs['@width'].v, fs['@depth'].v)}, obstruction {ob and (ob['@width'].v, ob['@depth'].v)}, category {t.get_v('BuildRestrictions/Category')}, territory {t.get_v('BuildRestrictions/Territory')}, cost {({k: r.v for k, r in t.at('Cost/Resources').items() if r.v != '0'})}, needs {t.get_v('Identity/Requirements/Techs')}, health {t.get_v('Health/Max')}; buildable by {len(by)} unit template(s) {by[:3]}")
-                if not by: warn.append(f"{n}: no unit template can build it")
+                if not by and t.get_v("BuildRestrictions/Category") != "Wall": warn.append(f"{n}: no unit template can build it")
         elif f.startswith("maps/") and f.endswith(".pmp"):
             try:
                 m = pmp.read_pmp(p.read_bytes()); known = {q.split("/")[-1][:-4] for q in v.list("art/terrains/", ".xml")}; err += [f"{f}: unknown terrain texture {t}" for t in m.textures if t and t not in known]

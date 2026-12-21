@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure_defensive_wall_gate">
+  <Footprint>
+    <Square width="37.0" depth="8.0"/>
+    <Height>12</Height>
+  </Footprint>
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Fortified Gate</GenericName>
+    <History>Gates were set beside or inside towers so that attackers exposed a flank. The width of the passage is a concession to the game.</History>
+    <Icon>structures/dac/wall_gate.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Obstructions>
+      <Right width="12" depth="7" x="12" z="0"/>
+      <Left width="12" depth="7" x="-12" z="0"/>
+      <Door width="12" depth="7" x="0" z="0"/>
+    </Obstructions>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>16.7</HeightOffset>
+  </StatusBars>
+  <TurretHolder>
+    <TurretPoints>
+      <One>
+        <X>1.5</X>
+        <Y>7.1</Y>
+        <Z>0</Z>
+      </One>
+      <Two>
+        <X>-1.5</X>
+        <Y>7.1</Y>
+        <Z>0</Z>
+      </Two>
+      <Three>
+        <X>4.5</X>
+        <Y>7.1</Y>
+        <Z>0</Z>
+      </Three>
+      <Four>
+        <X>-4.5</X>
+        <Y>7.1</Y>
+        <Z>0</Z>
+      </Four>
+    </TurretPoints>
+  </TurretHolder>
+  <VisualActor>
+    <Actor>structures/dacians/wall_gate.xml</Actor>
+  </VisualActor>
+</Entity>

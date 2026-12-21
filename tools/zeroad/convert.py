@@ -68,21 +68,31 @@ def make_buildable(vfs, mod, unit, template):
     dump(x, cur)
 
 
-def convert(o, vfs=None):
+def prepare(o):
+    """Blender stage: source model -> neutral geometry, textures, AO and icon in a work folder. Returns (report, geometry, folder)."""
     work = pathlib.Path(o.work or pathlib.Path.home() / ".cache/dacians-0ad/convert") / o.name; shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
     cmd = [find_blender(), "-b", "--factory-startup", "-P", str(HERE / "blender/prepare_asset.py"), "--", str(pathlib.Path(o.source).resolve()), str(work), o.name, "--max-tris", str(o.max_tris), "--uv", o.uv, "--tex", str(o.tex), "--ao", str(o.ao), "--scale", str(o.scale), "--rotate", str(o.rotate), "--fit", str(o.fit)] + (["--no-center"] if o.no_center else [])
     r = subprocess.run(cmd, capture_output=True, text=True); (work / "blender.log").write_text(r.stdout + r.stderr); rep = work / f"{o.name}_prepare.json"
     if not rep.exists(): raise SystemExit("Blender stage failed:\n" + "\n".join((r.stdout + r.stderr).splitlines()[-15:]))
-    rep = json.loads(rep.read_text()); z = np.load(work / f"{o.name}.npz"); mod = ensure_mod(o.mod); sk = mod / "art/textures/skins" / o.group; ms = mod / "art/meshes" / o.group; sk.mkdir(parents=True, exist_ok=True); ms.mkdir(parents=True, exist_ok=True)
-    sh = rep.get("shape_check")
+    rep = json.loads(rep.read_text()); sh = rep.get("shape_check")
     if sh and min(sh["silhouette_overlap"]) < o.min_overlap: raise SystemExit(f"simplification changed the shape too much: {sh}. Raise --max-tris, simplify the source by hand, or lower --min-overlap to accept it")
-    m = dae.to_pmd(z)
+    return rep, np.load(work / f"{o.name}.npz"), work
+
+
+def write_mesh(o, rep, z, work, mod, group):
+    """Neutral geometry -> mod .dae, checked against the engine's own converter."""
+    ms = mod / "art/meshes" / group; ms.mkdir(parents=True, exist_ok=True); m = dae.to_pmd(z)
     if len(m.pos) > 65535: raise SystemExit(f"{len(m.pos)} vertices: PMD indices are 16-bit; lower --max-tris")
     (ms / f"{o.name}.dae").write_bytes(dae.write_dae(z, o.name)); check = None
     if not o.no_engine_check:                                               # ground truth: the engine's converter must give the same mesh
         res = engine.dae_to_pmd([(ms / f"{o.name}.dae", work / "engine.pmd")])[0]; bad = [t for s, t in res["messages"] if s != "info"]
         if res["result"]: raise SystemExit(f"engine converter rejected the mesh: {bad}")
         g = pmd.read_pmd((work / "engine.pmd").read_bytes()); err = float(np.abs(g.pos[g.faces.astype(int)] - m.pos[m.faces.astype(int)]).max()) if g.faces.shape == m.faces.shape else None; check = dict(result=0, warnings=bad, max_position_error=err, verts=len(g.pos), props=[p.name for p in g.props])
+    return m, check
+
+
+def convert(o, vfs=None):
+    rep, z, work = prepare(o); mod = ensure_mod(o.mod); sk = mod / "art/textures/skins" / o.group; sk.mkdir(parents=True, exist_ok=True); m, check = write_mesh(o, rep, z, work, mod, o.group)
     tex = {}
     for k, suf in (("baseTex", ""), ("normTex", "_norm"), ("specTex", "_spec"), ("aoTex", "_ao")):
         src = work / f"{o.name}{suf}.png"

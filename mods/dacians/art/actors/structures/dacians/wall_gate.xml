@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="base">
+      <textures>
+        <texture file="structural/dac/dac_trim.png" name="baseTex"/>
+        <texture file="structural/dac/dac_trim_norm.png" name="normTex"/>
+        <texture file="structural/dac/dac_trim_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="wall_gate">
+      <mesh>structural/dac/wall_gate.dae</mesh>
+      <textures>
+        <texture file="structural/dac/ao/wall_gate.png" name="aoTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="gate_closed" frequency="1">
+      <props>
+        <prop actor="props/structures/dacians/wall_gate_leaf.xml" attachpoint="leaf_l_closed"/>
+        <prop actor="props/structures/dacians/wall_gate_leaf.xml" attachpoint="leaf_r_closed"/>
+      </props>
+    </variant>
+    <variant name="gate_opening">
+      <props>
+        <prop actor="props/structures/dacians/wall_gate_leaf.xml" attachpoint="leaf_l_open"/>
+        <prop actor="props/structures/dacians/wall_gate_leaf.xml" attachpoint="leaf_r_open"/>
+      </props>
+    </variant>
+    <variant name="gate_open">
+      <props>
+        <prop actor="props/structures/dacians/wall_gate_leaf.xml" attachpoint="leaf_l_open"/>
+        <prop actor="props/structures/dacians/wall_gate_leaf.xml" attachpoint="leaf_r_open"/>
+      </props>
+    </variant>
+    <variant name="gate_closing">
+      <props>
+        <prop actor="props/structures/dacians/wall_gate_leaf.xml" attachpoint="leaf_l_closed"/>
+        <prop actor="props/structures/dacians/wall_gate_leaf.xml" attachpoint="leaf_r_closed"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="alive"/>
+    <variant file="structures/destruction_medium.xml">
+      <props>
+        <prop attachpoint="leaf_l_open"/>
+        <prop attachpoint="leaf_r_closed"/>
+        <prop attachpoint="leaf_l_closed"/>
+        <prop attachpoint="leaf_r_open"/>
+      </props>
+    </variant>
+  </group>
+  <material>player_trans_ao_norm_spec.xml</material>
+</actor>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure_defensive_wall_short">
+  <Footprint>
+    <Square width="13.0" depth="6.0"/>
+    <Height>7.6</Height>
+  </Footprint>
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Murus Dacicus</GenericName>
+    <History>Two faces of dressed limestone, tied by oak beams set in swallow-tail sockets, with a fill of earth and rubble. The stone stood about two metres high; clay and timber continued above it.</History>
+    <Icon>structures/dac/wall_short.png</Icon>
+  </Identity>
+  <Obstruction>
+    <Static width="12.0" depth="5.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>10.9</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/wall_short.xml</Actor>
+  </VisualActor>
+</Entity>
