@@ -31,7 +31,7 @@ new = []
 for x in objs:
     me = bpy.data.meshes.new_from_object(x.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg); me.transform(x.matrix_world)
     if x.matrix_world.determinant() < 0: me.flip_normals()
-    if not me.uv_layers: me.uv_layers.new(name="UVMap")
+    if not me.uv_layers: me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.zeros(len(me.loops) * 2, "f4"))   # Blender's default makes every face an island, which blocks simplification
     me.uv_layers[0].name = "UVMap"; me.uv_layers[0].active_render = True
     while len(me.uv_layers) > 1: me.uv_layers.remove(me.uv_layers[-1])
     n = bpy.data.objects.new("part", me); S.collection.objects.link(n); new.append(n)
@@ -62,10 +62,28 @@ rep.update(solid=box, bounds=[lo.tolist(), hi.tolist()], outline=[float(x) for x
 tris = sum(len(p.vertices) - 2 for p in me.polygons)
 def mod(kind, **k):
     m = ob.modifiers.new("m", kind); [setattr(m, x, y) for x, y in k.items()]; bpy.ops.object.modifier_apply(modifier=m.name)
+def silhouettes(me, n=160):
+    """Filled outlines seen from three directions, on a grid fixed by the source bounds. Used to prove that simplification kept the shape."""
+    me.calc_loop_triangles(); v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", v); t = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get("vertices", t); T = (v.reshape(-1, 3)[t].reshape(-1, 3, 3) - lo) / max(hi - lo) * (n - 1); r = []
+    for ax in ((1, 2), (0, 2), (0, 1)):
+        g = np.zeros((n + 1, n + 1), bool)
+        Q = T[:, :, ax]; big = np.ptp(Q, axis=1).max(1) > 3; w = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, 0], [0, .5, .5], [.5, 0, .5], [1 / 3, 1 / 3, 1 / 3], [.6, .2, .2], [.2, .6, .2], [.2, .2, .6]])
+        d = np.round(np.einsum("kv,nvd->nkd", w, Q[~big])).astype(int).reshape(-1, 2).clip(0, n); g[d[:, 0], d[:, 1]] = True      # small triangles: samples are dense enough
+        for q in Q[big]:
+            x0, y0 = np.floor(q.min(0)).astype(int); x1, y1 = np.ceil(q.max(0)).astype(int); X, Y = np.mgrid[max(x0, 0):min(x1, n) + 1, max(y0, 0):min(y1, n) + 1]
+            e = [(q[(i + 1) % 3, 0] - q[i, 0]) * (Y - q[i, 1]) - (q[(i + 1) % 3, 1] - q[i, 1]) * (X - q[i, 0]) for i in range(3)]; g[X, Y] |= (np.minimum.reduce(e) >= 0) | (np.maximum.reduce(e) <= 0)
+        r.append(g)
+    return r
+def area(me): return sum(p.area for p in me.polygons)
 if tris > o.max_tris:
-    mod("TRIANGULATE")
-    # weld only within equal UV islands is not possible with the plain operator, so decimate keeps the original seams
-    mod("DECIMATE", ratio=o.max_tris / tris, use_collapse_triangulate=True); step("decimate", before=tris, after=len(ob.data.polygons))
+    src, a0 = silhouettes(me), area(me); size = float(max(hi - lo)); log = []
+    count = lambda: sum(len(p.vertices) - 2 for p in ob.data.polygons)
+    mod("WELD", merge_threshold=size * 1e-5); log.append(["weld", count()])      # glTF splits vertices at hard edges; collapsing such loose faces destroys the model
+    for ang in (1, 3, 6, 10):                                                    # remove detail that lies in flat areas first
+        if count() <= o.max_tris: break
+        mod("DECIMATE", decimate_type="DISSOLVE", angle_limit=math.radians(ang), delimit={"MATERIAL", "SEAM", "UV"}); log.append([f"dissolve {ang} deg", count()])
+    if count() > o.max_tris: mod("TRIANGULATE"); mod("DECIMATE", ratio=o.max_tris / count(), use_collapse_triangulate=True); log.append(["collapse", count()])
+    out_ = silhouettes(ob.data); iou = [round(float((x & y).sum() / max(1, (x | y).sum())), 3) for x, y in zip(src, out_)]; rep["shape_check"] = dict(silhouette_overlap=iou, area_ratio=round(area(ob.data) / a0, 3)); step("simplify", before=tris, after=count(), passes=log, **rep["shape_check"])
 me = ob.data
 
 
@@ -176,6 +194,7 @@ if o.dae45:
 # --- interface icon
 if o.icon:
     lo, hi = bounds(me); g = bpy.data.objects.new("s", bpy.data.lights.new("s", "SUN")); g.data.energy = 3.5; g.data.color = (1, .95, .86); g.rotation_euler = (math.radians(48), 0, math.radians(-20)); S.collection.objects.link(g)
+    bpy.ops.mesh.primitive_plane_add(size=400); bpy.context.object.is_holdout = True                 # hides buried foundations
     w.use_nodes = True; bg = next((n for n in w.node_tree.nodes if n.type == "BACKGROUND"), None)
     if bg: bg.inputs[0].default_value = (.55, .62, .72, 1); bg.inputs[1].default_value = .8
     cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); S.collection.objects.link(cam); S.camera = cam; cam.data.type = "ORTHO"; d = Vector((-.52, -.72, .46)).normalized(); cam.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); c = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, max(0, hi[2]) / 2)); cam.location = c + d * 60

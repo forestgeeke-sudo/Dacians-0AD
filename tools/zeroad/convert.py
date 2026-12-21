@@ -74,6 +74,8 @@ def convert(o, vfs=None):
     r = subprocess.run(cmd, capture_output=True, text=True); (work / "blender.log").write_text(r.stdout + r.stderr); rep = work / f"{o.name}_prepare.json"
     if not rep.exists(): raise SystemExit("Blender stage failed:\n" + "\n".join((r.stdout + r.stderr).splitlines()[-15:]))
     rep = json.loads(rep.read_text()); z = np.load(work / f"{o.name}.npz"); mod = ensure_mod(o.mod); sk = mod / "art/textures/skins" / o.group; ms = mod / "art/meshes" / o.group; sk.mkdir(parents=True, exist_ok=True); ms.mkdir(parents=True, exist_ok=True)
+    sh = rep.get("shape_check")
+    if sh and min(sh["silhouette_overlap"]) < o.min_overlap: raise SystemExit(f"simplification changed the shape too much: {sh}. Raise --max-tris, simplify the source by hand, or lower --min-overlap to accept it")
     m = dae.to_pmd(z)
     if len(m.pos) > 65535: raise SystemExit(f"{len(m.pos)} vertices: PMD indices are 16-bit; lower --max-tris")
     (ms / f"{o.name}.dae").write_bytes(dae.write_dae(z, o.name)); check = None
@@ -103,4 +105,4 @@ def convert(o, vfs=None):
     if o.footprint: fp["footprint"] = tuple(map(float, o.footprint.split("x")))
     if o.template: dump(template_xml(o, fp, actor, icon), mod / f"simulation/templates/{o.template}.xml")
     for u in o.buildable_by: make_buildable(vfs, mod, u, o.template)
-    out = dict(name=o.name, mod=str(mod), actor=actor, template=o.template, material=material, textures=tex, footprint=fp, triangles=len(m.faces), vertices=len(m.pos), attach_points=sorted(have), engine_check=check, prepare=rep); (work / "report.json").write_text(json.dumps(out, indent=1)); return out
+    out = dict(name=o.name, mod=str(mod), actor=actor, template=o.template, material=material, shape_check=rep.get('shape_check'), textures=tex, footprint=fp, triangles=len(m.faces), vertices=len(m.pos), attach_points=sorted(have), engine_check=check, prepare=rep); (work / "report.json").write_text(json.dumps(out, indent=1)); return out
