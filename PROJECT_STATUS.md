@@ -18,7 +18,7 @@ Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 `./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 41 pass. Every original building and unit was looked at in Atlas on the graphics card.
 
 ## Still borrowed
-17 templates use Gallic models or numbers: market, arsenal, stable, dock, corral, outposts, ships, ram, trader ([list](docs/STANDINS.md)).
+10 templates use Gallic models or numbers: field, ships, ram, trader, catafalque ([list](docs/STANDINS.md)). Every building except the field is our own.
 The bolt shooter shows a Greek crew. Heads, horses, spears, bows, animations and combat sounds are the game's own, used by reference. Music, unit replies, horn, battle cry, smithy, door and timber sounds are ours to ship (docs/AUDIO.md).
 
 ## Open, for the owner

@@ -1,9 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="structures/gaul/market">
-  <!-- TEMPORARY stand-in for structures/gaul/market: replace with original content. -->
+<Entity parent="template_structure_economic_market">
+  <Footprint>
+    <Square width="22.0" depth="23.0"/>
+    <Height>5.0</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_5x5</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <History>No market building has been identified on the Dacian sites. This yard with its store hall, stalls and weighing beam is an interpretation; the painted jars follow finds from the capital.</History>
+    <Icon>structures/dac/market.png</Icon>
   </Identity>
+  <Obstruction>
+    <Static width="20.0" depth="21.0"/>
+  </Obstruction>
+  <Sound>
+    <SoundGroups>
+      <constructed>interface/dacian/complete_timber.xml</constructed>
+    </SoundGroups>
+  </Sound>
+  <StatusBars>
+    <HeightOffset>9.8</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/market.xml</Actor>
+    <FoundationActor>structures/fndn_6x6.xml</FoundationActor>
+  </VisualActor>
 </Entity>

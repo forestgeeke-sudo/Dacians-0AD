@@ -14,8 +14,10 @@ def fbm(n, b=2.4):
 
 
 yy, xx = np.mgrid[0:N + 1, 0:N + 1] * 4.0; r = np.hypot((xx - C) / 1.15, yy - 235); h = 22 + 1.2 * fbm(N + 1 + 7)[:N + 1, :N + 1] * np.clip((r - 125) / 60, 0, 1) + np.clip((r - 165) / 70, 0, 1.6) ** 1.5 * (16 + 6 * fbm(N + 1 + 7)[:N + 1, :N + 1])
+LX, LZ, WL = C + 128, Z - 98, 19.5; ld = np.hypot(xx - LX, (yy - LZ) * 1.05) + 1.5 * np.sin(xx * .11) * np.cos(yy * .13); h = np.maximum(h, WL + .9)      # a lake for the dock; no puddles elsewhere
+h = np.minimum(h, WL + np.where(ld < 34, np.maximum((ld - 34) * .42, -10), np.where(ld < 46, (ld - 34) * .08, .96 + (ld - 46) * .3)))
 TX = ["alpine_grass_01", "temperate_grass_05", "temperate_mud_01", "temperate_grass_mud_01", "temperate_forestfloor_01", "temperate_rocks_dirt_01", "temperate_paving_03"]; g = fbm(N); t = np.where(g > .9, 1, 0); cx, cz = xx[:-1, :-1] + 2, yy[:-1, :-1] + 2; rr = np.hypot((cx - C) / 1.15, cz - 235)
-slope = np.hypot(*np.gradient(h))[:-1, :-1]; t[(rr > 185) & (g > -.4)] = 4; t[slope > 3.1] = 5
+slope = np.hypot(*np.gradient(h))[:-1, :-1]; t[(rr > 185) & (g > -.4)] = 4; t[slope > 3.1] = 5; t[ld[:-1, :-1] < 39] = 2
 def near(x, z, d, k, n=.5): t[np.hypot(cx - x, cz - z) + n * 4 * g < d] = k
 def path(a, b, w=5, k=2):
     for i in range(40): near(a[0] + (b[0] - a[0]) * i / 39, a[1] + (b[1] - a[1]) * i / 39, w, k)
@@ -42,16 +44,17 @@ for i, n in enumerate(("cavalry_javelineer_b", "cavalry_swordsman_b", "cavalry_s
 [add("units/dac/support_healer_" + q, C + 6 + 4 * i, Z + 28, pi) for i, q in enumerate("bae")]; add("units/dac/siege_oxybeles_unpacked", C + 20, Z - 14, pi)
 for i, n in enumerate(("house", "storehouse", "defense_tower")): add(D + n, C - 118 + i * 19, Z - 40, pi, 2)       # second owner, to compare player colours
 add("units/dac/infantry_swordsman_e", C - 108, Z - 56, pi, 2); add("units/dac/infantry_swordsman_b", C - 103, Z - 56, pi, 2); near(C - 100, Z - 42, 26, 2)
-add("gaia/rock/temperate_large", C + 62, Z - 66, 1.0, 0); add("gaia/ore/temperate_large", C + 78, Z - 62, 2.0, 0); [add("gaia/fruit/berry_01", C + 120 + 5 * (i % 3), Z + 4 + 5 * (i // 3), i, 0) for i in range(5)]
+for n, x, z in (("market", -58, -28), ("stable", 74, -28), ("arsenal", 104, 90), ("corral", 128, -24), ("outpost", 34, -64), ("sentry_tower", -34, -68)): add(D + n, C + x, Z + z); near(C + x, Z + z, 14 if n in ("market", "stable", "arsenal") else 7, 2)
+add(D + "dock", LX, LZ + 34); add("gaia/rock/temperate_large", C + 62, Z - 66, 1.0, 0); add("gaia/ore/temperate_large", C + 78, Z - 62, 2.0, 0); [add("gaia/fruit/berry_01", C + 120 + 5 * (i % 3), Z + 4 + 5 * (i // 3), i, 0) for i in range(5)]
 busy = [(x, z) for _, _, x, z, _ in E]; k = 0
 while k < 560:
     x, z = rng.uniform(12, S - 12, 2); q = math.hypot((x - C) / 1.15, z - 235); i, j = int(x // 4), int(z // 4)
-    if q < 128 or (abs(x - C) < 14 and z < Z) or min(math.hypot(x - a, z - b) for a, b in busy) < 17 or rng.random() > (.12 + .9 * min(1, max(0, (q - 135) / 60))) * (1.25 if g[j, i] > -.4 else .2): continue
+    if q < 128 or math.hypot(x - LX, z - LZ) < 50 or (abs(x - C) < 14 and z < Z) or min(math.hypot(x - a, z - b) for a, b in busy) < 17 or rng.random() > (.12 + .9 * min(1, max(0, (q - 135) / 60))) * (1.25 if g[j, i] > -.4 else .2): continue
     add("gaia/tree/" + rng.choice(["fir", "fir", "pine", "euro_beech", "fir_sapling"]), x, z, rng.uniform(0, 6), 0); k += 1
 m = pmp.PMP(np.clip(h * 92, 0, 65535).astype("u2"), TX, t.astype("u2"), np.full((N, N), 0xFFFF, "u2"), np.where(t == 0, 0, 1 + t).astype("u4"))
 X = b"""<?xml version="1.0" encoding="UTF-8"?>
 <Scenario version="7"><Environment><SkySet>cumulus</SkySet><SunColor r="1.0" g="0.93" b="0.82"/><SunElevation angle="0.72"/><SunRotation angle="-0.75"/><AmbientColor r="0.42" g="0.46" b="0.55"/>
-<Fog><FogFactor>0.0015</FogFactor><FogThickness>0.4</FogThickness><FogColor r="0.75" g="0.8" b="0.86"/></Fog><Water><WaterBody><Type>lake</Type><Color r="0.2" g="0.3" b="0.35"/><Tint r="0.2" g="0.3" b="0.35"/><Height>5</Height><Waviness>1</Waviness><Murkiness>0.8</Murkiness><WindAngle>0</WindAngle></WaterBody></Water>
+<Fog><FogFactor>0.0015</FogFactor><FogThickness>0.4</FogThickness><FogColor r="0.75" g="0.8" b="0.86"/></Fog><Water><WaterBody><Type>lake</Type><Color r="0.2" g="0.3" b="0.35"/><Tint r="0.2" g="0.3" b="0.35"/><Height>19.5</Height><Waviness>1</Waviness><Murkiness>0.8</Murkiness><WindAngle>0</WindAngle></WaterBody></Water>
 <Postproc><Brightness>0.0</Brightness><Contrast>1.05</Contrast><Saturation>1.0</Saturation><Bloom>0.1</Bloom><PostEffect>hdr</PostEffect></Postproc></Environment>
 <Camera><Position x="256" y="80" z="60"/><Rotation angle="0"/><Declination angle="0.6"/></Camera><ScriptSettings><![CDATA[{}]]></ScriptSettings><Entities></Entities><Paths/></Scenario>"""
 s = Scenario(X); cam = lambda x, z: dict(Position=dict(x=x, y=22, z=z), Rotation=dict(x=35, y=0, z=0))

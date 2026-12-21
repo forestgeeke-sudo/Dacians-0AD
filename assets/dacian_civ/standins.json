@@ -16,12 +16,6 @@
  },
  "actors": {},
  "icons": {},
- "add": {
-  "structures/dac/arsenal": {
-   "Researcher/Technologies": [
-    "dac_foreign_engineers"
-   ]
-  }
- },
+ "add": {},
  "lang": "dacian"
 }

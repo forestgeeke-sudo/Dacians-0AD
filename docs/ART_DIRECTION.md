@@ -120,6 +120,10 @@ Compared with `assets/dacian_set/buildings.py`.
 | **wonder** (Great Round Sanctuary) | real size, 29.4 m; 104 andesite blocks; groups of 6 tall pillars and 1 low; clay-walled round room; shingle cone; limestone platform with a tiled roof; andesite altar of ten slabs and a disc, 6.98 m (p. 199); paved road (p. 200) | Pillars and blocks stand clear of the roof so that they can be seen, and are left out in front of the entrance. The inner apse is not visible. Pale limestone texture instead of grey andesite |
 | **forge** (Royal Ironworks) | a forge workshop on terrace VIII (p. 149); a leading metalworking centre (p. 147); iron blooms | The whole arrangement: open hall, louver, three shaft furnaces, charcoal heap |
 | **fortress** (Mountain Stronghold) | four corner towers like Blidaru, entrance by a tower, limestone faces, dwelling tower inside (p. 224-226) | Square and compact, about 30 m; the real forts were larger and followed the ground. Upper storeys as for walls and towers |
+| **market, stable, corral** | log walls, stone footing, shingle, painted jars as elsewhere in the set | The buildings themselves: none has been identified, and their texts say so |
+| **arsenal** | Dio 67.7 and 68.9: craftsmen from Rome, engines to be surrendered | The whole workshop, half-built bolt shooter and lifting tripod |
+| **outpost, sentry_tower** | watchtowers round Blidaru: limestone below, timber and clay above (p. 227) | Lighter, all timber or on fieldstone, because they cost only wood in the game |
+| **dock** | dugout boats in numbers on the Danube (Arrian, *Anabasis* 1.3) | Pier, boathouse, hoist and net rack |
 
 **Next, if wanted:** tower and wall proportions. Their stone parts are higher than the evidence so that they read from the game camera.
 

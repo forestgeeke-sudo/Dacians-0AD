@@ -3,7 +3,7 @@
 For a person with 0 A.D. **0.28.0** from Flatpak on Linux.
 
 > **Nobody has played this yet.** No match has been run, by people or by AI. The files pass our checks and the buildings and soldiers show correctly in the scenario editor, but
-> whether the civilization *plays* properly is unverified. That is what you are testing. Units, heroes and the main buildings are our own. Market, arsenal, stable, dock and some smaller buildings, ships and the ram still borrow a Gallic look ([list](STANDINS.md)); the bolt shooter borrows a Greek one.
+> whether the civilization *plays* properly is unverified. That is what you are testing. Units, heroes, buildings, sounds and music are our own or licensed for the mod. Ships, the ram, the trader and the field still borrow a Gallic look ([list](STANDINS.md)); the bolt shooter borrows a Greek one.
 
 ## 1. Install
 
@@ -82,3 +82,11 @@ Write down what you did, what you expected and what happened. Useful extras:
 
 Update: `git pull`, delete the installed `dacians` folder, repeat step 1. Remove: disable it in *Mod Selection*, then delete that folder.
 Saved games and replays made with the mod need the same version of it.
+
+## Listen
+
+- [ ] Seven music pieces fit the mood; note any that does not (titles in `docs/AUDIO.md`)
+- [ ] The horn sounds when a hero arrives and when the civic centre raises the alarm
+- [ ] The battle cry sounds when a draco trumpeter arrives or Draco Standards is finished, and never on ordinary attacks
+- [ ] Unit grunts do not annoy after ten minutes; the single female reply may repeat too much
+- [ ] House, ironworks and finished timber buildings have their own sounds, at the same level as the game's other sounds

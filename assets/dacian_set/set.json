@@ -589,6 +589,183 @@
    "no_center": true,
    "destruction": "medium",
    "ao": 1024
+  },
+  {
+   "name": "market",
+   "meshes": [
+    "market"
+   ],
+   "template": "structures/dac/market",
+   "parent": "template_structure_economic_market",
+   "history": "No market building has been identified on the Dacian sites. This yard with its store hall, stalls and weighing beam is an interpretation; the painted jars follow finds from the capital.",
+   "ao": 1024,
+   "destruction": "medium",
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    }
+   },
+   "obstruction": [
+    20,
+    21
+   ],
+   "footprint": [
+    22,
+    23
+   ]
+  },
+  {
+   "name": "stable",
+   "meshes": [
+    "stable"
+   ],
+   "template": "structures/dac/stable",
+   "parent": "template_structure_military_stable",
+   "history": "No Dacian stable has been identified. The open stalls, hay loft and log tack room are an interpretation in the local way of building with timber.",
+   "ao": 1024,
+   "destruction": "medium",
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    },
+    "Cost": {
+     "Resources": {
+      "wood": 250,
+      "stone": 0
+     }
+    },
+    "Loot": {
+     "wood": 50,
+     "stone": 0
+    }
+   }
+  },
+  {
+   "name": "arsenal",
+   "meshes": [
+    "arsenal"
+   ],
+   "template": "structures/dac/arsenal",
+   "parent": "template_structure_military_arsenal",
+   "history": "Cassius Dio writes that Domitian sent Decebalus craftsmen of every kind, peaceful and warlike, and that captured engines had to be surrendered in the peace of AD 102. The workshop itself is an interpretation.",
+   "ao": 1024,
+   "destruction": "medium",
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    },
+    "Researcher": {
+     "Technologies": [
+      "dac_foreign_engineers"
+     ]
+    }
+   },
+   "obstruction": [
+    26,
+    24.5
+   ],
+   "footprint": [
+    28,
+    26.5
+   ]
+  },
+  {
+   "name": "corral",
+   "meshes": [
+    "corral"
+   ],
+   "template": "structures/dac/corral",
+   "parent": "template_structure_resource_corral",
+   "history": "A wattle pen with a lean-to shelter, the simplest enclosure for a mountain farm. It follows no particular find.",
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    }
+   }
+  },
+  {
+   "name": "outpost",
+   "meshes": [
+    "outpost"
+   ],
+   "template": "structures/dac/outpost",
+   "parent": "template_structure_defensive_outpost",
+   "history": "Watchtowers stood on the heights around the fortress of Blidaru, usually with a few courses of limestone below and a timber frame filled with clay above. This lighter lookout on trunks is an interpretation.",
+   "height": 13,
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    }
+   },
+   "obstruction": [
+    5.5,
+    5.5
+   ],
+   "footprint": [
+    7,
+    7
+   ]
+  },
+  {
+   "name": "sentry_tower",
+   "meshes": [
+    "sentry_tower"
+   ],
+   "template": "structures/dac/sentry_tower",
+   "parent": "template_structure_defensive_tower_sentry",
+   "history": "A log tower on a fieldstone foot, simpler than the watchtowers around Blidaru, which had limestone below and timber and clay above. The open fighting floor is an interpretation.",
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml",
+   "defensive": true,
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    }
+   }
+  },
+  {
+   "name": "dock",
+   "meshes": [
+    "dock"
+   ],
+   "template": "structures/dac/dock",
+   "parent": "template_structure_military_dock",
+   "history": "Arrian writes that the people along the Danube had many boats made from single trunks, for fishing, for visiting each other and for piracy. The landing stage and boathouse are an interpretation.",
+   "no_center": true,
+   "footprint": [
+    12,
+    24
+   ],
+   "obstruction": [
+    10,
+    22
+   ],
+   "height": 8,
+   "auto_stages": false,
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    },
+    "Health": {
+     "SpawnEntityOnDeath": "decay|rubble/rubble_celt_dock"
+    },
+    "VisualActor": {
+     "FoundationActor": "structures/fndn_celt_dock.xml"
+    }
+   }
   }
  ]
 }

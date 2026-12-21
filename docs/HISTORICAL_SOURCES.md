@@ -54,7 +54,8 @@ Painted pottery, iron discs and a few carved stones carry the known motifs; the 
 ## Units and warfare
 
 **Texts read** (public-domain translations): Cassius Dio 67-68 ([Gutenberg 10890](https://www.gutenberg.org/ebooks/10890)), Strabo 7.3 ([44884](https://www.gutenberg.org/ebooks/44884)),
-Jordanes, *Getica* ([14809](https://www.gutenberg.org/ebooks/14809)), Herodotus 4 ([2707](https://www.gutenberg.org/ebooks/2707)), Ammianus 16 ([28587](https://www.gutenberg.org/ebooks/28587)).
+Jordanes, *Getica* ([14809](https://www.gutenberg.org/ebooks/14809)), Herodotus 4 ([2707](https://www.gutenberg.org/ebooks/2707)), Ammianus 16 ([28587](https://www.gutenberg.org/ebooks/28587)),
+Arrian, *Anabasis* 1.3 ([46976](https://www.gutenberg.org/ebooks/46976)).
 Finds: catalogue p. 131-136. Orientation only, not checked against the relief itself: [Dacian warfare](https://en.wikipedia.org/wiki/Dacian_warfare), [falx](https://en.wikipedia.org/wiki/Falx) and
 [draco](https://en.wikipedia.org/wiki/Dacian_draco) on Wikipedia, and the [National Geographic guide to Trajan's Column](https://www.nationalgeographic.com/trajan-column/index.html).
 

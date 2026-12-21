@@ -1,9 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="structures/gaul/dock">
-  <!-- TEMPORARY stand-in for structures/gaul/dock: replace with original content. -->
+<Entity parent="template_structure_military_dock">
+  <Footprint>
+    <Square width="12.0" depth="24.0"/>
+    <Height>8</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_celt_dock</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <History>Arrian writes that the people along the Danube had many boats made from single trunks, for fishing, for visiting each other and for piracy. The landing stage and boathouse are an interpretation.</History>
+    <Icon>structures/dac/dock.png</Icon>
   </Identity>
+  <Obstruction>
+    <Static width="10.0" depth="22.0"/>
+  </Obstruction>
+  <Sound>
+    <SoundGroups>
+      <constructed>interface/dacian/complete_timber.xml</constructed>
+    </SoundGroups>
+  </Sound>
+  <StatusBars>
+    <HeightOffset>10.4</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/dock.xml</Actor>
+    <FoundationActor>structures/fndn_celt_dock.xml</FoundationActor>
+  </VisualActor>
 </Entity>

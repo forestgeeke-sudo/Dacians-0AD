@@ -1,12 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="structures/gaul/arsenal">
-  <!-- TEMPORARY stand-in for structures/gaul/arsenal: replace with original content. -->
+<Entity parent="template_structure_military_arsenal">
+  <Footprint>
+    <Square width="28.0" depth="26.5"/>
+    <Height>6.9</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <History>Cassius Dio writes that Domitian sent Decebalus craftsmen of every kind, peaceful and warlike, and that captured engines had to be surrendered in the peace of AD 102. The workshop itself is an interpretation.</History>
+    <Icon>structures/dac/arsenal.png</Icon>
   </Identity>
+  <Obstruction>
+    <Static width="26.0" depth="24.5"/>
+  </Obstruction>
   <Researcher>
     <Technologies datatype="tokens">dac_foreign_engineers</Technologies>
   </Researcher>
+  <Sound>
+    <SoundGroups>
+      <constructed>interface/dacian/complete_timber.xml</constructed>
+    </SoundGroups>
+  </Sound>
+  <StatusBars>
+    <HeightOffset>13.0</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/arsenal.xml</Actor>
+    <FoundationActor>structures/fndn_7x7.xml</FoundationActor>
+  </VisualActor>
 </Entity>

@@ -307,7 +307,166 @@ def fortress(K):
     K.prop("garrisoned", (0, 1.6, 17.0)); K.prop("projectile", (0, 0, 12.4)); K.weather(.01)
 
 
-BUILD = dict(house_a=(87, house), house_b=(41, lambda K: house(K, -1, .35)), civil_centre=(12, civil_centre), storehouse=(23, storehouse), farmstead=(31, farmstead), barracks=(47, barracks), defense_tower=(58, tower), wall_long=(61, wall_long), wall_medium=(62, wall_medium), wall_short=(63, wall_short), wall_tower=(64, wall_tower), wall_gate=(65, wall_gate), wall_gate_leaf=(66, gate_leaf), temple=(71, temple), wonder=(72, wonder), forge=(73, forge), fortress=(74, fortress))
+def ladder(K, a, b, w=.6, n=None):
+    a, b = V(a), V(b); d = b - a; o = V((d.y, -d.x, 0)); o = (o if o.length > .01 else V((1, 0, 0))).normalized() * w / 2; n = n or max(3, int(d.length / .42))
+    for s in (-1, 1): K.beam(a + o * s, b + o * s, .11)
+    for i in range(1, n): q = a + d * i / n; K.beam(q - o, q + o, .07, caps=False)
+
+
+def openhall(K, x0, x1, y0, y1, zf, zw, bays, floor="plank"):
+    """Three-sided log hall with an open front on posts; returns the post positions."""
+    plinth(K, x0 - .3, x1 + .3, y0 - .3, y1 + .3, zf); K.flat(x0, x1, y0, y1, zf, floor, 1, strip=1.0); n = max(5, round((zw - zf) / .5))
+    K.logwall((x0, y1), (x1, y1), zf, zw, n, (0, 1)); K.logwall((x0, y0), (x0, y1), zf, zw, n, (-1, 0), shift=.5, ends=(0, 1)); K.logwall((x1, y0), (x1, y1), zf, zw, n, (1, 0), shift=.5, ends=(0, 1))
+    for a, b, o in (((x0 + .16, y1 - .16), (x1 - .16, y1 - .16), (0, -1)), ((x0 + .16, y0), (x0 + .16, y1 - .16), (1, 0)), ((x1 - .16, y0), (x1 - .16, y1 - .16), (-1, 0))): K.masonry(a, b, zf, zw, "daub", (*o, 0))
+    xs = [x0 + (x1 - x0) * i / bays for i in range(bays + 1)]
+    for i, x in enumerate(xs):
+        K.post((x, y0), zf, zw, .36, 0); K.box((x, y0, zf + .15), (.56, .56, .32), "ashlar", 2, 0, "d")
+        for s in (-1, 1):
+            if 0 <= i + s <= bays: K.beam((x, y0, zw - .85), (x + s * .75, y0, zw - .1), .15, caps=False)
+    K.beam((x0 - .6, y0, zw + .05), (x1 + .6, y0, zw + .05), .36, .34); return xs
+
+
+def market(K):
+    """Trading yard: store hall with an open front, two rows of stalls under awnings, imported jars, a weighing beam and a cart. Interpretation; the traded goods are attested by finds."""
+    x0, x1, y0, y1 = -8.6, 8.6, 4.6, 10.2; xs = openhall(K, x0, x1, y0, y1, .5, 3.7, 4); K.hip(x0 - .8, x1 + .8, y0 - 1.0, y1 + .8, 3.5, 8.0, 9.5, "shingle", 2.6, sag=.14); K.eave(x0, x1, y0, y1, x0 - .8, x1 + .8, y0 - 1.0, y1 + .8, 3.46, 3.72)
+    for i in (0, 2, 3): K.box(((xs[i] + xs[i + 1]) / 2, y0 + .5, 1.35), (3.0, .75, .14), "plank", i % 3); [K.post(((xs[i] + xs[i + 1]) / 2 + s * 1.2, y0 + .5), .5, 1.3, .16) for s in (-1, 1)]
+    for i, (x, y) in enumerate(((-6.9, 6.8), (-6.1, 7.6), (-5.2, 6.9), (6.0, 6.7), (6.9, 7.5), (2.3, 7.2), (3.1, 7.9))): K.jar(x, y, .5, 1.15 + .15 * (i % 3))
+    [K.jar(xs[i] + 1.1 + j * .55, y0 + .5, 1.42, .42) for i in (0, 3) for j in range(4)]; [K.box((xs[2] + 1.0 + j * .75, y0 + .5, 1.52), (.55, .5, .2), None, k=k) for j, k in enumerate(("iron", "cloth", "iron", "wattle"))]; K.box((-1.9, 8.0, .95), (1.5, 1.1, .9), "plank", 2, .1, "d"); K.box((-1.8, 8.0, 1.65), (1.0, .8, .5), "plank", 0, -.1, "d")
+    for x, s in ((-9.6, 1), (9.6, -1)):                                     # stalls along both sides, awnings falling towards the yard
+        for j in range(3):
+            y = 1.9 - j * 3.7; q = x + s * 2.5; ya, yb = y - 1.45, y + 1.45
+            for yy in (ya, yb): K.post((x, yy), -.2, 2.95, .18, 0); K.post((q, yy), -.2, 2.35, .16, 1); K.beam((x, yy, 2.95), (q + s * .3, yy, 2.28), .12, caps=False)
+            K.beam((x, ya - .2, 2.95), (x, yb + .2, 2.95), .13); K.beam((q, ya - .2, 2.35), (q, yb + .2, 2.35), .12)
+            a, b, c, d = (x - s * .2, ya - .15, 3.08), (x - s * .2, yb + .15, 3.08), (q + s * .5, yb + .15, 2.32), (q + s * .5, ya - .15, 2.32)
+            if j == 1: K.slope(d, c, a, b, "shingle", 3, 1.6)
+            else: K.cquad([a, b, c, d], "cloth", (0, 0, 1, .9), out=(0, 0, 1)); K.cquad([a, b, c, d], "cloth", (0, 0, 1, .9), out=(0, 0, -1))
+            K.box((q - s * .35, y, .95), (.8, 2.7, .12), "plank", j); [K.post((q - s * .35, yy), 0, .9, .15) for yy in (y - 1.15, y + 1.15)]; K.box((x + s * .5, y + .3, .3), (.8, 1.1, .6), "plank", (j + 1) % 3, .12 * s, "d")
+            if j == 0: [K.jar(q - s * .35, y - 1 + i * .5, 1.01, .5) for i in range(5)]
+            if j == 1: [K.box((q - s * .35, y - .95 + i * .62, 1.12), (.5, .42, .22), None, k=("iron", "wattle", "clayfloor", "iron")[i]) for i in range(4)]
+            if j == 2: [K.lathe((q - s * .35, y - .9 + i * .6, 1.01), [(.26, 0), (.3, .16), (.24, .26)], 7, "wattle", top="clayfloor") for i in range(4)]
+    K.post((.2, -1.2), -.3, 3.3, .24, 0); K.box((.2, -1.2, .12), (.9, .9, .24), "ashlar", 1, 0, "d"); K.beam((-1.2, -1.2, 3.05), (1.6, -1.2, 3.2), .13)      # weighing beam
+    for x, z in ((-1.1, 3.05), (1.5, 3.18)): K.beam((x, -1.2, z), (x, -1.2, 1.35), .04, caps=False); K.box((x, -1.2, 1.3), (.85, .85, .08), "plank", 2)
+    K.box((-1.1, -1.2, 1.52), (.5, .4, .36), None, k="iron"); K.jar(1.5, -1.2, 1.34, .6)
+    cx, cy = -2.6, -7.0; K.box((cx, cy, 1.0), (3.3, 1.7, .14), "plank", 1); [K.box((cx, cy + s * .84, 1.32), (3.3, .1, .5), "plank", 0) for s in (-1, 1)]; [K.log((cx + .1, cy + s * .98, .72), (cx + .1, cy + s * 1.14, .72), .72, .72, 12, (1, 1)) for s in (-1, 1)]; [K.beam((cx + 1.6, cy + s * .5, .98), (cx + 4.4, cy + s * .42, .55), .12) for s in (-1, 1)]      # cart
+    [K.jar(cx - 1.1 + i * .7, cy + .1 * (-1) ** i, 1.08, .85) for i in range(4)]; [K.jar(*p) for p in ((3.4, -7.6, 0, 1.2), (4.3, -7.2, 0, 1.0), (3.9, -8.3, 0, .9), (5.0, -8.0, 0, 1.1))]; K.box((4.6, 2.2, .4), (1.4, 1.0, .8), "plank", 2, .3, "d")
+    K.shield((xs[1], y0 - .24, 2.6), .8, 1.25); K.shield((xs[3], y0 - .24, 2.6), .8, 1.25); K.cloth((xs[1] + .5, y0 - .22, 3.62), (xs[2] - .5, y0 - .22, 3.62), .8, sub=(0, 0, 1, .6)); K.standard(-6.0, -9.4, 0, 6.0, 1.4); K.standard(6.3, -9.4, 0, 6.0, 1.4, side=-1); K.weather()
+
+
+def stable(K):
+    """Stable for small mountain horses: open stalls under a hay loft, closed tack room, railed yard with trough and rack. Interpretation; horse gear is known from finds."""
+    x0, x1, y0, y1 = -9.4, 5.2, 3.6, 9.2; xs = openhall(K, x0, x1, y0, y1, .3, 3.3, 5, "rubble")
+    for x in xs[1:-1]: [K.box((x, (y0 + y1) / 2 + .1, z), (.12, y1 - y0 - .5, .3), "plank", i % 3) for i, z in enumerate((.65, 1.05, 1.45))]      # stall partitions
+    for i in range(5): m = (xs[i] + xs[i + 1]) / 2; K.box((m, y1 - .7, 1.0), (2.2, .6, .5), "plank", i % 3, 0, ""); K.box((m, y1 - .7, 1.3), (2.0, .45, .16), None, k="wattle"); K.beam((xs[i] + .2, y0 + .02, 1.25), (xs[i + 1] - .2, y0 + .02, 1.25), .11) if i % 2 else None
+    K.gable(x0, x1, y0, y1, 3.2, 8.0, "shingle", "x", .8, "plank", 2.6, sag=.15, wall=3.35); K.door((x1 + .05, (y0 + y1) / 2, 4.1), 1.4, 1.7, (1, 0), 2, .18); K.beam((x1 - .4, (y0 + y1) / 2, 6.8), (x1 + 1.7, (y0 + y1) / 2, 6.8), .2)
+    X0, X1, Y0, Y1 = 5.9, 10.3, .4, 9.2; plinth(K, X0 - .2, X1 + .2, Y0 - .2, Y1 + .2, .5); q = rect(X0, X1, Y0, Y1)      # tack room, half timbered
+    K.logwall(q[0], q[1], .5, 3.5, 6, (0, -1)); [K.logwall(q[i], q[(i + 1) % 4], .5, 3.5, 6, o, shift=.5 * (i % 2)) for i, o in ((1, (1, 0)), (2, (0, 1)), (3, (-1, 0)))]
+    K.gable(X0, X1, Y0, Y1, 3.35, 6.9, "shingle", "y", .6, "plank", 2.4, sag=.1, wall=3.5); K.door(((X0 + X1) / 2, Y0 - .12, .5), 1.4, 2.2); K.box(((X0 + X1) / 2, Y0 - .6, .22), (1.9, .7, .3), "ashlar", 2, 0, "d"); K.window((X1 + .12, 5.0, 2.1), .7, .75, (1, 0)); K.shield((X0 + .75, Y0 - .28, 2.4), .75, 1.15)
+    K.fence([(-9.8, 3.0), (-9.8, -9.2), (-2.0, -9.6)], 1.35, 1.9); K.fence([(2.0, -9.6), (9.8, -9.2), (9.8, -.4)], 1.35, 1.9); [K.post((x, -9.6), -.3, 2.6, .3, 0) for x in (-1.8, 1.8)]; K.beam((-2.3, -9.6, 2.6), (2.3, -9.6, 2.6), .26); K.shield((0, -9.82, 2.45), .75, 1.0)
+    for i in range(3): K.beam((-1.6, -9.55, .45 + i * .4), (.9, -8.1, .45 + i * .4), .1)      # gate leaf standing ajar
+    K.log((-6.8, -3.6, .5), (-2.6, -3.2, .5), .5, .46, 8, (1, 1)); K.cquad([(-6.6, -3.88, .97), (-2.8, -3.48, .94), (-2.8, -2.92, .94), (-6.6, -3.32, .97)], "dark", out=(0, 0, 1)); [K.beam((x, y, 0), (x, y, .5), .2, caps=False) for x, y in ((-6.0, -4.0), (-6.0, -3.0), (-3.4, -3.75), (-3.4, -2.75))]      # dug-out trough
+    K.lathe((5.8, -5.2, 0), [(1.5, 0), (1.75, .9), (1.6, 1.8), (.8, 3.1), (.12, 3.9)], 10, band=("thatch", 0), top=None); K.log((5.8, -5.2, 3.3), (5.8, -5.2, 4.8), .07, n=5, caps=(0, 0))      # hayrick
+    K.beam((-.4, -.8, 1.3), (3.4, -.8, 1.3), .14); [K.post((x, -.8), -.3, 1.45, .17) for x in (-.2, 1.5, 3.2)]; [K.cloth((x, -.94, 1.4), (x + 1.1, -.94, 1.4), .8, seg=2) for x in (0.0, 1.8)]      # saddle cloths on the hitching rail
+    K.box((8.4, -2.2, .35), (1.5, .9, .7), "plank", 1, .2, "d"); K.jar(7.0, -1.2, 0, 1.0); K.logpile(-8.7, .2, 2.4, (3, 2), .18); K.shield((xs[1], y0 - .24, 2.35), .75, 1.15); K.shield((xs[4], y0 - .24, 2.35), .75, 1.15); K.standard(-8.6, -7.8, 0, 6.0, 1.4); K.weather()
+
+
+def arsenal(K):
+    """Engine workshop: high timber hall, saw pit and beam stacks, a half-built bolt shooter and a lifting tripod. Rome lent Decebalus engineers and engines in 89; the building is an interpretation."""
+    x0, x1, y0, y1 = -9.4, 6.6, 3.6, 12.4; xs = openhall(K, x0, x1, y0, y1, .5, 5.2, 4, "rubble"); m = (y0 + y1) / 2
+    K.gable(x0, x1, y0, y1, 5.1, 11.2, "shingle", "x", .9, "plank", 2.8, sag=.16, wall=5.25); K.window((x1 + .05, m, 7.4), 1.3, 1.2, (1, 0)); K.window((x0 - .05, m, 7.4), 1.3, 1.2, (-1, 0)); [K.window((x, y1 + .14, 3.4), .9, .9, (0, 1)) for x in (-6, -1.4, 3.2)]
+    for i in (0, 3): K.box(((xs[i] + xs[i + 1]) / 2, y0 + 2.2, 1.35), (3.0, 1.1, .16), "plank", i % 3); [K.post(((xs[i] + xs[i + 1]) / 2 + s * 1.2, y0 + 2.2), .5, 1.3, .2) for s in (-1, 1)]; [K.box(((xs[i] + xs[i + 1]) / 2 - .9 + j * .6, y0 + 2.2, 1.5), (.12, .8, .1), None, k="iron", rot=.2 * j) for j in range(4)]
+    X0, X1, Y0, Y1 = 7.3, 13.2, 1.0, 10.4; plinth(K, X0 - .2, X1 + .2, Y0 - .2, Y1 + .2, .9); q = rect(X0, X1, Y0, Y1)      # store with a masonry foot
+    for i, o in enumerate(((0, -1), (1, 0), (0, 1), (-1, 0))): K.daubwall(q[i], q[(i + 1) % 4], .9, 4.2, o, posts=1 + i % 2)
+    K.hip(X0 - .7, X1 + .7, Y0 - .7, Y1 + .7, 4.0, 7.4, 4.6, "shingle", 2.5, "y", sag=.1); K.eave(X0, X1, Y0, Y1, X0 - .7, X1 + .7, Y0 - .7, Y1 + .7, 3.96, 4.2); K.door(((X0 + X1) / 2, Y0 - .06, .9), 1.7, 2.4, leaf=2, discs=True); K.stairs((X0 + X1) / 2 - 1.1, (X0 + X1) / 2 + 1.1, Y0 - 1.5, Y0 - .2, .9, 4)
+    # bolt shooter under construction: stand, slider and spring frame
+    a = V((-5.6, -3.4, 0)); [K.beam(a + V((x, y, 0)), a + V((x * .15, y * .15, 1.7)), .2) for x, y in ((-1.2, -1.0), (1.2, -1.0), (0, 1.5))]; K.beam(a + V((0, 2.6, 1.55)), a + V((0, -2.4, 2.05)), .26, .3); K.box(a + V((0, -2.1, 2.3)), (2.5, .3, .2), "plank", 0); K.box(a + V((0, -2.1, 3.35)), (2.5, .3, .2), "plank", 0)
+    [K.box(a + V((x, -2.1, 2.82)), (.16, .28, .86), "plank", 1) for x in (-1.15, -.42, .42, 1.15)]; [K.log(a + V((s * .78, -2.1, 2.35)), a + V((s * .78, -2.1, 3.3)), .15, .15, 7, (0, 0)) for s in (-1, 1)]; [K.lathe(tuple(a + V((s * .78, -2.1, 3.44))), [(.24, 0), (.24, .14)], 8, "iron", top="iron") for s in (-1, 1)]
+    b = V((3.8, -4.6, 0)); t = b + V((0, 0, 6.6)); [K.beam(b + V((x, y, -.2)), t + V((x * .04, y * .04, 0)), .24) for x, y in ((-2.3, -1.5), (2.3, -1.5), (0, 2.3))]; K.beam(t - V((0, 0, .1)), b + V((0, 0, 2.3)), .06, caps=False); K.log(b + V((-2.0, 0, 2.1)), b + V((2.0, 0, 2.2)), .3, .27, 8); K.box(t, (.6, .5, .4), None, k="iron")      # tripod lifting a beam
+    [K.beam(b + V((-1.2 + s, -.9 * 1, .95)), b + V((1.2 + s, -.9, .95)), .12) for s in (0,)]; K.logpile(-11.0, 1.8, 6.4, (4, 3, 2, 1), .33); K.logpile(11.4, -5.0, 6.0, (4, 3, 2), .3)
+    for i in range(4): K.box((-.9 + .05 * i, -9.6, .16 + i * .24), (5.4, 1.3 - .15 * i, .2), "plank", i % 3, .03 * i)      # sawn planks
+    for x in (-8.6, -5.0): K.beam((x, -8.6, 0), (x + .5, -8.6, 1.5), .16); K.beam((x + 1.0, -8.6, 0), (x + .5, -8.6, 1.5), .16)
+    K.log((-9.2, -8.6, 1.62), (-3.6, -8.6, 1.62), .3, .27, 8); [K.log((8.0 + i * .5, -1.4, .75), (8.0 + i * .5, -1.24, .75), .75, .75, 12) for i in range(2)]; K.box((6.4, -11.2, .4), (1.7, 1.1, .8), "plank", 1, .2, "d"); [K.beam((5.9 + i * .22, -11.8, .86 + .05 * (i % 2)), (6.2 + i * .22, -10.6, .86 + .05 * (i % 2)), .06) for i in range(5)]
+    K.shield((xs[1], y0 - .25, 3.9), .95, 1.5); K.shield((xs[3], y0 - .25, 3.9), .95, 1.5); K.cloth((xs[1] + .8, y0 - .24, 5.1), (xs[3] - .8, y0 - .24, 5.1), 1.0, sub=(0, 0, 1, .6), seg=5); K.standard(-12.4, -4.6, 0, 6.6, 1.5); K.standard(12.6, -10.6, 0, 6.6, 1.5, side=-1); K.weather()
+
+
+def corral(K):
+    """Hurdle pen with a lean-to shelter, manger and trough; the kind of enclosure any mountain farm needs."""
+    x0, x1, y0, y1 = -4.6, 4.6, -8.8, 8.8; K.fence([(x1, y0 + .1), (x1, 4.4)], 1.3, 1.7); K.fence([(x0, 4.4), (x0, y0 + .1)], 1.3, 1.7); K.fence([(x0, y0), (-1.4, y0)], 1.3, 1.6); K.fence([(1.4, y0), (x1, y0)], 1.3, 1.6)
+    [K.post((x, y0), -.3, 2.2, .26, 0) for x in (-1.3, 1.3)]; K.beam((-1.7, y0, 2.2), (1.7, y0, 2.2), .22); [K.beam((-1.15, y0 + .05, z), (1.15, y0 + .05, z), .1) for z in (.4, .8, 1.2)]; K.beam((-1.1, y0 + .05, .35), (1.1, y0 + .05, 1.25), .08)
+    a, b = 4.6, 8.8; K.ring(rect(x0, x1, a, b), DEEP, .35, "rubble"); K.flat(x0, x1, a, b, .35, "rubble", 0, strip=1.5); K.logwall((x0, b), (x1, b), .35, 3.3, 6, (0, 1)); K.logwall((x0, a), (x0, b), .35, 2.4, 4, (-1, 0), shift=.5, ends=(0, 1)); K.logwall((x1, a), (x1, b), .35, 2.4, 4, (1, 0), shift=.5, ends=(0, 1)); K.masonry((x0 + .16, b - .16), (x1 - .16, b - .16), .35, 3.3, "daub", (0, -1, 0))
+    [K.post((x, a), .35, 2.4, .26, 0) for x in (x0, -1.5, 1.5, x1)]; K.beam((x0 - .5, a, 2.45), (x1 + .5, a, 2.45), .26); K.slope((x0 - .6, a - .8, 2.3), (x1 + .6, a - .8, 2.3), (x0 - .6, b + .5, 4.1), (x1 + .6, b + .5, 4.1), "shingle", 5, 2.4)
+    for x, s in ((x0, -1), (x1, 1)): K.face([(x, a, 2.4), (x, b, 2.4), (x, b, 3.75)], [(0, K.row("plank")[0]), (.35, K.row("plank")[0]), (.35, K.row("plank")[1])], (s, 0, 0))
+    K.box((0, b - .6, .95), (6.2, .55, .45), "plank", 1); K.box((0, b - .6, 1.2), (5.9, .4, .18), None, k="wattle"); K.log((-3.4, -2.8, .4), (-3.4, .4, .4), .42, .4, 8); K.cquad([(-3.65, -2.6, .81), (-3.15, -2.6, .81), (-3.15, .2, .8), (-3.65, .2, .8)], "dark", out=(0, 0, 1))
+    K.lathe((3.0, 2.2, 0), [(1.0, 0), (1.2, .7), (1.05, 1.3), (.5, 2.1), (.1, 2.6)], 9, band=("thatch", 0), top=None); K.shield((0, y0 - .2, 2.1), .6, .85); K.weather()
+
+
+def outpost(K):
+    """Lookout on four braced trunks with a roofed platform and a signal pole. Watch posts guarded the approaches to the fortresses; the timber form is an interpretation."""
+    r, t, zp = 2.35, 1.55, 7.4; C = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; L = lambda s, z: V((s[0] * (r + (t - r) * z / zp), s[1] * (r + (t - r) * z / zp), z))
+    for s in C: K.log(L(s, -.5), L(s, zp + .1), .25, .2, 7, (0, 0)); K.lathe((s[0] * r, s[1] * r, 0), [(.62, 0), (.55, .35), (.3, .5)], 7, "clayfloor", top="clayfloor")
+    for i in range(4):
+        a, b = C[i], C[(i + 1) % 4]
+        for z in (2.3, 4.8): K.beam(L(a, z), L(b, z), .18)
+        K.beam(L(a, .5), L(b, 2.3), .13); K.beam(L(b, 2.3), L(a, 4.8), .13); K.beam(L(a, 4.8), L(b, 7.2), .13)
+    K.box((0, 0, zp + .12), (4.7, 4.7, .22), "plank", 1); q = rect(-2.15, 2.15, -2.15, 2.15); zt = zp + 3.0
+    for i in range(4):
+        a, b = V((*q[i], 0)), V((*q[(i + 1) % 4], 0)); o = (a + b) / 2; K.post(q[i], zp + .2, zt, .22, 0); K.masonry(a, b, zp + .22, zp + 1.25, "plank", tuple(o)); K.masonry(b, a, zp + .22, zp + 1.25, "plank", tuple(-o)); K.beam(a + V((0, 0, zp + 1.28)), b + V((0, 0, zp + 1.28)), .16); K.beam(a + V((0, 0, zt)), b + V((0, 0, zt)), .18)
+    K.cone((0, 0), 3.55, zt - .15, .12, zt + 2.3, 4, "shingle", 4, phase=math.pi / 4); K.lathe((0, 0, zt + 2.1), [(.18, 0), (.12, .5), (.2, .6), (.02, .95)], 6, "iron", top=None)
+    ladder(K, (.0, -3.3, 0), (.0, -2.3, zp + .3), .7); [K.shield((0, s * 2.28, zp + .8), .7, 1.0, (0, s, 0)) for s in (1,)]; [K.shield((s * 2.28, 0, zp + .8), .7, 1.0, (s, 0, 0)) for s in (-1, 1)]; K.cloth((.75, -2.32, zp + 1.3), (1.95, -2.32, zp + 1.3), 1.1, "banner", (0, 0, 1, 1), 2)
+    K.logpile(1.4, .4, 1.8, (3, 2), .14); K.jar(-1.2, .8, 0, .9); K.prop("garrisoned", (0, 0, zt + 2.4)); K.weather(.01)
+
+
+def sentry_tower(K):
+    """Small wooden tower: fieldstone foot, log storey, roofed fighting platform with a breastwork."""
+    h, zs, zl = 2.7, 1.5, 5.0; q = rect(-h, h, -h, h); K.ring(q, DEEP, 0, "rubble"); K.ring(q, 0, zs, "rubble"); K.curb(-h, h, -h, h, .5, zs); w = h - .3; u = rect(-w, w, -w, w)
+    for i in range(4): a, b = V((*u[i], 0)), V((*u[(i + 1) % 4], 0)); K.logwall(u[i], u[(i + 1) % 4], zs, zl, 6, tuple((a + b) / 2), shift=.5 * (i % 2))
+    p = 3.2; K.box((0, 0, zl + .12), (2 * p, 2 * p, .24), "plank", 1); g = p - .15; v = rect(-g, g, -g, g); zt = zl + 2.75
+    for i in range(4):
+        a, b = V((*v[i], 0)), V((*v[(i + 1) % 4], 0)); o = (a + b) / 2; K.post(v[i], zl + .2, zt, .26, 0); K.masonry(a, b, zl + .24, zl + 1.35, "plank", tuple(o)); K.masonry(b, a, zl + .24, zl + 1.35, "plank", tuple(-o)); K.beam(a + V((0, 0, zl + 1.38)), b + V((0, 0, zl + 1.38)), .2); K.beam(a + V((0, 0, zt)), b + V((0, 0, zt)), .22); K.post(o, zl + 1.35, zt, .18, 0)
+        d = o.normalized(); s = (b - a).normalized(); [K.beam(d * (w + .1) + s * k + V((0, 0, zl - .9)), d * (p - .1) + s * k + V((0, 0, zl)), .16, caps=False) for k in (-1.7, 0, 1.7)]      # brackets
+        K.shield(d * (g + .12) + s * .95 + V((0, 0, zl + .9)), .72, 1.05, tuple(d))
+    K.hip(-p - .5, p + .5, -p - .5, p + .5, zt - .15, zt + 2.7, 1.2, "shingle", 2.2); K.door((0, -w - .1, zs), 1.2, 2.0); ladder(K, (0, -3.7, 0), (0, -h + .1, zs + .15), .8)
+    [K.window((s * (w + .12), 0, 4.0), .45, .7, (s, 0)) for s in (-1, 1)]; K.window((0, w + .12, 4.0), .45, .7, (0, 1)); K.cloth((-2.6, -g - .14, zl + 1.3), (-1.5, -g - .14, zl + 1.3), 1.5, "banner", (0, 0, 1, 1), 2)
+    K.logpile(3.6, 1.0, 2.0, (3, 2), .14); K.prop("garrisoned", (0, 0, zt + 2.6)); K.prop("projectile", (0, 0, zl + 1.7)); K.weather(.01)
+
+
+def dugout(K, x, y, z, ln=5.0, turn=0.0):
+    """Boat hollowed from one trunk, the kind Arrian saw in numbers on the Danube."""
+    c, s = math.cos(turn), math.sin(turn); P = lambda a, b, h: (x + a * c - b * s, y + a * s + b * c, z + h); st = [(-.5, .1, .42), (-.42, .34, .16), (-.2, .44, 0), (.2, .44, 0), (.42, .34, .16), (.5, .1, .42)]
+    for (t0, w0, b0), (t1, w1, b1) in zip(st, st[1:]):
+        for o in (-1, 1):
+            K.bquad([P(t0 * ln, o * w0, .55), P(t1 * ln, o * w1, .55), P(t1 * ln, o * w1 * .55, b1 - .12), P(t0 * ln, o * w0 * .55, b0 - .12)], "log", 1, out=(-s * o, c * o, -.3)); K.bquad([P(t0 * ln, o * w0 * .86, .55), P(t1 * ln, o * w1 * .86, .55), P(t1 * ln, o * w1 * .4, b1 + .02), P(t0 * ln, o * w0 * .4, b0 + .02)], "log", 1, out=(s * o, -c * o, .3))
+            K.bquad([P(t0 * ln, o * w0, .55), P(t1 * ln, o * w1, .55), P(t1 * ln, o * w1 * .86, .55), P(t0 * ln, o * w0 * .86, .55)], "plank", 1, out=(0, 0, 1))
+        K.bquad([P(t0 * ln, -w0 * .4, b0 + .02), P(t1 * ln, -w1 * .4, b1 + .02), P(t1 * ln, w1 * .4, b1 + .02), P(t0 * ln, w0 * .4, b0 + .02)], "plank", 0, out=(0, 0, 1))
+    for t in (-.2, .15): K.beam(P(t * ln, -.4, .46), P(t * ln, .4, .46), .16, .06)
+    K.beam(P(-.1 * ln, .1, .6), P(.38 * ln, -.15, .62), .06, caps=False)
+
+
+def dock(K):
+    """River landing: boathouse on the bank, pier on driven piles, hoist, net rack and dugout boats. Height 0 is the water; the front (-Y) faces it."""
+    zd, D = 1.15, -6.0; K.box((0, -4.6, zd - .1), (6.4, 13.6, .2), "plank", 1, 0, "t"); K.box((0, 6.7, zd - .12), (10.6, 9.2, .24), "plank", 0, 0, "t"); K.flat(-3.2, 3.2, -11.4, 2.1, zd, "plank", None, strip=.42); K.flat(-5.3, 5.3, 2.1, 11.3, zd, "plank", None, strip=.42)
+    for i in range(6): K.beam((-3.35, -11.2 + i * 2.6, zd - .3), (3.35, -11.2 + i * 2.6, zd - .3), .24, .22)
+    for i in range(6):
+        for s in (-1, 1): y = -11.2 + i * 2.6; K.log((s * 3.1, y, D), (s * 3.1, y, zd + (.95 if i % 2 == 0 else -.1)), .2, .18, 7, (0, 1))
+    for x in (-5.0, 0, 5.0):
+        for y in (2.5, 6.7, 11.0): K.log((x, y, D), (x, y, zd - .15), .24, .22, 7, (0, 0))
+    for y in (2.4, 11.1): K.beam((-5.4, y, zd - .32), (5.4, y, zd - .32), .26, .24)
+    for x in (-5.2, 5.2): K.beam((x, 2.2, zd - .32), (x, 11.3, zd - .32), .24, .22)
+    x0, x1, y0, y1, zw = -4.6, 4.6, 5.0, 10.8, zd + 3.0
+    K.logwall((x0, y1), (x1, y1), zd, zw, 6, (0, 1)); K.logwall((x0, y0), (x0, y1), zd, zw, 6, (-1, 0), shift=.5, ends=(0, 1)); K.logwall((x1, y0), (x1, y1), zd, zw, 6, (1, 0), shift=.5, ends=(0, 1))
+    for a, b, o in (((x0 + .16, y1 - .16), (x1 - .16, y1 - .16), (0, -1)), ((x0 + .16, y0), (x0 + .16, y1 - .16), (1, 0)), ((x1 - .16, y0), (x1 - .16, y1 - .16), (-1, 0))): K.masonry(a, b, zd, zw, "daub", (*o, 0))
+    for x in (x0, -1.6, 1.6, x1): K.post((x, y0), zd, zw, .34, 0)
+    K.beam((x0 - .6, y0, zw + .05), (x1 + .6, y0, zw + .05), .34, .32); K.gable(x0, x1, y0, y1, zw - .1, 8.6, "shingle", "y", .8, "plank", 2.4, sag=.12, wall=zw); K.door((0, y1 + .1, zd), 1.5, 2.2, (0, 1)); K.window((x0 - .14, 8, zd + 1.7), .7, .7, (-1, 0)); K.window((x1 + .14, 8, zd + 1.7), .7, .7, (1, 0))
+    [K.jar(x, y, zd, sc) for x, y, sc in ((-3.7, 9.6, 1.2), (-2.8, 9.9, 1.0), (-3.6, 8.5, 1.05), (3.6, 3.4, 1.15), (4.4, 3.7, .95), (3.9, 2.7, .85))]; K.box((2.9, 9.3, zd + .45), (1.5, 1.2, .9), "plank", 2, .1, "d"); K.box((-4.0, 3.4, zd + .35), (1.2, .9, .7), "plank", 1, .2, "d")
+    for i in range(3): K.beam((-.8 + i * .5, 5.6, 3.7), (-.4 + i * .5, 9.8, 3.75), .07, caps=False)      # oars under the roof
+    K.post((-2.7, -8.4), zd, 4.7, .26, 0); K.beam((-2.7, -8.4, 4.55), (-5.0, -9.3, 4.9), .2); K.beam((-2.7, -8.4, 3.4), (-3.9, -8.87, 4.65), .14, caps=False); K.beam((-4.9, -9.26, 4.85), (-4.9, -9.26, 2.5), .05, caps=False); K.box((-4.9, -9.26, 2.15), (.8, .7, .7), "plank", 1)      # hoist
+    for y in (-5.4, -1.8): K.post((2.6, y), zd, 3.2, .16, 0)
+    K.beam((2.6, -5.8, 3.15), (2.6, -1.4, 3.15), .12); a = [(2.6, -5.3, 3.1), (2.6, -1.9, 3.1), (2.75, -2.2, 1.7), (2.75, -5.0, 1.55)]; [K.cquad(a, "wattle", (0, 0, 1, .8), out=(o, 0, 0)) for o in (-1, 1)]      # net drying on a rack
+    [K.lathe((x, y, zd), [(.45, 0), (.5, .3), (.4, .5)], 8, "wattle", top="clayfloor") for x, y in ((1.5, -4.2), (1.7, -2.9))]; K.logpile(-1.9, .4, 2.6, (3, 2), .17, z=zd)
+    dugout(K, 4.6, -6.6, -.22, 5.6, 1.52); dugout(K, -4.55, -3.4, -.22, 5.0, 1.62); K.beam((3.1, -5.2, zd + .5), (4.5, -4.4, .4), .04, caps=False)
+    K.shield((-1.6, y0 - .24, zd + 2.0), .8, 1.25); K.shield((1.6, y0 - .24, zd + 2.0), .8, 1.25); K.cloth((-1.3, y0 - .24, zw - .05), (1.3, y0 - .24, zw - .05), .75, sub=(0, 0, 1, .6)); K.standard(-2.7, -11.0, zd, 5.6, 1.35); K.weather(.015)
+
+
+BUILD = dict(dock=(53, dock), market=(83, market), stable=(97, stable), arsenal=(71, arsenal), corral=(29, corral), outpost=(19, outpost), sentry_tower=(37, sentry_tower), house_a=(87, house), house_b=(41, lambda K: house(K, -1, .35)), civil_centre=(12, civil_centre), storehouse=(23, storehouse), farmstead=(31, farmstead), barracks=(47, barracks), defense_tower=(58, tower), wall_long=(61, wall_long), wall_medium=(62, wall_medium), wall_short=(63, wall_short), wall_tower=(64, wall_tower), wall_gate=(65, wall_gate), wall_gate_leaf=(66, gate_leaf), temple=(71, temple), wonder=(72, wonder), forge=(73, forge), fortress=(74, fortress))
 
 
 def export(name, K, out):
