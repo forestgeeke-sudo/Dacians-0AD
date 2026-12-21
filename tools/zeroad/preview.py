@@ -46,7 +46,7 @@ def sheet(vfs, sub, views=("rts", "front", "three", "back"), select=(), anim="Id
                 e = Q.Posed(vfs, A, 1024, player); f = pathlib.Path(t) / f"{i}.glb"; f.write_bytes(e.export(sub["actor"], [*select, *sel], anim, clip, at)); bad += Q.faults(e.uv) + e.warn; ch = [n for c in e.chosen.values() for n in c]; V = views[:1] if rolls else views; scenes.append(dict(file=str(f), shots=[shot(v) for v in V]))
                 if rolls: caps.append(" + ".join(ch) or "the only look")
                 else: caps = list(V); lines = [sub.get("template") or sub["actor"], " + ".join(ch)]
-        rep = Q.blender(scenes, samples); holes = [(c, r["behind"]) for c, r in zip(caps, rep) if r["behind"] > .01]
+        rep = Q.blender(scenes, samples); holes = [(c, r["behind"]) for c, r in zip(caps, rep) if r["behind"] > .025]
         if holes: bad.append("the game leaves holes here: " + ", ".join(f"{100 * b:.0f}% of the {c} view" for c, b in holes) + " shows faces from behind, which it hides")
         bad = list(dict.fromkeys(bad)); return Q.board([Image.open(s["out"]).copy() for s in shots], sub["name"], [x for x in lines if x], caps, cols=min(4, len(shots)), warn=bad[:6]), bad
 

@@ -27,6 +27,8 @@ def main(argv=None):
     c = s.add_parser("scaffold-civ", help="labelled stand-in templates for everything a new civ still lacks"); c.add_argument("source"); c.add_argument("civ"); c.add_argument("mod"); c.add_argument("--config", help="JSON with exclude, names, actors, icons, add"); c.add_argument("--table", help="write a Markdown list of the stand-ins")
     c = s.add_parser("preview", help="draw an actor, model or template from several sides under the game's rules (docs/PRODUCTION.md)"); c.add_argument("subject", nargs="+", help="e.g. house, structures/dac/house, units/dacians/infantry_falxman_c.xml, model.glb"); c.add_argument("--views", default="rts,front,three,back", help="of rts, front, three, back, side, right, top, close"); c.add_argument("--select", nargs="*", default=[], help="variant names to choose, e.g. walnut-tunic helmet"); c.add_argument("--looks", type=int, default=0, metavar="N", help="N random looks from one side instead")
     c.add_argument("--anim", default="Idle"); c.add_argument("--clip", type=int, default=0, help="which file, when an animation has several"); c.add_argument("--at", type=float, default=0, help="moment of the animation, 0 to 1"); c.add_argument("--player", default="38,77,178", help="player colour R,G,B"); c.add_argument("--size", type=int, default=640, help="width of one view"); c.add_argument("--out"); c.add_argument("--watch", action="store_true", help="draw again whenever a source changes, on a local page"); c.add_argument("--engine", action="store_true", help="show it in the real engine (Atlas on a hidden screen) instead")
+    c = s.add_parser("compare-stats", help="numbers of a unit or building beside the shared parent and the same type in the 15 shipped civilizations"); c.add_argument("template", nargs="+", help="e.g. structures/dac/house, or just house"); c.add_argument("--html", metavar="FILE", help="also write a page"); c.add_argument("--all", action="store_true", help="also numbers that are the same everywhere")
+    c = s.add_parser("pictures", help="draw portraits, unit boards and the building sheet from assets/pictures.json; unchanged ones are left alone"); c.add_argument("only", nargs="*", help="portraits, boards, sheets, or part of a file name"); c.add_argument("--force", action="store_true", help="draw even if nothing changed (a picture that looks the same is still kept)")
     c = s.add_parser("actors", help="who wears what: the table of people with the chance of each combination"); c.add_argument("do", choices=["list"]); c.add_argument("name", nargs="*", help="only units whose name contains this"); c.add_argument("--all", action="store_true", help="multiply clothes with faces and hair")
     c = s.add_parser("validate", help="check a mod folder"); c.add_argument("mod"); c.add_argument("--json")
     c = s.add_parser("export-actor", help="game actor -> GLB"); c.add_argument("actor"); c.add_argument("out"); c.add_argument("--select", nargs="*", default=[]); c.add_argument("--anim", help="animation name or * (skinned actors)"); c.add_argument("--tex", type=int, default=1024)
@@ -54,6 +56,11 @@ def main(argv=None):
         from .civ import scaffold; k = json.loads(pathlib.Path(a.config).read_text()) if a.config else {}; r = scaffold(_vfs(a), a.source, a.civ, a.mod, k.get("exclude", ()), a.table, k.get("names"), k.get("actors"), k.get("icons"), k.get("add")); print(f"{len(r)} stand-in templates")
     elif a.c == "preview":
         from .preview import main; return main(a, lambda: _dac(a))
+    elif a.c == "compare-stats":
+        from . import neighbours as N; v = _dac(a); R = [N.compare(v, t) for t in a.template]; print("\n\n".join(N.terminal(r, a.all) for r in R))
+        if a.html: pathlib.Path(a.html).write_text(N.page(R), encoding="utf8"); print("\nwrote", a.html)
+    elif a.c == "pictures":
+        from .pictures import pictures; pictures(_dac(a), a.only, a.force)
     elif a.c == "actors":
         from .people import listing; print(listing(_dac(a), a.name, a.all))
     elif a.c == "validate":

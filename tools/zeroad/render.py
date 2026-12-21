@@ -31,7 +31,7 @@ class Posed(ActorExporter):
     """The actor and everything it wears, frozen at one moment of an animation. A prop plays the same animation as its owner, else its idle one."""
 
     def export(self, path, select=(), anim="Idle", clip=0, at=0.0):
-        self.pose, self.uv, self.chosen = (anim, clip, at), {}, {}; deps = self.actors.dependencies(path); real = {m for d in deps if d.startswith("art/meshes/") and (m := self.vfs.mesh(d[11:])) and m.endswith(".dae")}; self.pmds = cached_pmds(self.vfs, sorted(real)); return super().export(path, select)
+        self.pose, self.uv, self.chosen, self.where = (anim, clip, at), {}, {}, {}; deps = self.actors.dependencies(path); real = {m for d in deps if d.startswith("art/meshes/") and (m := self.vfs.mesh(d[11:])) and m.endswith(".dae")}; self.pmds = cached_pmds(self.vfs, sorted(real)); return super().export(path, select)
 
     def _load(self, ref): real = self.vfs.mesh(ref); return self.pmds[real] if real in self.pmds else super()._load(ref)
 
@@ -49,6 +49,7 @@ class Posed(ActorExporter):
         if depth > 8: self.warn.append(f"props nested too deep at {path}"); return
         try: r = self.actors.resolve(path, select)
         except FileNotFoundError: self.warn.append(f"missing actor {path}"); return
+        if attach: self.where.setdefault(attach, tuple(float(x) for x in M[:3, 3]))
         self.chosen[path] = [n for g, n in zip(r.groups, r.chosen) if sum(v["frequency"] > 0 for v in g) > 1]; m = self._load(r.mesh) if r.mesh else None; bones = None
         if m is not None:
             u = m.uvs[:, 0]; self.uv[r.mesh] = (float(np.nanmin(u)), float(np.nanmax(u))); pos, nor = m.pos, m.normal
