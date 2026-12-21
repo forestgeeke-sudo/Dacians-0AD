@@ -1,0 +1,19 @@
+{
+	"genericName": "Carpathian Timber",
+	"description": "Dacian forts, terraces, houses and sanctuaries all consumed great quantities of worked timber, cut from the mountain forests around them.",
+	"autoResearch": true,
+	"requirements": {
+		"civ": "dac"
+	},
+	"icon": "wood_axe.png",
+	"tooltip": "Workers +10% wood gather rate.",
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Rates/wood.tree",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Worker"
+	]
+}

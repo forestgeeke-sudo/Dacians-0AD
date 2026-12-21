@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/champion_cavalry">
-  <!-- TEMPORARY stand-in for units/gaul/champion_cavalry: replace with original content. -->
+<Entity parent="cataphract|template_unit_champion_cavalry_spearman">
   <Identity>
     <Civ>dac</Civ>
-    <GenericName>Noble Cavalry</GenericName>
-    <SelectionGroupName>units/dac/champion_cavalry</SelectionGroupName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Roxolani Lancer</GenericName>
+    <SpecificName>Roxolani</SpecificName>
+    <History>The Roxolani were Sarmatian allies of Decebalus from the steppe beyond the Danube. Trajan's Column shows their riders in scale armour from head to foot. Their long lance was held with both hands.</History>
+    <Icon>units/dac/champion_cavalry.png</Icon>
   </Identity>
+  <VisualActor>
+    <Actor>units/dacians/cavalry_roxolani_c_m.xml</Actor>
+  </VisualActor>
 </Entity>

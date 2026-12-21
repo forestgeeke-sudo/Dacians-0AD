@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/cavalry_swordsman_b">
-  <!-- TEMPORARY stand-in for units/gaul/cavalry_swordsman_b: replace with original content. -->
+<Entity parent="template_unit_cavalry_melee_swordsman">
   <Identity>
     <Civ>dac</Civ>
     <SelectionGroupName>units/dac/cavalry_swordsman_b</SelectionGroupName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Mounted Warrior</GenericName>
+    <History>Riders of the warrior class carried a long sword of Celtic type and an oval shield. For heavy cavalry the kings relied on their Sarmatian neighbours.</History>
+    <Icon>units/dac/cavalry_swordsman.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens">phase_town</Techs>
+    </Requirements>
   </Identity>
   <Promotion>
     <Entity>units/dac/cavalry_swordsman_a</Entity>
   </Promotion>
+  <VisualActor>
+    <Actor>units/dacians/cavalry_swordsman_b_m.xml</Actor>
+  </VisualActor>
 </Entity>

@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/cavalry_swordsman_a">
-  <!-- TEMPORARY stand-in for units/gaul/cavalry_swordsman_a: replace with original content. -->
+<Entity parent="units/dac/cavalry_swordsman_b">
   <Identity>
-    <Civ>dac</Civ>
-    <SelectionGroupName>units/dac/cavalry_swordsman_b</SelectionGroupName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <Rank>Advanced</Rank>
   </Identity>
   <Promotion>
     <Entity>units/dac/cavalry_swordsman_e</Entity>
   </Promotion>
+  <VisualActor>
+    <Actor>units/dacians/cavalry_swordsman_a_m.xml</Actor>
+  </VisualActor>
 </Entity>

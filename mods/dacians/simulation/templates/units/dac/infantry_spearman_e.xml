@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/infantry_spearman_e">
-  <!-- TEMPORARY stand-in for units/gaul/infantry_spearman_e: replace with original content. -->
+<Entity parent="units/dac/infantry_spearman_a">
   <Identity>
-    <Civ>dac</Civ>
-    <SelectionGroupName>units/dac/infantry_spearman_b</SelectionGroupName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: the clothing is Dacian, weapons and statistics are borrowed from another civilization until original work replaces them.</History>
-    <Icon>units/dac/infantry_spearman.png</Icon>
+    <Rank>Elite</Rank>
   </Identity>
-  <Builder>
-    <Entities datatype="tokens">-structures/gaul/assembly</Entities>
-  </Builder>
+  <Promotion disable=""/>
   <VisualActor>
     <Actor>units/dacians/infantry_spearman_e.xml</Actor>
   </VisualActor>

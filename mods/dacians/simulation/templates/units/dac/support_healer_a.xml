@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/support_healer_a">
-  <!-- TEMPORARY stand-in for units/gaul/support_healer_a: replace with original content. -->
+<Entity parent="units/dac/support_healer_b">
+  <Identity>
+    <Rank>Advanced</Rank>
+  </Identity>
   <Promotion>
     <Entity>units/dac/support_healer_e</Entity>
   </Promotion>
-  <Identity>
-    <Civ>dac</Civ>
-    <GenericName>Priest</GenericName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
-  </Identity>
+  <VisualActor>
+    <Actor>units/dacians/healer_a.xml</Actor>
+  </VisualActor>
 </Entity>

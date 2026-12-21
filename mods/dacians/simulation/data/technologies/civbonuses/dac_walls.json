@@ -1,0 +1,20 @@
+{
+	"genericName": "Murus Dacicus",
+	"description": "Two faces of dressed limestone held together by timber beams, with rubble and earth packed between them.",
+	"autoResearch": true,
+	"requirements": {
+		"civ": "dac"
+	},
+	"icon": "wall.png",
+	"tooltip": "City Walls and Defense Towers +20% health.",
+	"modifications": [
+		{
+			"value": "Health/Max",
+			"multiply": 1.2
+		}
+	],
+	"affects": [
+		"Wall",
+		"DefenseTower"
+	]
+}

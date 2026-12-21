@@ -1,5 +1,5 @@
 {
- "comment": "Hand-held and worn pieces of the Dacian infantry. Bodies are bound with `zeroad skin`; see examples/build_dacian_set.sh",
+ "comment": "Hand-held and worn pieces of the Dacian people. Bodies are bound with `zeroad skin`; see examples/build_dacian_set.sh",
  "mod": "../../mods/dacians",
  "civ": "dac",
  "models": "models",
@@ -32,6 +32,38 @@
     "dac_pileus"
    ],
    "actor": "props/units/helmets/dac_pileus.xml",
+   "no_center": true
+  },
+  {
+   "name": "dac_falx",
+   "meshes": [
+    "dac_falx"
+   ],
+   "actor": "props/units/weapons/dac_falx.xml",
+   "no_center": true
+  },
+  {
+   "name": "dac_helmet",
+   "meshes": [
+    "dac_helmet"
+   ],
+   "actor": "props/units/helmets/dac_helmet.xml",
+   "no_center": true
+  },
+  {
+   "name": "dac_headscarf",
+   "meshes": [
+    "dac_headscarf"
+   ],
+   "actor": "props/units/helmets/dac_headscarf.xml",
+   "no_center": true
+  },
+  {
+   "name": "dac_draco",
+   "meshes": [
+    "dac_draco"
+   ],
+   "actor": "props/units/standards/dac_draco.xml",
    "no_center": true
   }
  ]

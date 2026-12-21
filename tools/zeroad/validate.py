@@ -46,7 +46,7 @@ def validate(mod, base=("mod", "public"), schema=None):
                         err += [f"{real}: {m}" for s, m in q["messages"] if s == "error"]; warn += [f"{real}: {m}" for s, m in q["messages"] if s == "warning"]; m = pmd.read_pmd((t / "a.pmd").read_bytes()) if (t / "a.pmd").exists() else None
                 else: m = pmd.read_pmd(v.read(real))
                 if m is None: err.append(f"{real}: conversion produced nothing"); continue
-                lo, hi = m.bounds(); info.append(f"{real}: {len(m.faces)} triangles, {len(m.pos)} vertices, size {[round(float(b - a), 1) for a, b in zip(lo, hi)]}, attach points {[p.name for p in m.props]}")
+                lo, hi = m.bounds(); info.append(f"{real}: {len(m.faces)} triangles, {len(m.pos)} vertices, size {[round(float(b - a), 1) for a, b in zip(lo, hi)]}, " + (f"attach points {[p.name for p in m.props]}" if len(m.props) < 20 else f"{len(m.props)} attach points"))
                 u = m.uvs[:, 0]; (u.min() < -.01 or u.max() > 1.01) and err.append(f"{real}: UVs run from {u.min():.2f} to {u.max():.2f}; the game clamps model textures, so they smear outside 0..1")
                 if "aoTex" in req and m.uvs.shape[1] < 2: err.append(f"{real}: aoTex needs a second UV set")
                 pts = {p.name for p in m.props}; err += [f"{f}: attach point '{a}' not in mesh" for a, _, _ in r.props if a not in pts and not a.startswith("loaded-")]
@@ -85,4 +85,4 @@ def validate(mod, base=("mod", "public"), schema=None):
                 if out: warn.append(f"{f}: {len(out)} entities outside the terrain")
                 info.append(f"{f}: {m.patches} patches, {len(m.textures)} terrain textures, {len(E)} entities")
             except Exception as x: err.append(f"{f}: {x!r}")
-    return dict(mod=str(mod), errors=err, warnings=warn, info=info)
+    return dict(mod=str(mod), errors=list(dict.fromkeys(err)), warnings=list(dict.fromkeys(warn)), info=list(dict.fromkeys(info)))

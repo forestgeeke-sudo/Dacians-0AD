@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_unit_champion_infantry_trumpeter">
+  <Auras datatype="tokens">
+    units/dac_draco
+  </Auras>
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Draco Bearer</GenericName>
+    <SpecificName>Draco</SpecificName>
+    <History>The draco was a hollow wolf's head of metal with a cloth serpent's body that writhed in the wind. Dacians carry it in many scenes of Trajan's Column. Ammianus describes dragon standards of this kind in the later Roman army hissing as the wind caught their open mouths.</History>
+    <Icon>units/dac/champion_infantry_trumpeter.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/dacians/infantry_draco_c.xml</Actor>
+  </VisualActor>
+</Entity>

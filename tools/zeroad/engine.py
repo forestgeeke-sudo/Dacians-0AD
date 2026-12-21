@@ -1,6 +1,6 @@
 """Calls into the installed game: official mesh converter, entity schema dump, isolated Atlas session. Never starts a match."""
 from __future__ import annotations
-import json, os, pathlib, shutil, subprocess, tempfile
+import json, os, pathlib, shutil, subprocess, tempfile, time
 HERE = pathlib.Path(__file__).resolve().parents[1]; ID = "com.play0ad.zeroad"
 PROFILE = pathlib.Path(os.environ.get("ZEROAD_PROFILE", pathlib.Path.home() / ".cache/dacians-0ad/profile"))
 
@@ -33,7 +33,11 @@ def dae_to_pmd(pairs, skeletons: bytes = None):
         if is_flatpak(): cmd = ["flatpak", "run", "--unshare=network", f"--filesystem={t}", "--command=python3", ID, "-I", str(t / "b.py"), "/app/lib/libCollada.so"]
         elif native_collada(): cmd = ["python3", "-I", str(t / "b.py"), native_collada()]
         else: raise RuntimeError("libCollada not found; set ZEROAD_COLLADA")
-        r = subprocess.run(cmd + [sk] + args, capture_output=True, text=True); res = [json.loads(x) for x in r.stdout.splitlines() if x.startswith("{")]
+        for k in range(4):                                                   # two sandboxes starting together can trip over each other
+            r = subprocess.run(cmd + [sk] + args, capture_output=True, text=True)
+            if "merge-dirs" not in r.stderr or r.stdout: break
+            time.sleep(1 + k)
+        res = [json.loads(x) for x in r.stdout.splitlines() if x.startswith("{")]
         if len(res) != len(pairs): raise RuntimeError("converter crashed: " + r.stderr[-600:])
         for i, (a, b) in enumerate(pairs):
             res[i]["file"] = str(a); f = t / f"{i}{pathlib.Path(b).suffix}"

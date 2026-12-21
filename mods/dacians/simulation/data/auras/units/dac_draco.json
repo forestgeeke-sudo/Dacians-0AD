@@ -1,0 +1,36 @@
+{
+	"type": "range",
+	"radius": 20,
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Hack",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Pierce",
+			"multiply": 1.1
+		},
+		{
+			"value": "Attack/Ranged/Damage/Crush",
+			"multiply": 1.1
+		}
+	],
+	"auraName": "Howl of the Draco",
+	"auraDescription": "Soldiers +10% attack damage.",
+	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png"
+}

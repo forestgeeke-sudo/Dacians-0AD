@@ -1,9 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/champion_infantry_swordsman">
-  <!-- TEMPORARY stand-in for units/gaul/champion_infantry_swordsman: replace with original content. -->
+<Entity parent="template_unit_champion_infantry_swordsman">
+  <!-- Balance: about a fifth more damage per second than a standard sword champion and a quicker step; pays for it with no shield,
+       so blades hurt more and arrows much more. Numbers and comparison: docs/BALANCE.md -->
+  <Attack>
+    <Melee>
+      <AttackName>Falx</AttackName>
+      <Damage>
+        <Hack>26</Hack>
+      </Damage>
+      <PrepareTime>500</PrepareTime>
+      <RepeatTime>1000</RepeatTime>
+    </Melee>
+  </Attack>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Falx Warrior</GenericName>
+    <SpecificName>Falx</SpecificName>
+    <History>The falx was a long blade curved like a sickle and sharpened on the inside, swung with both hands. The reliefs of Adamclisi show it in action. Fronto recalled the terrible wounds it made, and Roman helmets were reinforced with crossed iron bars in these years, probably against it. A warrior who used both hands had no shield.</History>
+    <Icon>units/dac/champion_infantry_swordsman.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens">-phase_city unlock_champion_infantry</Techs>
+    </Requirements>
   </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack op="add">-1</Hack>
+        <Pierce op="add">-3</Pierce>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <UnitMotion>
+    <WalkSpeed op="mul">1.1</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/dacians/infantry_falxman_c.xml</Actor>
+  </VisualActor>
 </Entity>

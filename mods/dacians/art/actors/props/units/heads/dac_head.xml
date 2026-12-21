@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shipped bearded and long-haired heads, combined for the Dacian commoners whom ancient writers called "long-haired". -->
+<!-- Shipped bearded and long-haired heads, combined for the commoners whom Cassius Dio calls "the long-haired men". -->
 <actor version="1">
   <castshadow/>
   <group>
-    <variant frequency="4" name="long-hair-beard">
+    <variant frequency="4" name="head_beard_longhair">
       <mesh>props/new/head_beard_longhair.dae</mesh>
     </variant>
-    <variant frequency="1" name="beard-large">
+    <variant frequency="1" name="head_beard_large">
       <mesh>props/new/head_beard_large.dae</mesh>
     </variant>
-    <variant frequency="1" name="beard-small">
+    <variant frequency="1" name="head_beard_small">
       <mesh>props/new/head_beard_small.dae</mesh>
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="face-a">
+    <variant frequency="1" name="face-0">
       <textures>
         <texture file="props/head/celt_a.dds" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="face-b">
+    <variant frequency="1" name="face-1">
       <textures>
         <texture file="props/head/celt_b.dds" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="face-c">
+    <variant frequency="1" name="face-2">
       <textures>
         <texture file="props/head/celt_c.dds" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
@@ -37,16 +37,16 @@
     </variant>
   </group>
   <group>
-    <variant frequency="3" name="hair-dark-brown">
+    <variant frequency="3" name="dark-brown">
       <color>75 61 38</color>
     </variant>
-    <variant frequency="3" name="hair-brown">
+    <variant frequency="3" name="brown">
       <color>99 82 53</color>
     </variant>
-    <variant frequency="2" name="hair-medium-brown">
+    <variant frequency="2" name="medium-brown">
       <color>138 110 61</color>
     </variant>
-    <variant frequency="1" name="hair-fair">
+    <variant frequency="1" name="fair">
       <color>186 154 92</color>
     </variant>
   </group>

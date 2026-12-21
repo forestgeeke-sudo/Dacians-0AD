@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Entity parent="template_player">
+  <Auras datatype="tokens">
+    teambonuses/dac_player_teambonus
+  </Auras>
   <Identity>
     <Civ>dac</Civ>
     <GenericName>Dacians</GenericName>

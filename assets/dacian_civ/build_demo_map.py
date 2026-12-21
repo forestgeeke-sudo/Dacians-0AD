@@ -30,14 +30,18 @@ path((C, 90), (C, Z + 45), 6); path((C - 42, Z + 30), (C + 42, Z + 30), 5); near
 add(D + "civil_centre", C, Z + 62); add(D + "barracks", C - 42, Z + 28, 1.0 * pi); add(D + "storehouse", C + 40, Z + 24, pi); add(D + "defense_tower", C + 34, Z + 62, pi)
 for x, z, a in ((-42, 58, .8), (-40, 78, .85), (44, 84, 1.1), (18, 92, 1.0), (-14, 94, .95)): add(D + "house", C + x, Z + z, a * pi)
 add(D + "farmstead", C + 104, Z + 20, 1.15 * pi); add(D + "field", C + 104, Z + 50, pi); add(D + "house", C + 100, Z - 14, 1.2 * pi)
-for i, k in enumerate(("swordsman", "spearman", "javelineer", "slinger")):  # parade in front of the gate: columns = type, rows = rank
+for i, k in enumerate(("swordsman", "spearman", "javelineer", "archer")):  # parade in front of the gate: columns = type, rows = rank
     for j, q in enumerate("bae"):
         for m in (0, 1): add(f"units/dac/infantry_{k}_{q}", C - 25 + i * 14 + m * 4, Z - 22 - j * 6, pi)
 for x, z in ((8, 42), (-8, 40), (30, 40), (98, 40), (108, 44)): add("units/dac/support_civilian", C + x, Z + z, pi)
-add("units/dac/cavalry_javelineer_b", C + 40, Z - 24, pi)
+for i, n in enumerate(("champion_infantry_swordsman", "champion_infantry_spearman")):
+    for j in range(6): add("units/dac/" + n, C + 34 + (j % 3) * 4 + i * 15, Z - 22 - (j // 3) * 5, pi)
+add("units/dac/champion_infantry_trumpeter", C + 45, Z - 34, pi); [add("units/dac/hero_" + n, C + 31 + 7 * i, Z - 42, pi) for i, n in enumerate(("deceneus", "decebalus", "burebista"))]
+for i, n in enumerate(("cavalry_javelineer_b", "cavalry_swordsman_b", "cavalry_swordsman_e", "champion_cavalry", "champion_cavalry")): add("units/dac/" + n, C - 26 + i * 9, Z - 50, pi)
+[add("units/dac/support_healer_" + q, C + 6 + 4 * i, Z + 28, pi) for i, q in enumerate("bae")]; add("units/dac/siege_oxybeles_unpacked", C + 20, Z - 14, pi)
 for i, n in enumerate(("house", "storehouse", "defense_tower")): add(D + n, C - 118 + i * 19, Z - 40, pi, 2)       # second owner, to compare player colours
 add("units/dac/infantry_swordsman_e", C - 108, Z - 56, pi, 2); add("units/dac/infantry_swordsman_b", C - 103, Z - 56, pi, 2); near(C - 100, Z - 42, 26, 2)
-add("gaia/rock/temperate_large", C + 62, Z - 46, 1.0, 0); add("gaia/ore/temperate_large", C + 78, Z - 40, 2.0, 0); [add("gaia/fruit/berry_01", C + 120 + 5 * (i % 3), Z + 4 + 5 * (i // 3), i, 0) for i in range(5)]
+add("gaia/rock/temperate_large", C + 62, Z - 66, 1.0, 0); add("gaia/ore/temperate_large", C + 78, Z - 62, 2.0, 0); [add("gaia/fruit/berry_01", C + 120 + 5 * (i % 3), Z + 4 + 5 * (i // 3), i, 0) for i in range(5)]
 busy = [(x, z) for _, _, x, z, _ in E]; k = 0
 while k < 560:
     x, z = rng.uniform(12, S - 12, 2); q = math.hypot((x - C) / 1.15, z - 235); i, j = int(x // 4), int(z // 4)

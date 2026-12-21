@@ -9,7 +9,8 @@
     <Civ>dac</Civ>
     <SelectionGroupName>units/dac/infantry_swordsman_b</SelectionGroupName>
     <GenericName>Sica Swordsman</GenericName>
-    <History>The sica was a short curved sword sharpened on its inner edge, able to reach around a shield. Reliefs show Dacian foot soldiers without armour, in tunic and gathered trousers behind an oval shield. Commoners went bareheaded and long-haired; the felt cap marked the nobility.</History>
+    <SpecificName>Comatus</SpecificName>
+    <History>The sica was a short curved blade sharpened on its inner edge, able to reach around a shield. Trajan's Column shows Dacian foot soldiers without armour, in tunic and gathered trousers behind an oval shield. Cassius Dio calls the commoners "the long-haired men" and the nobles "the cap-wearers".</History>
     <Icon>units/dac/infantry_swordsman.png</Icon>
   </Identity>
   <Promotion>

@@ -6,4 +6,7 @@
     <SpecificName disable=""/>
     <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
   </Identity>
+  <Researcher>
+    <Technologies datatype="tokens">dac_foreign_engineers</Technologies>
+  </Researcher>
 </Entity>

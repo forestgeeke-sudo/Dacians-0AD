@@ -1,0 +1,34 @@
+{
+	"type": "global",
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 0.8
+		},
+		{
+			"value": "Cost/Resources/food",
+			"multiply": 0.9
+		},
+		{
+			"value": "Cost/Resources/wood",
+			"multiply": 0.9
+		},
+		{
+			"value": "Cost/Resources/stone",
+			"multiply": 0.9
+		},
+		{
+			"value": "Cost/Resources/metal",
+			"multiply": 0.9
+		},
+		{
+			"value": "Promotion/RequiredXp",
+			"multiply": 0.8
+		}
+	],
+	"auraName": "Training and Obedience",
+	"auraDescription": "Soldiers −10% resource costs, −20% training time, −20% required promotion experience."
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>skeletal/dac/dac_shield_oval.dae</mesh>
+      <textures>
+        <texture file="skeletal/dac/dac_noble.png" name="baseTex"/>
+        <texture file="skeletal/dac/dac_noble_norm.png" name="normTex"/>
+        <texture file="skeletal/dac/dac_noble_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

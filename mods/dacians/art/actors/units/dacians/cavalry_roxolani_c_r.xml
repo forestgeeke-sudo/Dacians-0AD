@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>skeletal/dac/dac_body.dae</mesh>
+      <props>
+        <prop actor="props/units/heads/dac_head.xml" attachpoint="head"/>
+        <prop actor="props/units/weapons/spear_lance_cavalry.xml" attachpoint="weapon_R"/>
+        <prop actor="props/units/helmets/hele_scythian_b.xml" attachpoint="helmet"/>
+      </props>
+      <textures>
+        <texture file="skeletal/dac/dac_noble_norm.png" name="normTex"/>
+        <texture file="skeletal/dac/dac_noble_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="iron-scales">
+      <textures>
+        <texture file="skeletal/dac/dac_noble.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="bronze-scales">
+      <textures>
+        <texture file="skeletal/dac/dac_noble_b.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/rider/cavalry/base_spearman_2h_ready.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/rider/death_shield.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

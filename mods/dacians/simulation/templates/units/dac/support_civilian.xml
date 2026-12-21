@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/support_civilian">
-  <!-- TEMPORARY stand-in for units/gaul/support_civilian: replace with original content. -->
-  <Builder>
-    <Entities datatype="tokens">-structures/gaul/assembly</Entities>
-  </Builder>
+<Entity parent="template_unit_support_civilian">
   <Identity>
     <Civ>dac</Civ>
-    <GenericName>Dacian Laborer</GenericName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Dacian Villager</GenericName>
+    <History>Farmers, herders, potters and miners lived on terraces cut into the hillsides. On Trajan's Column the women wear long pleated dresses and a scarf drawn back over the hair.</History>
+    <Icon>units/dac/support_civilian.png</Icon>
   </Identity>
+  <VisualActor>
+    <Actor>units/dacians/citizen_{phenotype}.xml</Actor>
+  </VisualActor>
 </Entity>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shipped head with grey hair. -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="head_beard_longhair">
+      <mesh>props/new/head_beard_longhair.dae</mesh>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="face-0">
+      <textures>
+        <texture file="props/head/celt_a.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="grey">
+      <color>176 172 164</color>
+    </variant>
+  </group>
+  <material>objectcolor_norm_spec.xml</material>
+</actor>

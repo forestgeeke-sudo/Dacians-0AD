@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_unit_hero_healer">
+  <Auras datatype="tokens">
+    units/heroes/dac_hero_deceneus_1
+    units/heroes/dac_hero_deceneus_2
+  </Auras>
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Deceneus</GenericName>
+    <SpecificName>Deceneus</SpecificName>
+    <History>Priest and adviser of Burebista. Strabo reports that he had travelled in Egypt, read the will of the gods in signs, and was held almost in the veneration of a god; at his word the people cut down their vines and lived without wine.</History>
+    <Icon>units/dac/hero_deceneus.png</Icon>
+  </Identity>
+  <VisualActor>
+    <Actor>units/dacians/hero_deceneus.xml</Actor>
+  </VisualActor>
+</Entity>

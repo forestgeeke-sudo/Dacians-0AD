@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_unit_siege_boltshooter">
+  <!-- TEMPORARY art: shipped Greek bolt shooter. The template itself is original. -->
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Bolt Shooter</GenericName>
+    <History>Domitian's peace gave Decebalus craftsmen "of every imaginable profession, peaceful and warlike", and Trajan later demanded that he hand over his war engines and the men who built them. Trajan's Column shows Dacians working a bolt shooter on a rampart.</History>
+    <Icon>units/hele/siege_oxybeles_packed.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens">-phase_city dac_foreign_engineers</Techs>
+    </Requirements>
+  </Identity>
+  <Pack>
+    <Entity>units/dac/siege_oxybeles_unpacked</Entity>
+    <State>packed</State>
+  </Pack>
+  <VisualActor>
+    <Actor>units/athenians/siege_spear_packed.xml</Actor>
+  </VisualActor>
+</Entity>

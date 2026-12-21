@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_unit_champion_infantry_spearman">
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Noble Guard</GenericName>
+    <SpecificName>Pileatus</SpecificName>
+    <History>Jordanes says that kings and priests were chosen from the nobles, called first Tarabostesei and later Pilleati after the caps they wore. Armour is rare in Dacian finds, but scales of a corselet were found at Sarmizegetusa and helmets lie among the captured arms on Trajan's Column.</History>
+    <Icon>units/dac/champion_infantry_spearman.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens">-phase_city unlock_champion_infantry</Techs>
+    </Requirements>
+  </Identity>
+  <VisualActor>
+    <Actor>units/dacians/infantry_noble_c.xml</Actor>
+  </VisualActor>
+</Entity>

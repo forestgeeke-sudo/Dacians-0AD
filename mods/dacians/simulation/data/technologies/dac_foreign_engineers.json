@@ -1,0 +1,23 @@
+{
+	"genericName": "Foreign Engineers",
+	"description": "Decebalus obtained craftsmen for peace and war from Domitian and recruited deserters from the Roman army.",
+	"cost": {
+		"food": 300,
+		"metal": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "dac"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Town Phase.",
+	"icon": "siege_bolt_accuracy.png",
+	"researchTime": 40,
+	"tooltip": "Unlock Bolt Shooters at the Arsenal.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

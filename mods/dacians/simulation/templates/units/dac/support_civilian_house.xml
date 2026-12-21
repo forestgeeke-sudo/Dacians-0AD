@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/support_civilian_house">
-  <!-- TEMPORARY stand-in for units/gaul/support_civilian_house: replace with original content. -->
-  <Builder>
-    <Entities datatype="tokens">-structures/gaul/assembly</Entities>
-  </Builder>
+<Entity parent="units/dac/support_civilian">
+  <Cost>
+    <BuildTime>30</BuildTime>
+  </Cost>
   <Identity>
-    <Civ>dac</Civ>
-    <GenericName>Dacian Laborer</GenericName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <Requirements>
+      <Techs datatype="tokens">unlock_civilians_house_generic</Techs>
+    </Requirements>
   </Identity>
 </Entity>

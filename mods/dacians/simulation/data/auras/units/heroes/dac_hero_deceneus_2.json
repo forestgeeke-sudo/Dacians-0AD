@@ -1,0 +1,14 @@
+{
+	"type": "global",
+	"affects": [
+		"Worker"
+	],
+	"modifications": [
+		{
+			"value": "ResourceGatherer/BaseSpeed",
+			"multiply": 1.1
+		}
+	],
+	"auraName": "Life without Wine",
+	"auraDescription": "Workers +10% gather speed."
+}

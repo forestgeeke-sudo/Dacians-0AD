@@ -11,7 +11,7 @@ MARK = "TEMPORARY stand-in"
 KEEP = ("Sound", "VisualActor")                                              # art and audio stay with the source civ
 
 
-def scaffold(vfs, src, dst, mod, exclude=(), table=None, names_=None, actors=None, icons=None):
+def scaffold(vfs, src, dst, mod, exclude=(), table=None, names_=None, actors=None, icons=None, add=None):
     T = Templates(vfs); mod = pathlib.Path(mod); names = set(T.names()); made = []; a_, b_ = f"/{src}/", f"/{dst}/"; stale = []
     own = lambda n: (mod / f"simulation/templates/{n}.xml")
     for p in mod.glob("simulation/templates/**/*.xml"):                      # earlier stand-ins are regenerated; original templates are never touched
@@ -38,6 +38,10 @@ def scaffold(vfs, src, dst, mod, exclude=(), table=None, names_=None, actors=Non
         g = node.get_v("Identity/GenericName", ""); new = (names_ or {}).get(g); act = (actors or {}).get(t, node.get_v("VisualActor/Actor", "")); ic = next((x for k, x in (icons or {}).items() if t.startswith(k)), None)
         if new: q = etree.Element("GenericName"); q.text = g = new; i.insert(1, q)
         if ic: etree.SubElement(i, "Icon").text = ic
+        for path, toks in (add or {}).get(t, {}).items():                    # extra technologies or units of the new civ
+            p = e
+            for s in path.split("/"): q = p.find(s); p = etree.SubElement(p, s) if q is None else q
+            p.set("datatype", "tokens"); p.text = " ".join([*(p.text or "").split(), *toks])
         if t in (actors or {}): etree.SubElement(etree.SubElement(e, "VisualActor"), "Actor").text = act
         dump(e, own(t)); made.append((t, n, g, act))
     if table:

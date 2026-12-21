@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>skeletal/horse_celtic.dae</mesh>
+      <props>
+        <prop actor="units/dacians/cavalry_swordsman_a_r.xml" attachpoint="rider"/>
+        <prop actor="props/horse/cav_rein_leather.xml" attachpoint="root"/>
+        <prop actor="props/horse/cav_blanket_leather_basic.xml" attachpoint="root"/>
+      </props>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="brown" file="quadraped/horse/brown.xml">
+    </variant>
+    <variant frequency="1" name="beige" file="quadraped/horse/beige.xml">
+    </variant>
+    <variant frequency="1" name="tan" file="quadraped/horse/tan.xml">
+    </variant>
+    <variant frequency="1" name="cherrybay" file="quadraped/horse/cherrybay.xml">
+    </variant>
+  </group>
+  <group>
+    <variant file="quadraped/base_horse_trot.xml"/>
+    <variant file="quadraped/base_horse_death.xml"/>
+    <variant file="quadraped/base_horse_run.xml"/>
+    <variant name="gather_meat" file="quadraped/base_horse_gather_meat.xml">
+      <props>
+        <prop actor="units/dacians/cavalry_swordsman_a_r.xml" attachpoint="rider_R"/>
+      </props>
+    </variant>
+  </group>
+  <material>no_trans_parallax_spec.xml</material>
+</actor>

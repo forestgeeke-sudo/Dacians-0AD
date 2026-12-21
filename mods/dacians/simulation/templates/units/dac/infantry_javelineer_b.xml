@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/infantry_javelineer_b">
-  <!-- TEMPORARY stand-in for units/gaul/infantry_javelineer_b: replace with original content. -->
+<Entity parent="template_unit_infantry_ranged_javelineer">
   <Identity>
     <Civ>dac</Civ>
     <SelectionGroupName>units/dac/infantry_javelineer_b</SelectionGroupName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: the clothing is Dacian, weapons and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Javelineer</GenericName>
+    <SpecificName>Comatus</SpecificName>
+    <History>Light spears were thrown before the lines met. Broken mountain country suited men who could strike and withdraw; Dio praises Decebalus as a master of ambush.</History>
     <Icon>units/dac/infantry_javelineer.png</Icon>
   </Identity>
-  <Builder>
-    <Entities datatype="tokens">-structures/gaul/assembly</Entities>
-  </Builder>
   <Promotion>
     <Entity>units/dac/infantry_javelineer_a</Entity>
   </Promotion>
