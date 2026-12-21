@@ -6,12 +6,18 @@
   </Auras>
   <Identity>
     <Civ>dac</Civ>
+    <Lang>dacian</Lang>
     <GenericName>Deceneus</GenericName>
     <SpecificName>Deceneus</SpecificName>
     <History>Priest and adviser of Burebista. Strabo reports that he had travelled in Egypt, read the will of the gods in signs, and was held almost in the veneration of a god; at his word the people cut down their vines and lived without wine.</History>
     <Icon>units/dac/hero_deceneus.png</Icon>
     <Tooltip>Humans within 35 meters +0.8 health per second. All Workers +10% gather speed. Heals units.</Tooltip>
   </Identity>
+  <Sound>
+    <SoundGroups>
+      <trained>interface/dacian/horn.xml</trained>
+    </SoundGroups>
+  </Sound>
   <VisualActor>
     <Actor>units/dacians/hero_deceneus.xml</Actor>
   </VisualActor>

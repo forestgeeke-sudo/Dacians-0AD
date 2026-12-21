@@ -43,7 +43,7 @@ def main(argv=None):
     elif a.c == "balance":
         from .balance import report; t = report(_vfs(a), a.civ); pathlib.Path(a.out).write_text(t, encoding="utf8") if a.out else print(t)
     elif a.c == "scaffold-civ":
-        from .civ import scaffold; k = json.loads(pathlib.Path(a.config).read_text()) if a.config else {}; r = scaffold(_vfs(a), a.source, a.civ, a.mod, k.get("exclude", ()), a.table, k.get("names"), k.get("actors"), k.get("icons"), k.get("add")); print(f"{len(r)} stand-in templates")
+        from .civ import scaffold; k = json.loads(pathlib.Path(a.config).read_text()) if a.config else {}; r = scaffold(_vfs(a), a.source, a.civ, a.mod, k.get("exclude", ()), a.table, k.get("names"), k.get("actors"), k.get("icons"), k.get("add"), k.get("lang")); print(f"{len(r)} stand-in templates")
     elif a.c == "validate":
         from .validate import validate; r = validate(a.mod, ("mod", "public", *a.mods)); [print("INFO ", x) for x in r["info"]]; [print("WARN ", x) for x in r["warnings"]]; [print("ERROR", x) for x in r["errors"]]; print(f"{len(r['errors'])} errors, {len(r['warnings'])} warnings")
         if a.json: pathlib.Path(a.json).write_text(json.dumps(r, indent=1))

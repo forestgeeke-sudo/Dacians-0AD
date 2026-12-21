@@ -2,6 +2,7 @@
 <Entity parent="cataphract|template_unit_champion_cavalry_spearman">
   <Identity>
     <Civ>dac</Civ>
+    <Lang>dacian</Lang>
     <GenericName>Roxolani Lancer</GenericName>
     <SpecificName>Roxolani</SpecificName>
     <History>The Roxolani were Sarmatian allies of Decebalus from the steppe beyond the Danube. Trajan's Column shows their riders in scale armour from head to foot. Their long lance was held with both hands.</History>

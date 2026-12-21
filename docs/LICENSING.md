@@ -17,7 +17,9 @@ what is original, what is not, and what is uncertain.
 - **Derived from 0 A.D.:** the skinned bodies (its skeleton), unit portraits (its heads and weapons), stand-in templates, `dac.json`, the edited Miletus maps,
   the catalog sample, and pictures that show the game.
 - **Third-party, unmodified:** the files in `assets/dacian_infantry/rig/`. They are byte for byte the shipped ones, so they hold Wildfire Games' meshes too.
-- **Referenced only:** heads, weapons, animations, sounds and the models behind the stand-ins. They stay in the installed game.
+- **Music (CC BY 4.0) and thirteen sounds (CC0):** made by others, included with their own licences; authors and links in [CREDITS.md](../CREDITS.md). CC BY 4.0 allows use inside this mod, but the 0 A.D. team should be asked before
+  offering the music upstream, since their art is CC BY-SA 3.0.
+- **Referenced only:** heads, weapons, animations, most sounds and the models behind the stand-ins. They stay in the installed game.
 
 ## What is uncertain
 

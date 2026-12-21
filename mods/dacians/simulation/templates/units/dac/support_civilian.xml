@@ -2,6 +2,7 @@
 <Entity parent="template_unit_support_civilian">
   <Identity>
     <Civ>dac</Civ>
+    <Lang>dacian</Lang>
     <GenericName>Dacian Villager</GenericName>
     <History>Farmers, herders, potters and miners lived on terraces cut into the hillsides. On Trajan's Column the women wear long pleated dresses and a scarf drawn back over the hair.</History>
     <Icon>units/dac/support_civilian.png</Icon>

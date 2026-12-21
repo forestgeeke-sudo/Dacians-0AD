@@ -3,27 +3,31 @@
 	"Culture": "dac",
 	"Music": [
 		{
-			"File": "Celtic_Pride.ogg",
+			"File": "dac_night_vigil.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Cisalpine_Gaul.ogg",
+			"File": "dac_vulcan.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Harvest_Festival.ogg",
+			"File": "dac_dirge.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Water's_Edge.ogg",
+			"File": "dac_crowd_hammer.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Sunrise.ogg",
+			"File": "dac_temple_of_the_manes.ogg",
 			"Type": "peace"
 		},
 		{
-			"File": "Harvest_Moon.ogg",
+			"File": "dac_the_pyre.ogg",
+			"Type": "peace"
+		},
+		{
+			"File": "dac_willow_and_the_light.ogg",
 			"Type": "peace"
 		}
 	],

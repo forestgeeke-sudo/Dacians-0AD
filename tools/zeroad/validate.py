@@ -44,6 +44,16 @@ class _Paths:
     def __contains__(s, path): return s.e.at(path) is not None or path in ("Health/RegenRate", "UnitMotion/WalkSpeed")
 
 
+def _audio(v, f, data, e=None):
+    """Missing files behind a sound group (.xml), a civilization's music (civs/*.json) or a template's sounds (e = its loaded entity)"""
+    if e is not None:
+        g = (e.get("Sound") or {}).get("SoundGroups") or {}; lang = e.get_v("Identity/Lang") or "greek"; who = (e.get_v("Identity/Phenotype") or "male").split(); civ = e.get_v("Identity/Civ") or ""
+        want = {"audio/" + n.v.replace("{lang}", lang).replace("{phenotype}", w).replace("{civ}", civ) for n in g.values() if hasattr(n, "v") and n.v for w in who}
+    elif f.endswith(".xml"): x = etree.fromstring(data); want = {(x.findtext("Path") or "").strip().rstrip("/") + "/" + (n.text or "").strip() for n in x.iter("Sound", "Intro", "Replacement")}
+    else: want = {"audio/music/" + m["File"] for m in json.loads(data).get("Music", [])}
+    return [f"{f}: sound {w} missing" for w in sorted(want) if not v.exists(w)]
+
+
 def validate(mod, base=("mod", "public"), schema=None):
     mod = pathlib.Path(mod).resolve(); v = VFS([*base, str(mod)]); A, T = Actors(v), Templates(v); err, warn, info = [], [], []; stat, seen = None, {}                    # stat: filled when first needed; seen: one engine conversion per mesh
     files = [p.relative_to(mod).as_posix() for p in mod.rglob("*") if p.is_file()]
@@ -82,6 +92,7 @@ def validate(mod, base=("mod", "public"), schema=None):
         elif f.startswith("art/textures/") and f.endswith(".png"):
             w, h = Image.open(p).size
             if w & (w - 1) or h & (h - 1): err.append(f"{f}: {w}x{h} is not a power of two")
+        elif (f.startswith("audio/") and f.endswith(".xml")) or (f.startswith("simulation/data/civs/") and f.endswith(".json")): err += _audio(v, f, p.read_bytes())
         elif f.startswith(("simulation/data/technologies/", "simulation/data/auras/")) and f.endswith(".json"):
             try: d = json.loads(p.read_text(encoding="utf8"))
             except Exception as x: err.append(f"{f}: {x}"); continue
@@ -104,6 +115,7 @@ def validate(mod, base=("mod", "public"), schema=None):
             for path, kind in (("Researcher/Technologies", "technologies"), ("Auras", "auras")):
                 for q in (t.get_v(path) or "").split():
                     if "{" not in q and q[0] != "-" and not v.exists(f"simulation/data/{kind}/{q}.json"): err.append(f"{f}: unknown {kind[:-1].replace('technologie', 'technology')} {q}")
+            err += _audio(v, f, None, t)
             if schema is None:
                 try: s_ = pathlib.Path.home() / ".cache/dacians-0ad/entity.rng"; schema = s_ if s_.exists() else engine.dump_schema(s_)
                 except Exception as x: warn.append(f"entity schema unavailable: {x}"); schema = False

@@ -19,5 +19,5 @@
 	"icon": "standard.png",
 	"researchTime": 40,
 	"tooltip": "Draco Bearers gain a second aura: Soldiers within 30 meters +8% movement speed.",
-	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+	"soundComplete": "interface/dacian/battle_cry.xml"
 }

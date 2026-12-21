@@ -2,6 +2,7 @@
 <Entity parent="template_unit_support_healer">
   <Identity>
     <Civ>dac</Civ>
+    <Lang>dacian</Lang>
     <GenericName>Priest</GenericName>
     <History>Sanctuaries of stone and timber pillars stood beside the capital. Strabo tells of a holy man on the sacred mountain Cogaeonum who advised the kings and was called a god by the Getae.</History>
     <Icon>units/dac/support_healer.png</Icon>

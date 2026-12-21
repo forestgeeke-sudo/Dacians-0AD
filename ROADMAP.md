@@ -11,4 +11,4 @@
 4. Asset Studio: an interface over `convert`, `batch`, `skin`, `validate`. What it should automate first is in the report, section 9.
 5. World Studio: an interface over `map-*`; a Carpathian map with terraces and conifer slopes.
 
-**Later:** specialist review of the history, sound and music, publishing on mod.io, continuous integration for tests that do not need the game.
+**Later:** specialist review of the history, more sounds (footsteps of the draco, sanctuary, market), publishing on mod.io, continuous integration for tests that do not need the game.

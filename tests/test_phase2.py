@@ -38,7 +38,7 @@ def mini(tmp_path):
     m = tmp_path / "mini"
     for f in ("mod.json", "simulation/data/civs/dac.json", "simulation/templates/structures/dac/house.xml", "art/actors/structures/dacians/house.xml", "art/textures/ui/session/portraits/structures/dac/house.png", *(f"art/textures/skins/structural/dac/dac_trim{s}.png" for s in ("", "_norm", "_spec")), *(f"art/meshes/structural/dac/house_{x}.dae" for x in "ab"), *(f"art/textures/skins/structural/dac/ao/house_{x}.png" for x in "ab")):
         (m / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(MOD / f, m / f)
-    return m
+    shutil.copytree(MOD / "audio", m / "audio"); return m
 
 
 def test_validator_finds_a_missing_texture(mini):

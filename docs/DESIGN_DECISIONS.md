@@ -27,7 +27,7 @@ The owner's list of gameplay ideas (21 December 2026) was a pool to choose from,
 | Tribal Confederation | Left out. The Dacians have no mercenary units. Revisit if Bastarnae or Sarmatians are added |
 | Draco Standards +20% radius | The game does not let technologies change an aura's radius. An unlocked second aura does the same job |
 | Oath of Zalmoxis | Left out. A second Zalmoxis technology, and Burebista already lowers required experience by 20% |
-| War-horn and battle-cry cue | Phase 4 or later: needs original sound, and the game would repeat it often |
+| War-horn and battle-cry cue | Done with owner-approved recordings, but only at rare moments: a hero arrives, the settlement alarm, draco trumpeters arrive, Draco Standards researched. Not on every attack |
 
 ## Trade-off built into the civilization
 

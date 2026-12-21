@@ -19,6 +19,12 @@
   <Researcher>
     <Technologies datatype="tokens">-unlock_civilians_house_kush</Technologies>
   </Researcher>
+  <Sound>
+    <SoundGroups>
+      <constructed>interface/dacian/complete_timber.xml</constructed>
+      <select>interface/dacian/select_house.xml</select>
+    </SoundGroups>
+  </Sound>
   <StatusBars>
     <HeightOffset>10.5</HeightOffset>
   </StatusBars>

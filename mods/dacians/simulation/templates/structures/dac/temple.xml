@@ -27,6 +27,11 @@
   <Researcher>
     <Technologies datatype="tokens">dac_deathless dac_sacred_mountain</Technologies>
   </Researcher>
+  <Sound>
+    <SoundGroups>
+      <constructed>interface/dacian/complete_timber.xml</constructed>
+    </SoundGroups>
+  </Sound>
   <StatusBars>
     <HeightOffset>14.4</HeightOffset>
   </StatusBars>

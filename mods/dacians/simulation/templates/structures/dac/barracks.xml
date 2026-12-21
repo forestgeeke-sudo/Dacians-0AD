@@ -15,6 +15,11 @@
   <Obstruction>
     <Static width="19.0" depth="18.0"/>
   </Obstruction>
+  <Sound>
+    <SoundGroups>
+      <constructed>interface/dacian/complete_timber.xml</constructed>
+    </SoundGroups>
+  </Sound>
   <StatusBars>
     <HeightOffset>12.1</HeightOffset>
   </StatusBars>

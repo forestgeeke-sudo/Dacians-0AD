@@ -7,6 +7,7 @@
   </Attack>
   <Identity>
     <Civ>dac</Civ>
+    <Lang>dacian</Lang>
     <SelectionGroupName>units/dac/infantry_swordsman_b</SelectionGroupName>
     <GenericName>Sica Swordsman</GenericName>
     <SpecificName>Comatus</SpecificName>

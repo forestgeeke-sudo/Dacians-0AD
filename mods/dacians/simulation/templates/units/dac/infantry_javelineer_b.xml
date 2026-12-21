@@ -2,6 +2,7 @@
 <Entity parent="template_unit_infantry_ranged_javelineer">
   <Identity>
     <Civ>dac</Civ>
+    <Lang>dacian</Lang>
     <SelectionGroupName>units/dac/infantry_javelineer_b</SelectionGroupName>
     <GenericName>Javelineer</GenericName>
     <SpecificName>Comatus</SpecificName>

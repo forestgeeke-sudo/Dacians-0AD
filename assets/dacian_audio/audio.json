@@ -1,0 +1,54 @@
+{
+ "comment": "Source of truth for all Dacian sound and music. Build: python assets/dacian_audio/build_audio.py. Clips: seconds in the source. Approved by the owner by ear, 21 December 2026 (branch audio-prototypes); the music was chosen by description and measurements, not by ear.",
+ "freesound": {
+  "smithy": {"id": 609757, "preview": "609/609757_11576705", "by": "LarsErikErtzgaardRingen", "title": "Blacksmith.wav"},
+  "door": {"id": 393800, "preview": "393/393800_1654262", "by": "HowardV", "title": "short creaks creek creaky door open close.wav"},
+  "plank": {"id": 857862, "preview": "857/857862_1038806", "by": "unfa", "title": "wood plank impact ground hits forest bouncing"},
+  "war_pipe": {"id": 539956, "preview": "539/539956_4366671", "by": "adharca", "title": "war horn.wav"},
+  "group": {"id": 621371, "preview": "621/621371_13749321", "by": "WelvynZPorterSamples", "title": "Rowdy Group Hype Yell 2 - WITHOUT reverb..wav"},
+  "male_fight": {"id": 511023, "preview": "511/511023_1484610", "by": "ale-batec", "title": "Male Fight Grunts"},
+  "male_labor": {"id": 841313, "preview": "841/841313_18316981", "by": "takareads", "title": "strenuous_grunts"},
+  "male_attack": {"id": 517858, "preview": "517/517858_11074083", "by": "mf_gloom", "title": "TELV 152 Worker Attack grunt.mp3"},
+  "female_labor": {"id": 507730, "preview": "507/507730_9875501", "by": "Keskaowl", "title": "EffortNoise.wav"}
+ },
+ "clips": {
+  "smithy": [["smithy", 5.0, 1.57, 0, 1, 0.16]],
+  "door": [["door", 3.53, 1.55, 0, 1, 0.12]],
+  "timber": [["plank", 3.8, 0.7, 0, 1, 0.13], ["plank", 11.5, 0.62, 0.47, 0.72, 0.13]],
+  "horn": [["war_pipe", 0, 3.4, 0, 1, 0.45]],
+  "battle_cry": [["group", 1.61, 3.1, 0, 1, 0.35]],
+  "male_fight_1": [["male_fight", 0.49, 0.31, 0, 1, 0.035]],
+  "male_fight_2": [["male_fight", 5.32, 0.32, 0, 1, 0.035]],
+  "male_fight_3": [["male_fight", 9.02, 0.4, 0, 1, 0.045]],
+  "male_attack_1": [["male_attack", 1.29, 0.49, 0, 1, 0.05]],
+  "male_attack_2": [["male_attack", 5.01, 0.48, 0, 1, 0.05]],
+  "male_effort_1": [["male_labor", 2.77, 0.41, 0, 1, 0.05]],
+  "male_effort_2": [["male_labor", 7.88, 0.49, 0, 1, 0.05]],
+  "female_effort_1": [["female_labor", 0, 0.329, 0, 1, 0.035]]
+ },
+ "peaks_db": {"smithy": -6, "door": -8, "timber": -7, "horn": -8, "battle_cry": -9, "male_effort": -11, "female_effort": -11, "male_attack": -9, "male_fight": -9},
+ "groups": {
+  "interface/dacian/select_forge": {"like": "select", "clips": ["smithy"]},
+  "interface/dacian/select_house": {"like": "select", "clips": ["door"]},
+  "interface/dacian/complete_timber": {"like": "complete", "clips": ["timber"]},
+  "interface/dacian/horn": {"like": "alarm", "clips": ["horn"], "gain": 0.6},
+  "interface/dacian/battle_cry": {"like": "alarm", "clips": ["battle_cry"], "gain": 0.7}
+ },
+ "voices": {
+  "male": {"select": ["male_effort_1", "male_effort_2"], "walk": ["male_effort_1", "male_effort_2", "male_fight_1"], "attack": ["male_attack_1", "male_attack_2", "male_fight_1", "male_fight_2", "male_fight_3"], "build": ["male_effort_1", "male_effort_2"], "repair": ["male_effort_1", "male_effort_2"], "gather": ["male_effort_1", "male_effort_2"], "collect_treasure": ["male_effort_1"], "garrison": ["male_effort_2", "male_fight_1"], "heal": ["male_effort_1"], "trade": ["male_effort_1"]},
+  "female": {"select": ["female_effort_1"], "walk": ["female_effort_1"], "attack": ["female_effort_1"], "build": ["female_effort_1"], "repair": ["female_effort_1"], "gather": ["female_effort_1"], "collect_treasure": ["female_effort_1"], "garrison": ["female_effort_1"], "heal": ["female_effort_1"], "trade": ["female_effort_1"]}
+ },
+ "music": {
+  "comment": "Kevin MacLeod (incompetech.com), CC BY 4.0. Level matched to the shipped music, converted to Ogg Vorbis, otherwise unchanged.",
+  "lufs": -14.5,
+  "tracks": [
+   {"file": "dac_night_vigil.ogg", "title": "Night Vigil", "isrc": "USUAN1900047", "why": "choir, flute, low strings"},
+   {"file": "dac_vulcan.ogg", "title": "Vulcan", "isrc": "USUAN1100525", "why": "flutes, bells, low drums"},
+   {"file": "dac_dirge.ogg", "title": "Gypsy Shoegazer", "isrc": "USUAN1200073", "why": "two-part folk melody the composer compares to a Bulgarian dirge; percussion, voice, trombone"},
+   {"file": "dac_crowd_hammer.ogg", "title": "Crowd Hammer", "isrc": "USUAN1500064", "why": "earthy; percussion, flute, oboe, plucked strings"},
+   {"file": "dac_temple_of_the_manes.ogg", "title": "Temple of the Manes", "isrc": "USUAN1100053", "why": "ancient-sounding modal piece; harps, flutes, oboe"},
+   {"file": "dac_the_pyre.ogg", "title": "The Pyre", "isrc": "USUAN1100846", "why": "cellos, mandolin, slow percussion"},
+   {"file": "dac_willow_and_the_light.ogg", "title": "Willow and the Light", "isrc": "USUAN1100591", "why": "dark forest; percussion, harp, flute, voice"}
+  ]
+ }
+}

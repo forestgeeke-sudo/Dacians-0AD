@@ -2,6 +2,7 @@
 <Entity parent="template_unit_cavalry_melee_swordsman">
   <Identity>
     <Civ>dac</Civ>
+    <Lang>dacian</Lang>
     <SelectionGroupName>units/dac/cavalry_swordsman_b</SelectionGroupName>
     <GenericName>Mounted Warrior</GenericName>
     <History>Riders of the warrior class carried a long sword of Celtic type and an oval shield. For heavy cavalry the kings relied on their Sarmatian neighbours.</History>

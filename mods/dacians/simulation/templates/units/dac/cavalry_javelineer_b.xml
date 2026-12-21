@@ -2,6 +2,7 @@
 <Entity parent="template_unit_cavalry_ranged_javelineer">
   <Identity>
     <Civ>dac</Civ>
+    <Lang>dacian</Lang>
     <SelectionGroupName>units/dac/cavalry_javelineer_b</SelectionGroupName>
     <GenericName>Mounted Javelineer</GenericName>
     <History>Dacian horsemen were few and mostly served as scouts and raiders on small, hardy mountain horses.</History>

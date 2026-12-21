@@ -5,3 +5,4 @@
 *.png binary
 *.dae text
 assets/**/*.png filter=lfs diff=lfs merge=lfs -text
+mods/**/*.ogg filter=lfs diff=lfs merge=lfs -text

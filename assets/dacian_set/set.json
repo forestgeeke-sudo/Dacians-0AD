@@ -32,6 +32,12 @@
      "Technologies": [
       "-unlock_civilians_house_kush"
      ]
+    },
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml",
+      "select": "interface/dacian/select_house.xml"
+     }
     }
    }
   },
@@ -66,6 +72,11 @@
      "Technologies": [
       "dac_terraces"
      ]
+    },
+    "Sound": {
+     "SoundGroups": {
+      "alert_raise": "interface/dacian/horn.xml"
+     }
     }
    }
   },
@@ -76,7 +87,14 @@
    ],
    "template": "structures/dac/storehouse",
    "parent": "template_structure_economic_storehouse",
-   "history": "Timber store with a loading gable. Iron blooms, dressed limestone and felled fir recall the workshops of the Orastie Mountains."
+   "history": "Timber store with a loading gable. Iron blooms, dressed limestone and felled fir recall the workshops of the Orastie Mountains.",
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    }
+   }
   },
   {
    "name": "farmstead",
@@ -100,7 +118,14 @@
    "footprint": [
     17,
     15
-   ]
+   ],
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    }
+   }
   },
   {
    "name": "barracks",
@@ -117,7 +142,14 @@
      "smoke",
      "particle/smoke_small_light.xml"
     ]
-   ]
+   ],
+   "extra": {
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
+    }
+   }
   },
   {
    "name": "defense_tower",
@@ -424,6 +456,11 @@
       "dac_deathless",
       "dac_sacred_mountain"
      ]
+    },
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml"
+     }
     }
    }
   },
@@ -464,6 +501,12 @@
      "Technologies": [
       "dac_curved_iron"
      ]
+    },
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml",
+      "select": "interface/dacian/select_forge.xml"
+     }
     }
    }
   },

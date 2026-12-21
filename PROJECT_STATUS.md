@@ -19,7 +19,7 @@ Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 
 ## Still borrowed
 17 templates use Gallic models or numbers: market, arsenal, stable, dock, corral, outposts, ships, ram, trader ([list](docs/STANDINS.md)).
-The bolt shooter shows a Greek crew. Heads, horses, spears, bows, animations, sounds and music are the game's own, used by reference.
+The bolt shooter shows a Greek crew. Heads, horses, spears, bows, animations and combat sounds are the game's own, used by reference. Music, unit replies, horn, battle cry, smithy, door and timber sounds are ours to ship (docs/AUDIO.md).
 
 ## Open, for the owner
 1. Play the first match and report.

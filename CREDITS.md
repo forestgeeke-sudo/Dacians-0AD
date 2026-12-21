@@ -33,9 +33,39 @@ This project is not made, checked or endorsed by Wildfire Games.
   dust particles, the rally-flag base
 - **Materials and neutral textures:** `player_trans_*`, `objectcolor_*`, `basic_trans_*`, `default_norm`, `null_black`
 - **Templates:** the shared `template_*` parents, and the Gaul templates and models behind the [stand-ins](docs/STANDINS.md)
-- **Sound and music:** all of it, including the six Celtic pieces named in `dac.json`
+- **Sound:** everything not listed under [Sound and music we include](#sound-and-music-we-include)
 
 People behind 0 A.D. are listed in the game under *Credits* in the main menu and in its `gui/credits/texts/`.
+
+## Sound and music we include
+
+**Music**, `mods/dacians/audio/music/`. Written and produced by a person, not generated. Changes: level adjusted, converted from MP3 to Ogg Vorbis.
+These files stay under CC BY 4.0; our own licence does not replace it.
+
+- "Night Vigil" Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/ (`dac_night_vigil.ogg`)
+- "Vulcan" Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/ (`dac_vulcan.ogg`)
+- "Gypsy Shoegazer" Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/ (`dac_dirge.ogg`)
+- "Crowd Hammer" Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/ (`dac_crowd_hammer.ogg`)
+- "Temple of the Manes" Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/ (`dac_temple_of_the_manes.ogg`)
+- "The Pyre" Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/ (`dac_the_pyre.ogg`)
+- "Willow and the Light" Kevin MacLeod ([incompetech.com](https://incompetech.com)), licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/ (`dac_willow_and_the_light.ogg`)
+
+**Sounds**, `mods/dacians/audio/dacian/`. All [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain dedication; credit is a courtesy).
+Changes: cut, filtered below 55 Hz, faded, level adjusted, two pieces of `timber` layered, converted from the Freesound preview files to Ogg Vorbis.
+
+| Clip | Original title | By | Source |
+|---|---|---|---|
+| `smithy` | "Blacksmith.wav" | LarsErikErtzgaardRingen | [freesound.org/s/609757](https://freesound.org/s/609757/) |
+| `door` | "short creaks creek creaky door open close.wav" | HowardV | [freesound.org/s/393800](https://freesound.org/s/393800/) |
+| `timber` | "wood plank impact ground hits forest bouncing" | unfa | [freesound.org/s/857862](https://freesound.org/s/857862/) |
+| `horn` | "war horn.wav" | adharca | [freesound.org/s/539956](https://freesound.org/s/539956/) |
+| `battle_cry` | "Rowdy Group Hype Yell 2 - WITHOUT reverb..wav" | WelvynZPorterSamples | [freesound.org/s/621371](https://freesound.org/s/621371/) |
+| `male_fight_1, male_fight_2, male_fight_3` | "Male Fight Grunts" | ale-batec | [freesound.org/s/511023](https://freesound.org/s/511023/) |
+| `male_effort_1, male_effort_2` | "strenuous_grunts" | takareads | [freesound.org/s/841313](https://freesound.org/s/841313/) |
+| `male_attack_1, male_attack_2` | "TELV 152 Worker Attack grunt.mp3" | mf_gloom | [freesound.org/s/517858](https://freesound.org/s/517858/) |
+| `female_effort_1` | "EffortNoise.wav" | Keskaowl | [freesound.org/s/507730](https://freesound.org/s/507730/) |
+
+The sound-group files (`.xml`) and `assets/dacian_audio/` are ours (GPL-2.0-or-later). Licences checked on the source pages on 2026-12-21.
 
 ## This project
 

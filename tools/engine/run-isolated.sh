@@ -46,7 +46,7 @@ if [ -z "$DISP" ]; then
 fi
 # ZEROAD_GPU=1: OpenGL through Mesa's zink on the graphics card's Vulkan driver, frames copied back to the virtual display (see docs/GPU_RENDERING.md)
 if [ "${ZEROAD_GPU:-0}" = 1 ]; then GLENV="__GLX_VENDOR_LIBRARY_NAME=mesa GALLIUM_DRIVER=zink MESA_LOADER_DRIVER_OVERRIDE=zink ${ZEROAD_GPU_ENV:-LIBGL_KOPPER_DRI2=true}"; else GLENV="LIBGL_ALWAYS_SOFTWARE=1"; fi
-INNER='export XDG_DATA_HOME="$P/data" XDG_CONFIG_HOME="$P/config" XDG_CACHE_HOME="$P/cache" XDG_STATE_HOME="$P/state" GDK_BACKEND=x11 XDG_SESSION_TYPE=x11 $GLENV; unset WAYLAND_DISPLAY; exec pyrogenesis "$@"'
+INNER='export XDG_DATA_HOME="$P/data" XDG_CONFIG_HOME="$P/config" XDG_CACHE_HOME="$P/cache" XDG_STATE_HOME="$P/state" GDK_BACKEND=x11 ALSOFT_DRIVERS=null XDG_SESSION_TYPE=x11 $GLENV; unset WAYLAND_DISPLAY; exec pyrogenesis "$@"'
 if command -v flatpak >/dev/null && flatpak info com.play0ad.zeroad >/dev/null 2>&1; then
   DISPLAY=$DISP flatpak run --nosocket=wayland --nosocket=pulseaudio --socket=x11 --unshare=network \
     --filesystem="$PROFILE" --env=P="$PROFILE" --env=GLENV="$GLENV" --command=sh com.play0ad.zeroad -c "$INNER" sh "$@"

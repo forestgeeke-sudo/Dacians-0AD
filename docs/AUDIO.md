@@ -1,0 +1,38 @@
+# Sound and music
+
+Source of truth: `assets/dacian_audio/audio.json`. Build: `python3 assets/dacian_audio/build_audio.py` (`--sounds` skips the music; about 45 seconds in all).
+Downloads are pinned by checksum in `sources.sha256`. Authors and licences: [CREDITS.md](../CREDITS.md).
+
+## Music
+
+Seven pieces by Kevin MacLeod, 26 minutes in all; the shipped civilizations have 2 to 8 pieces and 6 to 28 minutes. Flutes, low strings, choir, frame-like
+drums, harp and mandolin; nothing electronic. **They were chosen from the composer's descriptions, instruments and measurements. Nobody has judged them by
+ear for this mod yet.** This is mood, not reconstruction: no Dacian music survives.
+
+The level is set to -14.5 LUFS (a loudness measure); shipped tracks we measured lie at -13 to -16. To swap a piece, change its entry in `audio.json`, run the
+build, and copy the file list to `Music` in `dac.json` (a test compares them).
+
+## Sounds
+
+Approved by the owner by ear (branch `audio-prototypes`); rejected and undecided candidates are not used.
+
+| Sound | Heard when |
+|---|---|
+| Smithy | Royal Ironworks selected |
+| Wooden door | house selected |
+| Timber placed | house, storehouse, farmstead, barracks, ironworks or sanctuary finished |
+| War horn | a hero arrives; the civic centre raises the alarm |
+| Group battle cry | a draco trumpeter arrives; Draco Standards researched |
+| Male grunts and effort, one female effort | unit answers to orders |
+
+Unit answers are wordless on purpose: Dacian is almost unrecorded, and modern Romanian would be false. Before this, units answered in Greek, the game's
+default when a template names no language. The female voice has a single approved clip, so it repeats; more short ones like it are wanted.
+
+Everything else (weapons, footsteps, alarms, other buildings) stays the game's. No shared sound is replaced, so other civilizations sound as before.
+
+## Checks
+
+- `./zeroad validate` reports sound groups, clips, unit voices and music that point to missing files.
+- `tests/test_audio.py` checks groups against the game's own grammar, the music length, the credits and that build input and mod agree.
+- On 2026-12-21 all clips and tracks were loaded by the game itself with a silent sound driver (`ALSOFT_DRIVERS=null` in `run-isolated.sh`); three
+  deliberately broken files were reported, so the check can fail. That shows they play, not how they sound in a match.
