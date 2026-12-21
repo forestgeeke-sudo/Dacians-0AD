@@ -1,6 +1,7 @@
 # Historical sources
 
-What the sources say and how much weight each has. Design rules and the building-by-building comparison are in [ART_DIRECTION.md](ART_DIRECTION.md).
+What the sources say and how much weight each has. Design rules and the building-by-building comparison are in [ART_DIRECTION.md](ART_DIRECTION.md);
+what each model and unit rests on is in [EVIDENCE.md](EVIDENCE.md).
 
 ## Main source
 
@@ -31,7 +32,8 @@ A large home or a ceremonial building; the catalogue leans to the second. Model:
 **Fortifications (p. 223-229).** Costești-Cetățuie has dwelling towers, towers joined by a wall, and a gate beside tower 2. Blidaru has a trapezoidal enclosure with four corner towers and a
 gate that makes attackers turn; at least 17 more towers stood around it. Models: `defense_tower`, `wall_*`.
 
-**Temples (p. 196-199).** Seven temples on terraces X and XI, two round and five rectangular, with walls and roofs, mostly shingled. Not modelled yet; the temple and the wonder are still stand-ins.
+**Temples (p. 196-199).** Seven temples on terraces X and XI, two round and five rectangular, with walls and roofs, mostly shingled. Models: `temple` (the largest
+limestone temple, p. 198), `wonder` (the great round temple, p. 199).
 
 ## Landscape
 
