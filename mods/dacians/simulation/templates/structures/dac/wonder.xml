@@ -1,10 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="structures/gaul/wonder">
-  <!-- TEMPORARY stand-in for structures/gaul/wonder: replace with original content. -->
+<Entity parent="template_structure_wonder">
+  <Footprint>
+    <Square width="35.0" depth="44.0"/>
+    <Height>9.7</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>dac</Civ>
-    <GenericName>Sanctuary</GenericName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Great Round Sanctuary</GenericName>
+    <History>The largest round building known in Dacia, 29.4 metres across, on terrace XI of Sarmizegetusa Regia: 104 andesite blocks, thirty groups of six tall pillars and a low one, and a clay-walled room under a conical shingle roof. A round andesite altar stood close by.</History>
+    <Icon>structures/dac/wonder.png</Icon>
   </Identity>
+  <Obstruction>
+    <Static width="33.0" depth="42.0"/>
+  </Obstruction>
+  <StatusBars>
+    <HeightOffset>17.6</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/wonder.xml</Actor>
+    <FoundationActor>structures/fndn_10x12.xml</FoundationActor>
+  </VisualActor>
 </Entity>

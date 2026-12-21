@@ -116,6 +116,10 @@ Compared with `assets/dacian_set/buildings.py`.
 | **civil_centre** | 20 sides, 1.5 m porch, two storeys, clay over timber on stone, two annexes | Sides 1.85 m, about 108 m² (evidence 2 m, over 122 m²). One entrance instead of two. The walled terrace, small tower and granary beside it are ours. The catalogue leaves open whether it was a home or a ceremonial building |
 | **barracks** | "some timber buildings" stood on the Costești plateau (p. 225) | Everything else, stone ground floor and palisade included. Its text says so honestly |
 | **storehouse** | timber on stone, shingle, iron and stone as goods | Open hoist gable and lean-to are ours. Storage evidence is large jars in towers and fortress rooms (p. 226) |
+| **temple** (Great Sanctuary) | terrace XI temple: rows of round limestone plinths with thick timber columns, stair from the south between walls, limestone terrace (p. 198) | 4 rows of 8 columns instead of 15, plinths and columns in proportion. Clay inner room, roof shape, gable disc and crossed boards, altar block and hanging cloths are ours |
+| **wonder** (Great Round Sanctuary) | real size, 29.4 m; 104 andesite blocks; groups of 6 tall pillars and 1 low; clay-walled round room; shingle cone; limestone platform with a tiled roof; andesite altar of ten slabs and a disc, 6.98 m (p. 199); paved road (p. 200) | Pillars and blocks stand clear of the roof so that they can be seen, and are left out in front of the entrance. The inner apse is not visible. Pale limestone texture instead of grey andesite |
+| **forge** (Royal Ironworks) | a forge workshop on terrace VIII (p. 149); a leading metalworking centre (p. 147); iron blooms | The whole arrangement: open hall, louver, three shaft furnaces, charcoal heap |
+| **fortress** (Mountain Stronghold) | four corner towers like Blidaru, entrance by a tower, limestone faces, dwelling tower inside (p. 224-226) | Square and compact, about 30 m; the real forts were larger and followed the ground. Upper storeys as for walls and towers |
 
 **Next, if wanted:** tower and wall proportions. Their stone parts are higher than the evidence so that they read from the game camera.
 

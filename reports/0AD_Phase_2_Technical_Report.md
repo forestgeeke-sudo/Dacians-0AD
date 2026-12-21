@@ -13,7 +13,7 @@ The Dacians can be selected in the game's normal match setup. They have their ow
 |---|---|
 | 1. Selectable civilization | **Done**, seen in the real menus |
 | 2. Research and art direction | **Done**; not reviewed by a specialist |
-| 3. Core building set | **Done**, 13 original models |
+| 3. Core building set | **Done**, 17 original models |
 | 4. Pipeline improved by real use | **Done** |
 | 5. Original infantry test case | **Done**, extended to a full roster at the owner's request |
 | 6. Minimal playable mod | **Built**; play itself is untested |
@@ -31,12 +31,13 @@ The Dacians can be selected in the game's normal match setup. They have their ow
 ![Structure tree in the game](../docs/images/ui/structure_tree.jpg)
 
 - **Economy:** +10% wood gathering. **Defence:** walls and stone towers +20% health. **Allies:** towers, fortresses and walls cost 15% less stone.
-- **Technologies:** Curved Iron (swordsmen +15% damage), The Deathless (infantry +5% health), Foreign Engineers (unlocks bolt shooters).
-- **Heroes:** Decebalus (attack and speed nearby, stronger defences), Burebista (cheaper, faster training), Deceneus (healing, gathering).
+- **Drawback:** structures +10% capture points, but warships and cavalry train 15% slower.
+- **Eight technologies and four specific buildings**, chosen from the owner's list of ideas: [what went in, what did not, and why](../docs/DESIGN_DECISIONS.md).
+- **Heroes:** Decebalus (attack and speed nearby, stronger defences), Burebista (cheaper, faster training), Deceneus (healing, gathering), Dromichaetes (resistance, territory).
 
 The Phase 1 workaround that made Gauls build the Dacian house is gone.
 
-**21 templates are still stand-ins** with Gallic models or numbers: forge, temple, market, fortress, arsenal, stable, dock, corral, outposts, wonder, ships, ram and trader. The [list](../docs/STANDINS.md) is generated, and each file says "TEMPORARY stand-in".
+**17 templates are still stand-ins** with Gallic models or numbers: market, arsenal, stable, dock, corral, outposts, ships, ram and trader. The [list](../docs/STANDINS.md) is generated, and each file says "TEMPORARY stand-in".
 
 ## 3. Buildings
 
@@ -58,6 +59,8 @@ All buildings share one texture sheet that our own scripts compute. The designs 
 | Wall tower | 862 | 876 | 2,882 |
 | Gate | 2,728 | 1,538 | 6,880 |
 
+The sanctuary has 2,900, the ironworks 2,200, the round sanctuary 5,800 and the stronghold 9,200 triangles.
+
 They are in the usual range, so no special speed problem is expected. This is an inference from model size, not a measurement.
 
 ## 4. Units
@@ -76,7 +79,7 @@ They are in the usual range, so no special speed problem is expected. This is an
 
 ![Roxolani lancers in Atlas](../docs/images/units/roxolani_lancer.jpg)
 
-![Heroes in Atlas: Deceneus, Decebalus, Burebista](../docs/images/units/heroes.jpg)
+![Heroes in Atlas: Deceneus, Decebalus, Burebista, Dromichaetes](../docs/images/units/heroes.jpg)
 
 ![Nine face and beard looks](../docs/images/units/faces.jpg)
 
@@ -95,7 +98,7 @@ Their one unusual unit is the falx warrior. On paper it narrowly beats a standar
 | Check | Result |
 |---|---|
 | Validator on the mod | 0 errors, 0 warnings, about 6 s |
-| Automated tests | 37 pass, about 22 s in three parallel parts |
+| Automated tests | 41 pass, about 22 s in three parallel parts |
 | Complete rebuild from scripts | about 36 s, clean afterwards |
 | Civilization list, overview, structure tree | opened in the real game with a private profile; the only warning in the log was the missing sound device |
 | Appearance, player colour, light, orientation, riders, ranks | inspected in Atlas |
@@ -133,7 +136,7 @@ Counted from this phase, most time-consuming first:
 4. **Numbers beside their neighbours.** `zeroad balance` compares after the fact; an editor could show the shared template and other civilizations while a number is typed.
 5. **Evidence beside the asset.** Texts drifted from the sources until a second reader compared them. Each asset should carry its sources.
 
-**Recommendation:** playtest first, then replace the visible stand-ins, beginning with the temple. Start the Asset Studio with items 1 and 2.
+**Recommendation:** playtest first, then replace the visible stand-ins, beginning with market, stable and arsenal. Start the Asset Studio with items 1 and 2.
 
 ## 10. Artifacts
 
@@ -147,7 +150,7 @@ Counted from this phase, most time-consuming first:
 | Rebuild everything | [examples/build_dacian_set.sh](../examples/build_dacian_set.sh) |
 | Production guide | [docs/PRODUCTION.md](../docs/PRODUCTION.md) |
 | Research and art direction | [ART_DIRECTION](../docs/ART_DIRECTION.md), [HISTORICAL_SOURCES](../docs/HISTORICAL_SOURCES.md) |
-| Balance | [BALANCE](../docs/BALANCE.md), [BALANCE_DATA](../docs/BALANCE_DATA.md) |
+| Balance | [DESIGN_DECISIONS](../docs/DESIGN_DECISIONS.md), [BALANCE](../docs/BALANCE.md), [BALANCE_DATA](../docs/BALANCE_DATA.md) |
 | Pictures | [buildings](../docs/images/buildings), [units](../docs/images/units), [menus](../docs/images/ui) |
 | Tools and tests | [tools](../tools), [tests](../tests) |
 | Licences and credits | [LICENSE](../LICENSE.md), [CREDITS](../CREDITS.md), [notes](../docs/LICENSING.md) |

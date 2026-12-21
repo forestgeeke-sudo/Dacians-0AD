@@ -1,0 +1,27 @@
+{
+	"genericName": "Mountain Kingdom",
+	"description": "The Dacian heartland lay among forts and forests far from the sea. Its strength was the footman and the wall.",
+	"autoResearch": true,
+	"requirements": {
+		"civ": "dac"
+	},
+	"icon": "crenelations.png",
+	"tooltip": "Structures +10% capture points, but Warships and Cavalry +15% training time.",
+	"modifications": [
+		{
+			"value": "Capturable/CapturePoints",
+			"multiply": 1.1,
+			"affects": "Structure !Wonder"
+		},
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 1.15,
+			"affects": "Warship"
+		},
+		{
+			"value": "Cost/BuildTime",
+			"multiply": 1.15,
+			"affects": "Cavalry !Hero"
+		}
+	]
+}

@@ -1,0 +1,38 @@
+{
+	"genericName": "Mountain Cisterns",
+	"description": "Three cisterns are known in the Orăștie Mountains. The one below Blidaru was the most elaborate, and fired-clay pipes carried spring water at Sarmizegetusa.",
+	"cost": {
+		"wood": 200,
+		"stone": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "dac"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in City Phase.",
+	"icon": "aqueducts.png",
+	"researchTime": 40,
+	"tooltip": "Fortresses, Stone Towers and Civic Centers +3 garrison heal rate and +25% capture points regeneration rate for garrisoned units.",
+	"modifications": [
+		{
+			"value": "GarrisonHolder/BuffHeal",
+			"add": 3
+		},
+		{
+			"value": "Capturable/GarrisonRegenRate",
+			"multiply": 1.25
+		}
+	],
+	"affects": [
+		"Fortress",
+		"StoneTower",
+		"CivCentre"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

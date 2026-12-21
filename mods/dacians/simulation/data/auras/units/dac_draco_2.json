@@ -1,0 +1,17 @@
+{
+	"type": "range",
+	"radius": 30,
+	"requiredTechnology": "dac_draco_standards",
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.08
+		}
+	],
+	"auraName": "Follow the Draco",
+	"auraDescription": "Requires Draco Standards. Soldiers +8% movement speed.",
+	"overlayIcon": "art/textures/ui/session/auras/speed_bonus.png"
+}

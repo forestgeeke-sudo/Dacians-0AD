@@ -21,13 +21,16 @@ The evidence points at strong walls and towers, forests, curved blades, and alli
 |---|---|---|
 | Timber (civilization bonus) | +10% wood gathering | Gallic harvester, +10% grain (paid technology) |
 | Mountain strongholds (civilization bonus) | city walls and stone towers +20% health | Han walls +50% health; Greek buildings +10% |
+| Mountain Kingdom (civilization bonus) | structures +10% capture points; warships and cavalry train 15% slower | Greek buildings +10% health and capture points, no drawback |
 | Team bonus | towers, fortresses, walls −15% stone | other team bonuses, 10–50% |
 | Curved Iron (forge, city phase, 400 food 400 metal) | swordsmen +15% melee damage | Iberian/Mauryan sword technology, +20% |
 | Deathless (temple, town phase, 400 food 200 metal) | infantry +5% health | Spartan and Athenian hoplite technology, +10% for hoplites |
 | Foreign Engineers (arsenal, town phase, 300 food 300 metal) | unlocks bolt shooters, trained from the city phase | Athens, Carthage, Rome and Sparta have them in the city phase and Macedon in the town phase, all without a technology |
+| Five more technologies, four special buildings | see [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | listed there |
 | Draco Bearer (champion, 300 resources) | soldiers within 20 m +10% damage | Gallic trumpeter, enemy soldiers within 20 m −10% damage |
 | Decebalus | soldiers within 60 m +10% damage and speed; towers, fortresses, walls +15% health | Alexander, +10% damage +15% speed |
 | Burebista | soldiers −10% cost, −20% training time and promotion experience | Indibil, −15% cost −20% time |
+| Dromichaetes | soldiers within 60 m +1 resistance; structures +10% territory and capture points | Caros of Iberia, +1 resistance within 50 m |
 | Deceneus | healing within 35 m, workers +10% gathering | Viridomarus, +15% gathering |
 
 **Weaknesses, on purpose:** no slingers, no elephants, no champion archers; citizen archers and sword cavalry only from the town phase; Roxolani lancers are slow; siege beyond the ram needs a technology; the falx warrior has no shield.
@@ -53,4 +56,5 @@ An earlier version (20 hack + 6 crush) lost to the standard swordsman, because c
 1. Do archers and slingers stop falx warriors easily enough, or too easily?
 2. Is +10% wood from the first minute too strong together with cheap wooden buildings?
 3. Do walls and towers make the Dacians dull to attack? Reduce Decebalus' second effect first.
-4. Is Curved Iron always bought? If so, raise the cost before lowering the effect.
+4. Is a falx attack with Decebalus, a draco bearer and Curved Iron (1.39 times the damage) stoppable at equal cost?
+5. Is Curved Iron always bought? If so, raise the cost before lowering the effect.

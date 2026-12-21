@@ -1,0 +1,23 @@
+{
+	"genericName": "Draco Standards",
+	"description": "The wolf-headed draco, with a tail that filled with wind, appears again and again among the Dacians on Trajan’s Column.",
+	"cost": {
+		"wood": 200,
+		"metal": 300
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_city"
+			},
+			{
+				"civ": "dac"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in City Phase.",
+	"icon": "standard.png",
+	"researchTime": 40,
+	"tooltip": "Draco Bearers gain a second aura: Soldiers within 30 meters +8% movement speed.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

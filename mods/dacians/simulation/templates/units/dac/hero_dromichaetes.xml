@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_unit_hero_infantry_spearman">
+  <Auras datatype="tokens">
+    units/heroes/dac_hero_dromichaetes_1
+    units/heroes/dac_hero_dromichaetes_2
+  </Auras>
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Dromichaetes</GenericName>
+    <SpecificName>Dromichaetes</SpecificName>
+    <History>King of the Getae on the lower Danube around 290 BC. He took Lysimachus of Thrace, a successor of Alexander, prisoner. Strabo says that he showed his captive how poor and frugal his people were, advised him to seek such men as friends and not as enemies, made a treaty and let him go.</History>
+    <Icon>units/dac/hero_dromichaetes.png</Icon>
+    <Tooltip>Soldiers within 60 meters +1 resistance. Structures +10% territory influence radius and capture points. Counters: 2.5× vs Cavalry.</Tooltip>
+  </Identity>
+  <VisualActor>
+    <Actor>units/dacians/hero_dromichaetes.xml</Actor>
+  </VisualActor>
+</Entity>

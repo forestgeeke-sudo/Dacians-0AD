@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Entity parent="template_structure_defensive_tower_stone">
+  <Cost>
+    <Resources>
+      <wood>150</wood>
+    </Resources>
+  </Cost>
   <Footprint>
     <Square width="11.0" depth="10.0"/>
     <Height>15</Height>
@@ -12,10 +17,15 @@
     <GenericName>Tower House</GenericName>
     <History>The dwelling towers of Costesti-Cetatuie had thick limestone bases, walls of lightly fired brick and tiled roofs; an outside stair led to the upper door. At Blidaru only the stone bases survived.</History>
     <Icon>structures/dac/defense_tower.png</Icon>
+    <Classes datatype="tokens">CivSpecific</Classes>
+    <Tooltip>+3 population space, but costs 50 more wood than other Stone Towers. Garrison Soldiers for additional arrows.</Tooltip>
   </Identity>
   <Obstruction>
     <Static width="9.0" depth="8.0"/>
   </Obstruction>
+  <Population>
+    <Bonus>3</Bonus>
+  </Population>
   <StatusBars>
     <HeightOffset>18.5</HeightOffset>
   </StatusBars>

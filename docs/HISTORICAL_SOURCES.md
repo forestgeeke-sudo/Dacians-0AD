@@ -74,6 +74,7 @@ Finds: catalogue p. 131-136. Orientation only, not checked against the relief it
 | Bolt shooters from foreign engineers | Dio 67.7: Domitian sent craftsmen "peaceful and warlike"; 68.9: captured engines and engine makers to be surrendered; ballista bolts and a bronze part of a machine (p. 134) | the bolts seem Roman; Dacian use is possible, not proven |
 | Belief in immortality | Herodotus 4.94-95 on the Getae and Salmoxis; Strabo 7.3.5 on the holy mountain Cogaeonum | the health bonus |
 | Burebista, Deceneus, Decebalus | Strabo 7.3.11: training, sobriety and obedience under Burebista, with Deceneus as adviser; Dio 67.6 on Decebalus' skill in ambush and in using a victory | the size of every bonus |
+| Dromichaetes | Strabo 7.3.8 and 7.3.14: he captured Lysimachus, showed him the poverty and frugality of his people, made a treaty and released him | his arms and looks; every bonus |
 
 **Left out:** slingers, elephants, women in arms: no evidence found.
 

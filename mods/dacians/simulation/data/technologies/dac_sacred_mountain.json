@@ -1,0 +1,36 @@
+{
+	"genericName": "Sacred Mountain",
+	"description": "Strabo tells of the holy mountain Kogaionon, where the priest of Zalmoxis lived in a cave and advised the king.",
+	"cost": {
+		"food": 200,
+		"stone": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "dac"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Town Phase.",
+	"icon": "high_priest.png",
+	"researchTime": 40,
+	"tooltip": "Healers +20% healing strength and +10% movement speed.",
+	"modifications": [
+		{
+			"value": "Heal/Health",
+			"multiply": 1.2
+		},
+		{
+			"value": "UnitMotion/WalkSpeed",
+			"multiply": 1.1
+		}
+	],
+	"affects": [
+		"Healer"
+	],
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

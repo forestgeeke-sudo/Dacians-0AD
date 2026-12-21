@@ -2,6 +2,7 @@
 <Entity parent="template_unit_champion_infantry_trumpeter">
   <Auras datatype="tokens">
     units/dac_draco
+    units/dac_draco_2
   </Auras>
   <Identity>
     <Civ>dac</Civ>

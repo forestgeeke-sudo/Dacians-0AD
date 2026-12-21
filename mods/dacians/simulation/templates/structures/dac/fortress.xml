@@ -1,12 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="structures/gaul/fortress">
-  <!-- TEMPORARY stand-in for structures/gaul/fortress: replace with original content. -->
+<Entity parent="template_structure_military_fortress">
+  <BuildingAI>
+    <DefaultArrowCount>12</DefaultArrowCount>
+  </BuildingAI>
+  <Cost>
+    <BuildTime>500</BuildTime>
+    <Resources>
+      <stone>650</stone>
+    </Resources>
+  </Cost>
+  <Footprint>
+    <Square width="32.0" depth="33.0"/>
+    <Height>14</Height>
+  </Footprint>
+  <GarrisonHolder>
+    <Max>25</Max>
+  </GarrisonHolder>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_6x6</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Mountain Stronghold</GenericName>
+    <History>After Blidaru and Costesti: corner towers, an entrance led through a tower, limestone-faced walls and a dwelling tower for the lord inside. Only the lower courses survive; what stands above them is an interpretation.</History>
+    <Icon>structures/dac/fortress.png</Icon>
+    <Classes datatype="tokens">CivSpecific</Classes>
+    <Tooltip>Train Draco Bearers and Heroes. Holds 25 instead of 20 units and shoots 2 more arrows, but costs 50 stone more than other Fortresses.</Tooltip>
   </Identity>
+  <Obstruction>
+    <Static width="29.0" depth="30.0"/>
+  </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens">dac_cap_wearers dac_draco_standards dac_mountain_cisterns</Technologies>
+  </Researcher>
+  <StatusBars>
+    <HeightOffset>18.5</HeightOffset>
+  </StatusBars>
   <Trainer>
-    <Entities datatype="tokens">units/{civ}/hero_decebalus units/{civ}/hero_burebista units/{civ}/hero_deceneus units/{civ}/champion_infantry_trumpeter</Entities>
+    <Entities datatype="tokens">units/{civ}/hero_decebalus units/{civ}/hero_burebista units/{civ}/hero_deceneus units/{civ}/hero_dromichaetes units/{civ}/champion_infantry_trumpeter</Entities>
   </Trainer>
+  <VisualActor>
+    <Actor>structures/dacians/fortress.xml</Actor>
+    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
+  </VisualActor>
 </Entity>

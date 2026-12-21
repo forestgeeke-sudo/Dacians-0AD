@@ -70,6 +70,7 @@ person("cavalry_roxolani_c_r", "dac_body", RICH, [HEAD, ("weapon_R", W + "spear_
 cavalry("cavalry_roxolani_c_m", "cavalry_roxolani_c_r", "quadraped/base_horse_trot", "dark_chestnut gray cherrybay fading_black".split(), [REIN, BL, "props/horse/cav_front_armor_iron.xml", "props/horse/cav_back_armor_iron.xml"], meat=False)
 # heroes
 person("hero_decebalus", "dac_body_cloak", RICH[1:], [("head", "props/units/heads/dac_head_decebalus.xml"), SICA, ("shield", NOBLE), CAP], "biped/base_swordsman_shield_ready", ELITE)
+person("hero_dromichaetes", "dac_body_cloak", RICH[1:], [("head", "props/units/heads/dac_head_dromichaetes.xml"), SPEAR, ("shield", NOBLE), HELM], "biped/base_spearman_shield_relax", ELITE)
 person("hero_burebista_r", "dac_body", RICH[:1], [("head", "props/units/heads/dac_head_burebista.xml"), ("weapon_R", W + "csword.xml"), ("shield_arm", NOBLE), HELM], RB + "cavalry/base_swordsman_relax_shield", [RB + "death_shield"])
 cavalry("hero_burebista_m", "hero_burebista_r", "quadraped/base_horse_trot", ["pure_black"], [REIN, "props/horse/cav_blanket_celt_basic.xml"], meat=False)
 person("hero_deceneus", "dac_robe", [("undyed-robe", "dac_robe", 1)], [("head", "props/units/heads/dac_head_elder.xml"), ("weapon_R", "props/units/staff.xml"), CAP], "biped/base_healer_male", ELITE)
@@ -86,6 +87,7 @@ head("dac_head", FULL + TRIM + [("moustache", "head_longhair", "celt_a", 2), ("y
 head("dac_head_noble", TRIM + FULL[:2], HAIR[:3], "Shipped heads and faces with kept beards, for nobles and champions.")
 head("dac_head_decebalus", FULL[2:3], DARK[:1], "Shipped head and face; the king is bearded on Trajan's Column.")
 head("dac_head_burebista", FULL[1:2], DARK[1:], "Shipped head and face; no portrait of Burebista is known.")
+head("dac_head_dromichaetes", FULL[3:4], HAIR[2:3], "Shipped head and face; no portrait of Dromichaetes is known.")
 head("dac_head_elder", [FULL[1], FULL[3], FULL[0]], GREY, "Shipped heads and faces with grey hair.")
 head("dac_head_female", [(f"{m}-{f[-1]}", m, f, 1) for m in ("dudette_head_a", "head_boudicca") for f in ("celt_fem_b", "celt_fem_c")], HAIR, "Shipped heads with brown to fair hair.")
 write(A / NOBLE, group(variant(mesh="skeletal/dac/dac_shield_oval.dae", tex=[("baseTex", "skeletal/dac/dac_noble.png"), ("normTex", "skeletal/dac/dac_noble_norm.png"), ("specTex", "skeletal/dac/dac_noble_spec.png")])))

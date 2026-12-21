@@ -212,7 +212,102 @@ def gate_leaf(K):
     for x in (w * .3, w * .72): q = .52; K.cquad([(x - q, -.24, 4 - q), (x + q, -.24, 4 - q), (x + q, -.24, 4 + q), (x - q, -.24, 4 + q)], "disc", (.08, .08, .92, .92), out=(0, -1, 0))
 
 
-BUILD = dict(house_a=(87, house), house_b=(41, lambda K: house(K, -1, .35)), civil_centre=(12, civil_centre), storehouse=(23, storehouse), farmstead=(31, farmstead), barracks=(47, barracks), defense_tower=(58, tower), wall_long=(61, wall_long), wall_medium=(62, wall_medium), wall_short=(63, wall_short), wall_tower=(64, wall_tower), wall_gate=(65, wall_gate), wall_gate_leaf=(66, gate_leaf))
+def placed(K, fn, x=0.0, y=0.0, turn=0):
+    """Run fn, then turn what it built by quarter turns about the origin and move it to x, y."""
+    n = len(K.verts); keep = dict(K.props); fn(); K.props = keep; c, s = ((1, 0), (0, 1), (-1, 0), (0, -1))[turn % 4]
+    for v in K.verts[n:]: v.x, v.y = v.x * c - v.y * s + x, v.x * s + v.y * c + y
+
+
+def temple(K):
+    """Sanctuary with rows of timber columns on limestone plinths and a flanked stair in the south (terrace XI, Sarmizegetusa Regia). Fewer columns than the 4 x 15 found."""
+    X, Y, z = 9.0, 14.0, 1.3; K.ring(rect(-X, X, -Y, Y), DEEP, z, "ashlar", 3); K.curb(-X, X, -Y, Y, .6, z); K.flat(-X + .6, X - .6, -Y + .6, Y - .6, z, "ashlar", strip=2.0); K.stairs(-2.6, 2.6, -Y - 2.0, -Y + .05, z, 5)
+    for x in (-3.05, 3.05): K.box((x, -Y - .75, .6), (.8, 2.5, 2.1), "ashlar", 2, 0, "d")
+    zc = z + .4; top = 6.3; xs = (-5.7, -1.9, 1.9, 5.7); ys = [-5.4 + 2.52 * i for i in range(8)]; a, b = ys[0] - 1.1, ys[-1] + 1.1; K.ring(rect(-6.9, 6.9, a, b), z, zc, "ashlar", 2); K.curb(-6.9, 6.9, a, b, .5, zc); K.flat(-6.4, 6.4, a + .5, b - .5, zc, "plank", 1, strip=1.4)
+    K.box((0, a - .45, z + .2), (4.4, .9, .4), "ashlar", 1, 0, "db")
+    for x in xs:
+        for j, y in enumerate(ys):
+            if abs(x) > 3 or j < 2: K.drum(x, y, zc, zc + .32, .74, 9); K.log((x, y, zc + .3), (x, y, top), .37, .32, 8, (0, 0), 1); K.box((x, y, top + .08), (.95, .95, .2), "plank", 1, 0, "t")
+        K.beam((x, a + .1, top + .36), (x, b - .1, top + .36), .36, .38)
+    for y in ys: K.beam((-6.6, y, top + .72), (6.6, y, top + .72), .3, .32)
+    R = rect(-3.7, 3.7, ys[2], ys[-1] + .3); K.ring(R, zc, top + .2, "daub", single=True); [K.post((x, y), zc, top + .2, .3, 0) for x, y in R]; K.beam((-3.75, ys[2] - .05, 4.9), (3.75, ys[2] - .05, 4.9), .22); K.door((0, ys[2] - .05, zc), 2.0, 2.9, leaf=2, frame=.3, discs=True)
+    K.gable(-6.2, 6.2, a + .5, b - .5, top + .55, 11.9, "shingle", "y", 1.15, "plank", 2.6, sag=.16, wall=top + .85)
+    y = a + .5 - .12; u0, v0, u1, v1 = K.cell("disc"); e = [(math.cos(math.pi * i / 8), math.sin(math.pi * i / 8)) for i in range(16)]; K.face([(.95 * i, y, 8.9 + .95 * j) for i, j in e], [((u0 + u1) / 2 + (u1 - u0) * .42 * i, (v0 + v1) / 2 + (v1 - v0) * .42 * j) for i, j in e], (0, -1, 0)); y0 = a - .68
+    for s in (-1, 1): K.beam((-s * .5, y0, 11.3), (s * .75, y0, 12.9), .2, .14, r=1)      # crossed gable boards
+    for x0, x1 in ((xs[0], xs[1]), (xs[2], xs[3])): K.cloth((x0 + .45, ys[0] - .1, top - .05), (x1 - .45, ys[0] - .1, top - .05), 2.5, "cloth")
+    for s in (-1, 1): [K.cloth((s * 5.8, ys[j] + (.45 if s > 0 else 2.07), top - .05), (s * 5.8, ys[j] + (2.07 if s > 0 else .45), top - .05), 1.7, "cloth", out=(s, 0, 0), seg=2) for j in (1, 3, 5)]
+    K.box((0, -10.1, z + .45), (2.1, 1.3, .9), "ashlar", 1, 0, "d"); K.box((0, -10.1, z + .98), (2.5, 1.7, .18), "ashlar", 2); K.lathe((0, -10.1, z + 1.07), [(.2, 0), (.5, .22), (.55, .34)], 8, "pottery", top="dark")
+    for s in (-1, 1): K.standard(s * 6.9, -11.2, z, 6.6, 1.6, side=s); K.column(s * 4.2, -11.2, z, z + 2.4, .3); K.jar(s * 7.9, -7.6, z, 1.25); K.jar(s * 7.8, -8.7, z, 1.0)
+    K.prop("smoke", (0, -10.1, z + 1.5)); K.prop("garrisoned", (0, 0, 12.4)); K.weather()
+
+
+def wonder(K):
+    """Great round sanctuary at its real size, 29.4 m across: 104 andesite blocks, groups of six tall pillars and a low one, a clay-walled room under a shingle cone, tiled entrance, sun altar.
+    Leaving the pillars outside the roof is our choice, so that they can be seen."""
+    X, Y0, Y1, z = 16.4, -24.6, 17.0, .9; cy = 1.4; c = (0, cy); K.ring(rect(-X, X, Y0, Y1), DEEP, z, "ashlar", 3); K.curb(-X, X, Y0, Y1, .7, z); K.flat(-X + .7, X - .7, Y0 + .7, Y1 - .7, z, "ashlar", strip=2.0); K.stairs(-2.7, 2.7, Y0 - 1.5, Y0 + .05, z, 4)
+    at = lambda r, a, h: (c[0] + r * math.cos(a), c[1] + r * math.sin(a), h); front = lambda a, r: math.sin(a) < 0 and abs(r * math.cos(a)) < 2.5
+    for i in range(104):
+        a = 2 * math.pi * (i + .5) / 104
+        if not front(a, 14.4): K.box(at(14.4, a, z + .3), (.55, .8, .6), "ashlar", i % 4, a, "d")
+    for i in range(210):
+        a = 2 * math.pi * (i + .5) / 210; low = i % 7 == 6
+        if not front(a, 13.3): h = .75 if low else 2.05 + .07 * (i % 3); K.box(at(13.3, a, z + h / 2), (.3, .32 if low else .24, h), "ashlar", 2 + i % 2, a, "d")
+    n = 30; P = lambda r, i: at(r, 2 * math.pi * (i + .5) / n, 0)[:2]; R = 9.7; K.ring([P(R + .3, i) for i in range(n)], z, z + .5, "ashlar", 3); K.ring([P(R, i) for i in range(n)], z + .5, z + 4.6, "daub", single=True)
+    for i in range(n):
+        o = V((*P(1, i), 0)) - V((*c, 0)); K.post(P(R + .04, i), z + .4, z + 4.5, .3, 0, back=o); K.beam((*P(R + .06, i), z + 2.5), (*P(R + .06, i + 1), z + 2.5), .16, caps=False)
+    K.cone(c, R + 1.75, z + 3.3, .7, z + 13.0, n, "shingle", 7, phase=math.pi / n); K.cone(c, 1.2, z + 12.9, .1, z + 14.3, 9, "shingle", 1); K.log((*c, z + 14.0), (*c, z + 15.2), .08, n=5, caps=(0, 0))
+    ya, yb = -14.6, cy - R + .4; K.box((0, (ya + yb) / 2, z + .2), (4.3, yb - ya, .4), "ashlar", 1, 0, "d"); K.box((0, ya - .5, z + .1), (4.3, 1.0, .2), "ashlar", 2, 0, "db")      # limestone platform and tiled porch
+    for y in (ya + .5, -10.7, yb - .3):
+        for s in (-1, 1): K.post((s * 1.8, y), z + .4, z + 3.6, .32, 0)
+        K.beam((-2.2, y, z + 3.7), (2.2, y, z + 3.7), .28)
+    for s in (-1, 1): K.beam((s * 1.8, ya + .1, z + 3.95), (s * 1.8, yb + .2, z + 3.95), .28); K.standard(s * 4.6, -17.6, z, 7.0, 1.7, side=s)
+    K.gable(-1.9, 1.9, ya + .3, yb + 1.2, z + 4.0, z + 5.7, "tile", "y", .6, "plank", 2.4, wall=z + 4.1); K.door((0, cy - R * math.cos(math.pi / n) - .06, z + .4), 2.0, 2.8, leaf=2, frame=.28, discs=True); K.cloth((-1.55, ya + .3, z + 3.6), (1.55, ya + .3, z + 3.6), 1.0, seg=3)
+    K.flat(-2.6, 2.6, Y0 + .6, ya - .9, z + .05, "ashlar", 2, strip=1.3); [K.box((s * 2.75, (Y0 + ya) / 2 - .2, z + .12), (.35, ya - Y0 - 1.5, .28), "ashlar", 1, 0, "d") for s in (-1, 1)]      # processional road
+    ax, ay, r = 9.6, -19.4, 3.49; K.drum(ax, ay, z, z + .42, r - .25, 20); h = z + .6; v0, v1 = K.row("ashlar", 3)      # sun altar: ten slabs around a disc
+    for i in range(10):
+        a, b = 2 * math.pi * (i + .02) / 10, 2 * math.pi * (i + .98) / 10; m = (a + b) / 2; q = lambda w, t, g: (ax + w * math.cos(t), ay + w * math.sin(t), g); rim = [q(r, a + (b - a) * j / 3, h) for j in range(4)]; inn = [q(.95, b, h), q(.95, a, h)]; o = K.R.random() * .6
+        K.face(rim + inn, [(o + (p[0] - ax) * .04 + .2, v0 + (v1 - v0) * min(1, max(0, .5 + (p[1] - ay) / 8))) for p in rim + inn], UP)
+        for j in range(3): K.bquad([(*rim[j][:2], h - .24), (*rim[j + 1][:2], h - .24), rim[j + 1], rim[j]], "ashlar", 2, out=(math.cos(m), math.sin(m), 0))
+        K.box(q(2.5, m, h + .02), (.7, .16, .05), None, k="clayfloor", rot=m, skip="d")
+    K.drum(ax, ay, z + .4, h + .05, .85, 14); K.column(-9.6, -19.4, z, z + 3.0, .34); [K.drum(x, y, z, z + .5, .7) for x, y in ((-7.4, -21.6), (-12.0, -21.4), (-12.2, -17.6))]; [K.jar(x, -16.6, z, 1.2) for x in (-13.8, 13.8)]
+    K.prop("garrisoned", (0, cy, z + 15)); K.prop("smoke", (0, cy, z + 13.6)); K.weather(.015)
+
+
+def forge(K):
+    """Royal ironworks: open smithy with a smoke louver, clay smelting furnaces, blooms and charcoal. The workshop on terrace VIII is attested; this arrangement is an interpretation."""
+    x0, x1, y0, y1 = -3.2, 8.0, .6, 7.8; zw = 3.9; plinth(K, x0 - .3, x1 + .3, y0 - .3, y1 + .3, .45); K.flat(x0, x1, y0, y1, .45, "rubble", 1, strip=1.6)
+    K.logwall((x0, y1), (x1, y1), .45, zw, 7, (0, 1)); K.logwall((x0, y0), (x0, y1), .45, zw, 7, (-1, 0), shift=.5, ends=(0, 1)); K.logwall((x1, y0), (x1, y1), .45, zw, 7, (1, 0), shift=.5, ends=(0, 1))
+    for a, b, o in (((x0 + .16, y1 - .16), (x1 - .16, y1 - .16), (0, -1)), ((x0 + .16, y0), (x0 + .16, y1 - .16), (1, 0)), ((x1 - .16, y0), (x1 - .16, y1 - .16), (-1, 0))): K.masonry(a, b, .45, zw, "daub", (*o, 0))
+    for x in (x0, .55, 4.25, x1): K.post((x, y0), .45, zw, .38, 0); K.box((x, y0, .6), (.6, .6, .35), "ashlar", 2, 0, "d")
+    K.beam((x0 - .6, y0, zw + .05), (x1 + .6, y0, zw + .05), .38, .36); [K.beam((x, y0, zw - .95), (x + s * .85, y0, zw - .1), .16, caps=False) for x, s in ((.55, -1), (.55, 1), (4.25, -1), (4.25, 1))]
+    K.gable(x0, x1, y0, y1, zw - .1, 7.7, "shingle", "x", .8, "plank", 2.5, sag=.12, wall=zw); m = (y0 + y1) / 2      # louver: a raised strip of roof over the hearth lets the smoke out
+    K.box((2.4, m, 7.55), (3.6, 1.5, 1.3), None, k="dark", skip="d"); [K.post((x, m + s * .8), 6.9, 8.25, .2, 0) for x in (.6, 2.4, 4.2) for s in (-1, 1)]; K.gable(.6, 4.2, m - .8, m + .8, 8.15, 9.15, "shingle", "x", .45, "plank", 0, layers=2)
+    K.box((2.4, 5.4, .95), (2.6, 1.7, 1.0), "ashlar", 1, 0, "d"); K.box((2.4, 5.4, 1.5), (2.0, 1.2, .12), None, k="dark", skip="d"); K.log((2.5, 2.4, .4), (2.5, 2.4, 1.15), .4, .36, 8, (0, 1)); K.box((2.5, 2.4, 1.33), (.85, .36, .36), None, k="iron", rot=.2); K.box((5.7, 2.6, .8), (1.7, .7, .7), "plank", 1, .1, "d"); K.box((5.7, 2.6, 1.16), (1.5, .5, .04), None, k="dark", rot=.1, skip="d")
+    K.beam((4.6, y1 - .5, 2.6), (7.6, y1 - .5, 2.6), .14); [K.box((4.9 + i * .42, y1 - .56, 2.15), (.09, .05, .85), None, k="iron") for i in range(7)]      # tongs and bars on the wall
+    for i, (x, y, s) in enumerate(((-6.5, 5.4, 1.12), (-6.8, 1.9, 1.0), (-6.4, -1.4, 1.06))):      # shaft furnaces
+        K.lathe((x, y, 0), [(1.3 * s, 0), (1.18 * s, .5 * s), (.82 * s, 1.5 * s), (.62 * s, 2.4 * s), (.68 * s, 2.55 * s)], 10, "clayfloor", top="dark"); K.box((x + 1.15 * s, y, .42 * s), (.35, .75, .7 * s), None, k="dark", skip="dl"); K.box((x + 1.2 * s, y, .86 * s), (.4, 1.05, .22), "ashlar", 1, 0, "l"); K.box((x + 1.95, y, .06), (1.3, .5, .1), None, k="dark", skip="d")
+    K.slope((-8.9, 7.2, 3.3), (-8.9, 3.6, 3.3), (-3.6, 7.2, 4.1), (-3.6, 3.6, 4.1), "shingle", 3, 2.4); [K.post((-8.6, y), 0, 3.35, .24, 0) for y in (3.8, 7.0)]      # roof over the first furnace
+    K.lathe((-6.2, -6.0, 0), [(1.9, 0), (1.65, .7), (1.0, 1.35), (.3, 1.7)], 10, "dark", top="dark"); K.fence([(-8.7, -3.6), (-8.7, -8.3), (-3.6, -8.4)], .9)      # charcoal
+    [K.lathe((-1.2 + R_ * math.cos(i * 2.4), -5.6 + R_ * math.sin(i * 2.4), z_), [(.62, 0), (.5, .3), (.16, .52)], 6, "clayfloor", top=None) for i, (R_, z_) in enumerate(((.95, 0), (1.0, 0), (.9, 0), (1.05, 0), (.95, 0), (.35, .38), (.3, .42), (0, .7)))]      # ore
+    for i, (x, y) in enumerate(((2.4, -4.6), (3.4, -4.9), (2.9, -3.8), (3.9, -4.0), (3.1, -4.4), (3.5, -4.35))): K.lathe((x, y, .42 if i > 3 else 0), [(.5, 0), (.44, .3), (.15, .52)], 7, "iron", top=None)      # blooms
+    K.logpile(6.6, -5.4, 3.4, (4, 3, 2), .25); K.box((1.2, -1.4, .75), (2.2, .8, .12), "plank", 1); [K.post((x, -1.4), 0, .7, .16) for x in (.4, 2.0)]; [K.box((.55 + i * .3, -1.4, .85), (.1, .6, .07), None, k="iron", skip="d") for i in range(5)]
+    K.shield((x0, y0 - .25, 2.5), .85, 1.3); K.shield((x1, y0 - .25, 2.5), .85, 1.3); K.cloth((.95, y0 - .22, zw - .1), (3.85, y0 - .22, zw - .1), .85, sub=(0, 0, 1, .6)); K.standard(-3.6, -2.2, 0, 5.6, 1.35); K.prop("smoke", (2.4, m, 9.0)); K.weather()
+
+
+def fortress(K):
+    """Stronghold after Blidaru and Costesti: four curtain towers, entrance through a tower, limestone-faced walls and a dwelling tower inside. The towers' upper parts are an interpretation."""
+    q, w = 11.8, 3.05; r = q + .9
+    for x in (-q, q):
+        for y in (-q, q): placed(K, lambda: bastion(K, 0, w, w, 3.4, 9.6, 3.0), x, y)
+    placed(K, lambda: bastion(K, 0, 2.9, 2.6, 3.4, 9.0, 2.7, windows=False), 0, -r - .2); y = -r - .2 - 2.6
+    for s, o in ((-1, (0, -1)), (1, (0, 1))): K.door((0, -r - .2 + s * 2.62, 0), 2.6, 3.1, o, 2, .34, discs=s < 0)
+    a, b = 2.75, q - w + .1; placed(K, lambda: (curtain(K, -b, -a, (1, 1), 1.7), curtain(K, a, b, (1, 1), 1.7)), 0, -r); [placed(K, lambda: curtain(K, -b, b, (1, 1), 1.7), x, y_, t) for x, y_, t in ((r, 0, 1), (0, r, 2), (-r, 0, 3))]
+    K.flat(-r, r, -r, r, .06, "rubble", 0, strip=2.6); placed(K, lambda: tower(K), 0, 1.6)
+    for s in (-1, 1): K.shield((s * 5.7, -r - 1.98, WZ + .62), .9, 1.35); K.cloth((s * 1.9 - .7, y - .28, 9.6), (s * 1.9 + .7, y - .28, 9.6), 2.4, "banner", (0, 0, 1, 1), 3); K.standard(s * 4.2, -7.6, 0, 6.4, 1.5, side=s)
+    K.logpile(-7.6, 4.0, 4.0, (3, 2), .24); K.logpile(7.7, 5.6, 3.0, (4, 3, 2), .2); [K.jar(*p) for p in ((7.0, -5.2, 0, 1.2), (7.9, -4.6, 0, 1.0), (-7.4, -4.4, 0, 1.1))]
+    K.prop("garrisoned", (0, 1.6, 17.0)); K.prop("projectile", (0, 0, 12.4)); K.weather(.01)
+
+
+BUILD = dict(house_a=(87, house), house_b=(41, lambda K: house(K, -1, .35)), civil_centre=(12, civil_centre), storehouse=(23, storehouse), farmstead=(31, farmstead), barracks=(47, barracks), defense_tower=(58, tower), wall_long=(61, wall_long), wall_medium=(62, wall_medium), wall_short=(63, wall_short), wall_tower=(64, wall_tower), wall_gate=(65, wall_gate), wall_gate_leaf=(66, gate_leaf), temple=(71, temple), wonder=(72, wonder), forge=(73, forge), fortress=(74, fortress))
 
 
 def export(name, K, out):

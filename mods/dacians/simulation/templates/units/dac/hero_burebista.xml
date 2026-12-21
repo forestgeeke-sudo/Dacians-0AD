@@ -9,6 +9,7 @@
     <SpecificName>Burebista</SpecificName>
     <History>In the first century BC Burebista united the Getae and Dacians. Strabo says he restored a people worn out by war through training, sobriety and obedience to orders, crossed the Danube at will, and broke the Boii and Taurisci. He was murdered before Rome could march against him, and his realm fell apart into four or five kingdoms.</History>
     <Icon>units/dac/hero_burebista.png</Icon>
+    <Tooltip>All Soldiers −10% resource costs, −20% training time and −20% required promotion experience.</Tooltip>
   </Identity>
   <VisualActor>
     <Actor>units/dacians/hero_burebista_m.xml</Actor>

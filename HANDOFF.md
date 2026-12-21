@@ -11,7 +11,7 @@ Blender and Python (README, "Install"). Execution mode: solo (chosen 2026-12-21)
 - "Valid files" is not proof. Look at a render or an Atlas screenshot before calling an asset done.
 
 ## Next step
-The owner plays the first match (`docs/PLAYTEST.md`). Until there are results, continue with item 2 of Phase 3 in `ROADMAP.md`: the temple.
+The owner plays the first match (`docs/PLAYTEST.md`). Until there are results, continue with Phase 3 in `ROADMAP.md`. Read `docs/DESIGN_DECISIONS.md` before changing any technology, bonus or special building.
 
 ## Where things are made
 Never edit generated files in `mods/dacians` by hand; the next build overwrites them.

@@ -61,6 +61,11 @@
       "units/{civ}/infantry_javelineer_b",
       "units/{civ}/cavalry_javelineer_b"
      ]
+    },
+    "Researcher": {
+     "Technologies": [
+      "dac_terraces"
+     ]
     }
    }
   },
@@ -125,7 +130,23 @@
    "history": "The dwelling towers of Costesti-Cetatuie had thick limestone bases, walls of lightly fired brick and tiled roofs; an outside stair led to the upper door. At Blidaru only the stone bases survived.",
    "defensive": true,
    "garrison_flag": "props/special/common/garrison_flag_celt.xml",
-   "height": 15
+   "height": 15,
+   "extra": {
+    "Cost": {
+     "Resources": {
+      "wood": 150
+     }
+    },
+    "Population": {
+     "Bonus": 3
+    },
+    "Identity": {
+     "Classes": [
+      "CivSpecific"
+     ],
+     "Tooltip": "+3 population space, but costs 50 more wood than other Stone Towers. Garrison Soldiers for additional arrows."
+    }
+   }
   },
   {
    "name": "wall_gate_leaf",
@@ -358,6 +379,173 @@
      }
     }
    }
+  },
+  {
+   "name": "temple",
+   "meshes": [
+    "temple"
+   ],
+   "template": "structures/dac/temple",
+   "parent": "template_structure_civic_temple",
+   "generic_name": "Great Sanctuary",
+   "history": "After the largest limestone sanctuary on terrace XI of Sarmizegetusa Regia, where four rows of fifteen plinths carried timber columns and a stair flanked by walls led up from the south. The clay-walled inner room and the roof are an interpretation.",
+   "props": [
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ],
+   "obstruction": [
+    17.5,
+    28
+   ],
+   "footprint": [
+    19.5,
+    31.5
+   ],
+   "no_center": true,
+   "destruction": "medium",
+   "ao": 1024,
+   "extra": {
+    "Cost": {
+     "Resources": {
+      "wood": 100,
+      "stone": 200
+     }
+    },
+    "Identity": {
+     "Classes": [
+      "CivSpecific"
+     ],
+     "Tooltip": "Train Priests and research healing and religious technologies."
+    },
+    "Researcher": {
+     "Technologies": [
+      "dac_deathless",
+      "dac_sacred_mountain"
+     ]
+    }
+   }
+  },
+  {
+   "name": "forge",
+   "meshes": [
+    "forge"
+   ],
+   "template": "structures/dac/forge",
+   "parent": "template_structure_military_forge",
+   "generic_name": "Royal Ironworks",
+   "history": "Sarmizegetusa Regia was one of the most important metalworking centres of temperate Europe in the first century AD; a forge workshop stood on its terrace VIII. The furnaces, charcoal and roof louver here are an interpretation.",
+   "props": [
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ],
+   "destruction": "medium",
+   "ao": 1024,
+   "extra": {
+    "Cost": {
+     "BuildTime": 150,
+     "Resources": {
+      "stone": 100
+     }
+    },
+    "Identity": {
+     "Classes": [
+      "CivSpecific"
+     ],
+     "Tooltip": "Research attack and resistance technologies for 10% less metal, but costs 100 stone more than other Forges."
+    },
+    "Researcher": {
+     "TechCostMultiplier": {
+      "metal": 0.9
+     },
+     "Technologies": [
+      "dac_curved_iron"
+     ]
+    }
+   }
+  },
+  {
+   "name": "fortress",
+   "meshes": [
+    "fortress"
+   ],
+   "template": "structures/dac/fortress",
+   "parent": "template_structure_military_fortress",
+   "generic_name": "Mountain Stronghold",
+   "history": "After Blidaru and Costesti: corner towers, an entrance led through a tower, limestone-faced walls and a dwelling tower for the lord inside. Only the lower courses survive; what stands above them is an interpretation.",
+   "defensive": true,
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml",
+   "obstruction": [
+    29,
+    30
+   ],
+   "footprint": [
+    32,
+    33
+   ],
+   "height": 14,
+   "destruction": "medium",
+   "ao": 1024,
+   "extra": {
+    "BuildingAI": {
+     "DefaultArrowCount": 12
+    },
+    "Cost": {
+     "BuildTime": 500,
+     "Resources": {
+      "stone": 650
+     }
+    },
+    "GarrisonHolder": {
+     "Max": 25
+    },
+    "Identity": {
+     "Classes": [
+      "CivSpecific"
+     ],
+     "Tooltip": "Train Draco Bearers and Heroes. Holds 25 instead of 20 units and shoots 2 more arrows, but costs 50 stone more than other Fortresses."
+    },
+    "Researcher": {
+     "Technologies": [
+      "dac_cap_wearers",
+      "dac_draco_standards",
+      "dac_mountain_cisterns"
+     ]
+    },
+    "Trainer": {
+     "Entities": [
+      "units/{civ}/hero_decebalus",
+      "units/{civ}/hero_burebista",
+      "units/{civ}/hero_deceneus",
+      "units/{civ}/hero_dromichaetes",
+      "units/{civ}/champion_infantry_trumpeter"
+     ]
+    }
+   }
+  },
+  {
+   "name": "wonder",
+   "meshes": [
+    "wonder"
+   ],
+   "template": "structures/dac/wonder",
+   "parent": "template_structure_wonder",
+   "generic_name": "Great Round Sanctuary",
+   "history": "The largest round building known in Dacia, 29.4 metres across, on terrace XI of Sarmizegetusa Regia: 104 andesite blocks, thirty groups of six tall pillars and a low one, and a clay-walled room under a conical shingle roof. A round andesite altar stood close by.",
+   "obstruction": [
+    33,
+    42
+   ],
+   "footprint": [
+    35,
+    44
+   ],
+   "no_center": true,
+   "destruction": "medium",
+   "ao": 1024
   }
  ]
 }

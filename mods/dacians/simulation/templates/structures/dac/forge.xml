@@ -1,12 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="structures/gaul/forge">
-  <!-- TEMPORARY stand-in for structures/gaul/forge: replace with original content. -->
+<Entity parent="template_structure_military_forge">
+  <Cost>
+    <BuildTime>150</BuildTime>
+    <Resources>
+      <stone>100</stone>
+    </Resources>
+  </Cost>
+  <Footprint>
+    <Square width="14.0" depth="9.5"/>
+    <Height>5.7</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_2x2</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Royal Ironworks</GenericName>
+    <History>Sarmizegetusa Regia was one of the most important metalworking centres of temperate Europe in the first century AD; a forge workshop stood on its terrace VIII. The furnaces, charcoal and roof louver here are an interpretation.</History>
+    <Icon>structures/dac/forge.png</Icon>
+    <Classes datatype="tokens">CivSpecific</Classes>
+    <Tooltip>Research attack and resistance technologies for 10% less metal, but costs 100 stone more than other Forges.</Tooltip>
   </Identity>
+  <Obstruction>
+    <Static width="12.0" depth="7.5"/>
+  </Obstruction>
   <Researcher>
+    <TechCostMultiplier>
+      <metal>0.9</metal>
+    </TechCostMultiplier>
     <Technologies datatype="tokens">dac_curved_iron</Technologies>
   </Researcher>
+  <StatusBars>
+    <HeightOffset>10.9</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/forge.xml</Actor>
+    <FoundationActor>structures/fndn_3x2.xml</FoundationActor>
+  </VisualActor>
 </Entity>

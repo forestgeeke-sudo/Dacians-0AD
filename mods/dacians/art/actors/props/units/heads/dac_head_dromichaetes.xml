@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shipped head and face; no portrait of Dromichaetes is known. -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="2" name="wide-beard">
+      <mesh>props/new/head_beard_wide.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_j.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="2" name="medium-brown">
+      <color>138 110 61</color>
+    </variant>
+  </group>
+  <material>objectcolor_norm_spec.xml</material>
+</actor>

@@ -18,6 +18,7 @@
     <SpecificName>Falx</SpecificName>
     <History>The falx was a long blade curved like a sickle and sharpened on the inside, swung with both hands. The reliefs of Adamclisi show it in action. Fronto recalled the terrible wounds it made, and Roman helmets were reinforced with crossed iron bars in these years, probably against it. A warrior who used both hands had no shield.</History>
     <Icon>units/dac/champion_infantry_swordsman.png</Icon>
+    <Tooltip>Strong attack and quick step, but no shield: weak against arrows and javelins.</Tooltip>
     <Requirements>
       <Techs datatype="tokens">-phase_city unlock_champion_infantry</Techs>
     </Requirements>

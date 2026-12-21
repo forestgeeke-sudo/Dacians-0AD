@@ -6,19 +6,19 @@ Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 |---|---|
 | Selectable civilization `dac` | **Done.** Seen in the civilization list, overview and structure tree of the real game |
 | Art direction and research | **Done** for buildings and people. No specialist review |
-| Core buildings | **Done:** 13 original models (centre, 2 houses, storehouse, farmstead, barracks, tower, walls, gate) |
-| Original infantry | **Done, and more:** 4 citizen foot soldiers in 3 ranks, falx warrior, noble guard, draco bearer, 2 riders, Roxolani lancer, villagers, priest, 3 heroes |
-| Bonuses and balance | **Done on paper** (`docs/BALANCE.md`). Unproven in play |
+| Core buildings | **Done:** 17 original models (centre, 2 houses, storehouse, farmstead, barracks, tower house, walls, gate, sanctuary, round sanctuary, ironworks, stronghold) |
+| Original infantry | **Done, and more:** 4 citizen foot soldiers in 3 ranks, falx warrior, noble guard, draco bearer, 2 riders, Roxolani lancer, villagers, priest, 4 heroes |
+| Bonuses and balance | **Done on paper:** 3 bonuses (one with a drawback), 8 technologies, 4 specific buildings (`docs/BALANCE.md`, `docs/DESIGN_DECISIONS.md`). Unproven in play |
 | Atlas demonstration map | **Done:** `dacians_showcase` |
 | Graphics-card rendering | **Done** without touching drivers (`docs/GPU_RENDERING.md`) |
 | Licences | **Applied.** Two questions open, see below |
 | Match test | **Not done, by design.** Only the owner may play: `docs/PLAYTEST.md` |
 
 ## Checks
-`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 37 pass. Every original building and unit was looked at in Atlas on the graphics card.
+`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 41 pass. Every original building and unit was looked at in Atlas on the graphics card.
 
 ## Still borrowed
-21 templates use Gallic models or numbers: forge, temple, market, fortress, arsenal, stable, dock, corral, outposts, wonder, ships, ram, trader ([list](docs/STANDINS.md)).
+17 templates use Gallic models or numbers: market, arsenal, stable, dock, corral, outposts, ships, ram, trader ([list](docs/STANDINS.md)).
 The bolt shooter shows a Greek crew. Heads, horses, spears, bows, animations, sounds and music are the game's own, used by reference.
 
 ## Open, for the owner

@@ -1,12 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="structures/gaul/temple">
-  <!-- TEMPORARY stand-in for structures/gaul/temple: replace with original content. -->
+<Entity parent="template_structure_civic_temple">
+  <Cost>
+    <Resources>
+      <wood>100</wood>
+      <stone>200</stone>
+    </Resources>
+  </Cost>
+  <Footprint>
+    <Square width="19.5" depth="31.5"/>
+    <Height>7.8</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_4x6</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <GenericName>Great Sanctuary</GenericName>
+    <History>After the largest limestone sanctuary on terrace XI of Sarmizegetusa Regia, where four rows of fifteen plinths carried timber columns and a stair flanked by walls led up from the south. The clay-walled inner room and the roof are an interpretation.</History>
+    <Icon>structures/dac/temple.png</Icon>
+    <Classes datatype="tokens">CivSpecific</Classes>
+    <Tooltip>Train Priests and research healing and religious technologies.</Tooltip>
   </Identity>
+  <Obstruction>
+    <Static width="17.5" depth="28.0"/>
+  </Obstruction>
   <Researcher>
-    <Technologies datatype="tokens">dac_deathless</Technologies>
+    <Technologies datatype="tokens">dac_deathless dac_sacred_mountain</Technologies>
   </Researcher>
+  <StatusBars>
+    <HeightOffset>14.4</HeightOffset>
+  </StatusBars>
+  <VisualActor>
+    <Actor>structures/dacians/temple.xml</Actor>
+    <FoundationActor>structures/fndn_5x8.xml</FoundationActor>
+  </VisualActor>
 </Entity>

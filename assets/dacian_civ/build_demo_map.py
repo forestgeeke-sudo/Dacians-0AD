@@ -28,15 +28,16 @@ for s, a in ((-1, 1.5 * pi), (1, .5 * pi)):
     wall("wall_tower", C + s * 22, Z, pi); wall("wall_long", C + s * 44, Z, pi); wall("wall_tower", C + s * 66, Z, pi); wall("wall_long", C + s * 66, Z + 22, a); wall("wall_tower", C + s * 66, Z + 44, a); wall("wall_medium", C + s * 66, Z + 60, a); wall("wall_tower", C + s * 66, Z + 76, a); wall("wall_short", C + s * 66, Z + 86, a); wall("wall_tower", C + s * 66, Z + 96, a)
 path((C, 90), (C, Z + 45), 6); path((C - 42, Z + 30), (C + 42, Z + 30), 5); near(C, Z + 60, 22, 2)
 add(D + "civil_centre", C, Z + 62); add(D + "barracks", C - 42, Z + 28, 1.0 * pi); add(D + "storehouse", C + 40, Z + 24, pi); add(D + "defense_tower", C + 34, Z + 62, pi)
+add(D + "forge", C + 45, Z + 44, pi); add(D + "wonder", C, Z + 132, pi); add(D + "temple", C - 96, Z + 34, pi); add(D + "fortress", C - 98, Z + 86, pi); near(C, Z + 132, 26, 3); near(C - 98, Z + 60, 34, 3)      # outside the walls
 for x, z, a in ((-42, 58, .8), (-40, 78, .85), (44, 84, 1.1), (18, 92, 1.0), (-14, 94, .95)): add(D + "house", C + x, Z + z, a * pi)
 add(D + "farmstead", C + 104, Z + 20, 1.15 * pi); add(D + "field", C + 104, Z + 50, pi); add(D + "house", C + 100, Z - 14, 1.2 * pi)
 for i, k in enumerate(("swordsman", "spearman", "javelineer", "archer")):  # parade in front of the gate: columns = type, rows = rank
     for j, q in enumerate("bae"):
         for m in (0, 1): add(f"units/dac/infantry_{k}_{q}", C - 25 + i * 14 + m * 4, Z - 22 - j * 6, pi)
-for x, z in ((8, 42), (-8, 40), (30, 40), (98, 40), (108, 44)): add("units/dac/support_civilian", C + x, Z + z, pi)
+for x, z in ((8, 42), (-8, 40), (26, 38), (98, 40), (108, 44)): add("units/dac/support_civilian", C + x, Z + z, pi)
 for i, n in enumerate(("champion_infantry_swordsman", "champion_infantry_spearman")):
     for j in range(6): add("units/dac/" + n, C + 34 + (j % 3) * 4 + i * 15, Z - 22 - (j // 3) * 5, pi)
-add("units/dac/champion_infantry_trumpeter", C + 45, Z - 34, pi); [add("units/dac/hero_" + n, C + 31 + 7 * i, Z - 42, pi) for i, n in enumerate(("deceneus", "decebalus", "burebista"))]
+add("units/dac/champion_infantry_trumpeter", C + 45, Z - 34, pi); [add("units/dac/hero_" + n, C + 31 + 7 * i, Z - 42, pi) for i, n in enumerate(("deceneus", "decebalus", "burebista", "dromichaetes"))]
 for i, n in enumerate(("cavalry_javelineer_b", "cavalry_swordsman_b", "cavalry_swordsman_e", "champion_cavalry", "champion_cavalry")): add("units/dac/" + n, C - 26 + i * 9, Z - 50, pi)
 [add("units/dac/support_healer_" + q, C + 6 + 4 * i, Z + 28, pi) for i, q in enumerate("bae")]; add("units/dac/siege_oxybeles_unpacked", C + 20, Z - 14, pi)
 for i, n in enumerate(("house", "storehouse", "defense_tower")): add(D + n, C - 118 + i * 19, Z - 40, pi, 2)       # second owner, to compare player colours

@@ -26,6 +26,7 @@ if [ "${1:-}" != --convert-only ]; then
   start models-1 blend $S/buildings.py -- civil_centre storehouse farmstead house_a house_b
   start models-2 blend $S/buildings.py -- barracks defense_tower wall_tower wall_gate_leaf
   start models-3 blend $S/buildings.py -- wall_gate wall_long wall_medium wall_short
+  start models-4 blend $S/buildings.py -- temple wonder forge fortress
   start infantry-models blend $I/build.py; finish
 fi
 echo "Game files"; start buildings ./zeroad batch $S/set.json; finish
