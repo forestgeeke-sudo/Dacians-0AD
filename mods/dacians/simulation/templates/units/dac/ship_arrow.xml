@@ -1,10 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/ship_arrow">
-  <!-- TEMPORARY stand-in for units/gaul/ship_arrow: replace with original content. -->
+<Entity parent="template_unit_ship_warship_arrow">
+  <Cost>
+    <BuildTime>24</BuildTime>
+  </Cost>
+  <Footprint>
+    <Square width="16.0" depth="32.0"/>
+    <Height>8.0</Height>
+  </Footprint>
+  <GarrisonHolder>
+    <Max>40</Max>
+  </GarrisonHolder>
+  <Health>
+    <Max op="add">200</Max>
+  </Health>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
     <Lang>dacian</Lang>
+    <GenericName>River Galley</GenericName>
+    <History>A troop carrier for the great river. No Dacian ship has been found; this plank-built boat is an interpretation.</History>
+    <Icon>units/dac/ship_arrow.png</Icon>
   </Identity>
+  <Loot>
+    <xp op="add">20</xp>
+  </Loot>
+  <Selectable>
+    <Overlay>
+      <Texture>
+        <MainTexture>128x256/ellipse.png</MainTexture>
+        <MainTextureMask>128x256/ellipse_mask.png</MainTextureMask>
+      </Texture>
+    </Overlay>
+  </Selectable>
+  <UnitMotion>
+    <WalkSpeed op="mul">0.9</WalkSpeed>
+    <Acceleration op="mul">0.9</Acceleration>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/dacians/ship_arrow.xml</Actor>
+  </VisualActor>
 </Entity>

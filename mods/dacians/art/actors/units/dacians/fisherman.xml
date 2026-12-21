@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>skeletal/dac/dac_body.dae</mesh>
+      <props>
+        <prop actor="props/units/heads/dac_head.xml" attachpoint="head"/>
+      </props>
+      <textures>
+        <texture file="skeletal/dac/dac_infantry_norm.png" name="normTex"/>
+        <texture file="skeletal/dac/dac_infantry_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="undyed-tunic">
+      <textures>
+        <texture file="skeletal/dac/dac_infantry.png" name="baseTex"/>
+      </textures>
+    </variant>
+    <variant frequency="1" name="walnut-tunic">
+      <textures>
+        <texture file="skeletal/dac/dac_infantry_b.png" name="baseTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/fisher/base_gaul.xml"/>
+    <variant file="biped/fisher/carry_gaul.xml"/>
+  </group>
+  <group>
+    <variant frequency="1" name="Idle"/>
+    <variant file="biped/fisher/gather_fish.xml"/>
+    <variant file="biped/fisher/walk.xml"/>
+    <variant file="biped/death_infantry.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

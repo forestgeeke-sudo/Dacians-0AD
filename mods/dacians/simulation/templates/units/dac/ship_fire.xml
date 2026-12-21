@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/ship_fire">
-  <!-- TEMPORARY stand-in for units/gaul/ship_fire: replace with original content. -->
+<Entity parent="template_unit_ship_fire">
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
     <Lang>dacian</Lang>
+    <GenericName>Fire Ship</GenericName>
+    <History>An old river boat filled with brushwood, straw and pitch. No Dacian ship has been found; it is an interpretation.</History>
+    <Icon>units/dac/ship_fire.png</Icon>
   </Identity>
+  <VisualActor>
+    <Actor>units/dacians/ship_fire.xml</Actor>
+  </VisualActor>
 </Entity>

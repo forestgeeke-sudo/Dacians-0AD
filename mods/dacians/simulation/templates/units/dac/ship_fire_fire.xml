@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/ship_fire_fire">
-  <!-- TEMPORARY stand-in for units/gaul/ship_fire_fire: replace with original content. -->
-  <Identity>
-    <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
-    <Lang>dacian</Lang>
-  </Identity>
+<Entity parent="fireship|units/dac/ship_fire">
+  <VisualActor>
+    <Actor>units/dacians/ship_fire_fire.xml</Actor>
+  </VisualActor>
 </Entity>

@@ -32,7 +32,7 @@ def pick(vfs, kind, w, d):
 
 
 def actor(a, D, tex, props):
-    x = etree.Element("actor", version="1"); etree.SubElement(x, "castshadow"); T = lambda v, m: [etree.SubElement(m, "texture", file=f, name=k) for k, f in v.items()]
+    x = etree.Element("actor", version="1"); etree.SubElement(x, "castshadow"); a.get("float") and etree.SubElement(x, "float"); T = lambda v, m: [etree.SubElement(m, "texture", file=f, name=k) for k, f in v.items()]
     def P(v, ps):
         if ps:
             p = etree.SubElement(v, "props")
@@ -83,5 +83,6 @@ def batch(vfs, manifest, only=(), jobs=4, blender_work=None):
                 if a.get(k): fp[k] = tuple(a[k])
             if a.get("height"): fp["height"] = a["height"]
             dump(template(a, D, fp, a.get("actor", rel), icon, vfs), mod / f"simulation/templates/{a['template']}.xml"); info["footprint"] = fp
+        if a.get("portrait"): ip = mod / "art/textures/ui/session/portraits" / a["portrait"]; ip.parent.mkdir(parents=True, exist_ok=True); shutil.copy(r0[0]["dir"] / f"{a['meshes'][0]}_icon.png", ip)      # units have hand-written templates
         out[a["name"]] = info
     return out

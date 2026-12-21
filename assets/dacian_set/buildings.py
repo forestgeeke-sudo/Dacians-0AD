@@ -482,8 +482,11 @@ def export(name, K, out):
     bpy.ops.export_scene.gltf(filepath=str(out / f"{name}.glb"), export_format="GLB", export_yup=True, export_extras=True, export_image_format="AUTO"); return bad
 
 
-if __name__ == "__main__":
-    HERE = neutral(HERE)
-    names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+def main(BUILD):
+    global HERE
+    HERE = neutral(HERE); names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in names or BUILD:
         seed, fn = BUILD[n]; K = Kit(seed); fn(K); bad = export(n, K, HERE / "models"); lo = [min(v[i] for v in K.verts) for i in range(3)]; hi = [max(v[i] for v in K.verts) for i in range(3)]; print("MODEL", n, "tris", K.tris(), "size", [round(b - a, 1) for a, b in zip(lo, hi)], "top", round(hi[2], 1), "fixed" if bad else "", flush=True)
+
+
+if __name__ == "__main__": main(BUILD)

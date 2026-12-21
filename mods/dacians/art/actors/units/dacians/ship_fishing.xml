@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <float/>
+  <group>
+    <variant frequency="1" name="base">
+      <props>
+        <prop actor="units/dacians/fisherman.xml" attachpoint="fisherman"/>
+        <prop attachpoint="fish_a"/>
+        <prop attachpoint="fish_b"/>
+        <prop attachpoint="fish_c"/>
+      </props>
+      <textures>
+        <texture file="structural/dac/dac_trim.png" name="baseTex"/>
+        <texture file="structural/dac/dac_trim_norm.png" name="normTex"/>
+        <texture file="structural/dac/dac_trim_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="ship_fishing">
+      <mesh>structural/dac/ship_fishing.dae</mesh>
+      <textures>
+        <texture file="structural/dac/ao/ship_fishing.png" name="aoTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant name="Idle" frequency="1"/>
+    <variant name="walk"/>
+    <variant name="run"/>
+    <variant name="gather_fish">
+      <props>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_a"/>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_b"/>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_c"/>
+      </props>
+    </variant>
+    <variant name="carry_fish">
+      <props>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_a"/>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_b"/>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_c"/>
+      </props>
+    </variant>
+    <variant name="carry_idle">
+      <props>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_a"/>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_b"/>
+        <prop actor="props/fauna/fish_captured.xml" attachpoint="fish_c"/>
+      </props>
+    </variant>
+  </group>
+  <material>player_trans_ao_norm_spec.xml</material>
+</actor>

@@ -766,6 +766,176 @@
      "FoundationActor": "structures/fndn_celt_dock.xml"
     }
    }
+  },
+  {
+   "name": "ship_fishing",
+   "meshes": [
+    "ship_fishing"
+   ],
+   "actor": "units/dacians/ship_fishing.xml",
+   "float": true,
+   "no_center": true,
+   "destruction": "",
+   "portrait": "units/dac/ship_fishing.png",
+   "props": [
+    [
+     "fisherman",
+     "units/dacians/fisherman.xml"
+    ],
+    [
+     "fish_a",
+     ""
+    ],
+    [
+     "fish_b",
+     ""
+    ],
+    [
+     "fish_c",
+     ""
+    ]
+   ],
+   "states": {
+    "Idle": [],
+    "walk": [],
+    "run": [],
+    "gather_fish": [
+     [
+      "fish_a",
+      "props/fauna/fish_captured.xml"
+     ],
+     [
+      "fish_b",
+      "props/fauna/fish_captured.xml"
+     ],
+     [
+      "fish_c",
+      "props/fauna/fish_captured.xml"
+     ]
+    ],
+    "carry_fish": [
+     [
+      "fish_a",
+      "props/fauna/fish_captured.xml"
+     ],
+     [
+      "fish_b",
+      "props/fauna/fish_captured.xml"
+     ],
+     [
+      "fish_c",
+      "props/fauna/fish_captured.xml"
+     ]
+    ],
+    "carry_idle": [
+     [
+      "fish_a",
+      "props/fauna/fish_captured.xml"
+     ],
+     [
+      "fish_b",
+      "props/fauna/fish_captured.xml"
+     ],
+     [
+      "fish_c",
+      "props/fauna/fish_captured.xml"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ship_scout",
+   "meshes": [
+    "ship_scout"
+   ],
+   "actor": "units/dacians/ship_scout.xml",
+   "float": true,
+   "no_center": true,
+   "destruction": "",
+   "portrait": "units/dac/ship_scout.png",
+   "props": [
+    [
+     "projectile",
+     "props/units/weapons/bolt_tower.xml"
+    ]
+   ]
+  },
+  {
+   "name": "ship_merchant",
+   "meshes": [
+    "ship_merchant"
+   ],
+   "actor": "units/dacians/ship_merchant.xml",
+   "float": true,
+   "no_center": true,
+   "destruction": "",
+   "portrait": "units/dac/ship_merchant.png",
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml"
+  },
+  {
+   "name": "ship_arrow",
+   "meshes": [
+    "ship_arrow"
+   ],
+   "actor": "units/dacians/ship_arrow.xml",
+   "float": true,
+   "no_center": true,
+   "destruction": "",
+   "portrait": "units/dac/ship_arrow.png",
+   "props": [
+    [
+     "projectile",
+     "props/units/weapons/bolt_tower.xml"
+    ]
+   ],
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml"
+  },
+  {
+   "name": "ship_fire",
+   "meshes": [
+    "ship_fire"
+   ],
+   "actor": "units/dacians/ship_fire.xml",
+   "float": true,
+   "no_center": true,
+   "destruction": "",
+   "portrait": "units/dac/ship_fire.png"
+  },
+  {
+   "name": "ship_fire_fire",
+   "meshes": [
+    "ship_fire"
+   ],
+   "actor": "units/dacians/ship_fire_fire.xml",
+   "float": true,
+   "no_center": true,
+   "destruction": "",
+   "props": [
+    [
+     "fire1",
+     "particle/flame_jav.xml"
+    ],
+    [
+     "fire1",
+     "particle/smoke_jav.xml"
+    ],
+    [
+     "fire2",
+     "particle/flame.xml"
+    ],
+    [
+     "fire3",
+     "particle/flame_jav.xml"
+    ],
+    [
+     "fire4",
+     "particle/flame.xml"
+    ],
+    [
+     "fire4",
+     "particle/smoke.xml"
+    ]
+   ]
   }
  ]
 }

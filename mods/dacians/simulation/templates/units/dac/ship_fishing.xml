@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/ship_fishing">
-  <!-- TEMPORARY stand-in for units/gaul/ship_fishing: replace with original content. -->
+<Entity parent="template_unit_ship_fishing">
+  <Footprint>
+    <Square width="7.0" depth="14.0"/>
+    <Height>6.0</Height>
+  </Footprint>
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
     <Lang>dacian</Lang>
+    <GenericName>Dugout Boat</GenericName>
+    <History>Arrian writes that the people along the Danube had many boats made from single trunks and fished from them.</History>
+    <Icon>units/dac/ship_fishing.png</Icon>
   </Identity>
+  <VisualActor>
+    <Actor>units/dacians/ship_fishing.xml</Actor>
+  </VisualActor>
 </Entity>

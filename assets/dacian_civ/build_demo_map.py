@@ -45,7 +45,8 @@ for i, n in enumerate(("cavalry_javelineer_b", "cavalry_swordsman_b", "cavalry_s
 for i, n in enumerate(("house", "storehouse", "defense_tower")): add(D + n, C - 118 + i * 19, Z - 40, pi, 2)       # second owner, to compare player colours
 add("units/dac/infantry_swordsman_e", C - 108, Z - 56, pi, 2); add("units/dac/infantry_swordsman_b", C - 103, Z - 56, pi, 2); near(C - 100, Z - 42, 26, 2)
 for n, x, z in (("market", -58, -28), ("stable", 74, -28), ("arsenal", 104, 90), ("corral", 128, -24), ("outpost", 34, -64), ("sentry_tower", -34, -68)): add(D + n, C + x, Z + z); near(C + x, Z + z, 14 if n in ("market", "stable", "arsenal") else 7, 2)
-add(D + "dock", LX, LZ + 34); add("gaia/rock/temperate_large", C + 62, Z - 66, 1.0, 0); add("gaia/ore/temperate_large", C + 78, Z - 62, 2.0, 0); [add("gaia/fruit/berry_01", C + 120 + 5 * (i % 3), Z + 4 + 5 * (i // 3), i, 0) for i in range(5)]
+add(D + "dock", LX, LZ + 34); [add("units/dac/" + n, LX + x, LZ + z, a * pi) for n, x, z, a in (("ship_arrow", -3, -3, 1.35), ("ship_merchant", 17, 3, .8), ("ship_scout", -19, 4, 1.1), ("ship_fishing", 13, -17, 1.6), ("ship_fire", -12, -19, 1.7))]; add("units/dac/support_trader", C - 58, Z - 46, pi)
+add("gaia/rock/temperate_large", C + 62, Z - 66, 1.0, 0); add("gaia/ore/temperate_large", C + 78, Z - 62, 2.0, 0); [add("gaia/fruit/berry_01", C + 120 + 5 * (i % 3), Z + 4 + 5 * (i // 3), i, 0) for i in range(5)]
 busy = [(x, z) for _, _, x, z, _ in E]; k = 0
 while k < 560:
     x, z = rng.uniform(12, S - 12, 2); q = math.hypot((x - C) / 1.15, z - 235); i, j = int(x // 4), int(z // 4)
