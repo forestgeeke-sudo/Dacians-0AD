@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Town Phase.",
-	"icon": "skull_swords.png",
+	"icon": "sacrifice.png",
 	"researchTime": 50,
 	"tooltip": "Infantry +5% health.",
 	"modifications": [

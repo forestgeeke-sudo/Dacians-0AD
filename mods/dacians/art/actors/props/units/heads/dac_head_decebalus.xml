@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shipped head and face; the king is bearded on Trajan's Column. -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="2" name="large-beard">
+      <mesh>props/new/head_beard_large.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="dark-brown">
+      <color>75 61 38</color>
+    </variant>
+  </group>
+  <material>objectcolor_norm_spec.xml</material>
+</actor>

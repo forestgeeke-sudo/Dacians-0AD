@@ -8,7 +8,7 @@ H = pathlib.Path(__file__).resolve().parent; MOD = H.parents[1] / "mods/dacians"
 for d in (U, SK): d.mkdir(parents=True, exist_ok=True)
 for f in (H / "textures").glob("*.png"): shutil.copy(f, SK)
 work = "tree grain fruit meat rock ore ruins praise".split(); goods = "food meat wood stone metal".split()
-W = "props/units/weapons/"; HEAD = ("head", "props/units/heads/dac_head.xml"); SICA = ("weapon_R", W + "dac_sica.xml"); SPEAR = ("weapon_R", W + "spear.xml"); FALX = ("weapon_R", W + "dac_falx.xml")
+W = "props/units/weapons/"; HEAD, NHEAD = (("head", f"props/units/heads/dac_head{x}.xml") for x in ("", "_noble")); SICA = ("weapon_R", W + "dac_sica.xml"); SPEAR = ("weapon_R", W + "spear.xml"); FALX = ("weapon_R", W + "dac_falx.xml")
 OVAL, NOBLE = "props/units/shields/dac_shield_oval.xml", "props/units/shields/dac_shield_noble.xml"; CAP, HELM = ("helmet", "props/units/helmets/dac_pileus.xml"), ("helmet", "props/units/helmets/dac_helmet.xml")
 COMMON = [("undyed-tunic", "dac_infantry", 3), ("walnut-tunic", "dac_infantry_b", 2)]; RICH = [("iron-scales", "dac_noble", 3), ("bronze-scales", "dac_noble_b", 2)]
 
@@ -43,8 +43,8 @@ for kind, (base, gear, ranged) in FOOT.items():
         person(f"infantry_{kind}_{r}", mesh, COMMON, [HEAD, *gear] + ([CAP] if cap else []), f"biped/{base}", ([f"biped/{ranged}"] if ranged else []) + SOLDIER, carry=True)
 # champions
 person("infantry_falxman_c", "dac_body", COMMON[::-1], [HEAD, FALX], "biped/base_swordsman_2hand_ready", ELITE, [[("bareheaded", 3, []), ("helmet", 2, [HELM])]])
-person("infantry_noble_c", "dac_body_cloak", RICH, [HEAD, SPEAR, ("shield", NOBLE)], "biped/base_spearman_shield_relax", ELITE, [[("cap", 3, [CAP]), ("helmet", 2, [HELM])]])
-person("infantry_draco_c", "dac_body", RICH, [HEAD, SICA, ("weapon_L", "props/units/standards/dac_draco.xml")], "biped/base_carnyx", ELITE, [[("cap", 1, [CAP]), ("helmet", 1, [HELM])]])
+person("infantry_noble_c", "dac_body_cloak", RICH, [NHEAD, SPEAR, ("shield", NOBLE)], "biped/base_spearman_shield_relax", ELITE, [[("cap", 3, [CAP]), ("helmet", 2, [HELM])]])
+person("infantry_draco_c", "dac_body", RICH, [NHEAD, SICA, ("weapon_L", "props/units/standards/dac_draco.xml")], "biped/base_carnyx", ELITE, [[("cap", 1, [CAP]), ("helmet", 1, [HELM])]])
 # civilians, priests
 person("citizen_male", "dac_body", COMMON, [HEAD], "biped/base_peasant_male", ["biped/attack_capture", "biped/attack_melee_female", "biped/attack_slaughter", *(f"biped/gather_{w}" for w in work), "biped/build", "biped/build_farm", "biped/death_infantry"], carry=True)
 FW = "tree grain fruit meat rock ore ruins".split(); FEM = [("madder-dress", "dac_dress", 2), ("undyed-dress", "dac_dress_b", 2), ("woad-weld-dress", "dac_dress_c", 1)]
@@ -69,17 +69,23 @@ for r, (_, cap) in RANK.items():
 person("cavalry_roxolani_c_r", "dac_body", RICH, [HEAD, ("weapon_R", W + "spear_lance_cavalry.xml"), ("helmet", "props/units/helmets/hele_scythian_b.xml")], RB + "cavalry/base_spearman_2h_ready", [RB + "death_shield"])
 cavalry("cavalry_roxolani_c_m", "cavalry_roxolani_c_r", "quadraped/base_horse_trot", "dark_chestnut gray cherrybay fading_black".split(), [REIN, BL, "props/horse/cav_front_armor_iron.xml", "props/horse/cav_back_armor_iron.xml"], meat=False)
 # heroes
-person("hero_decebalus", "dac_body_cloak", RICH[1:], [HEAD, SICA, ("shield", NOBLE), CAP], "biped/base_swordsman_shield_ready", ELITE)
-person("hero_burebista_r", "dac_body", RICH[:1], [HEAD, ("weapon_R", W + "csword.xml"), ("shield_arm", NOBLE), HELM], RB + "cavalry/base_swordsman_relax_shield", [RB + "death_shield"])
+person("hero_decebalus", "dac_body_cloak", RICH[1:], [("head", "props/units/heads/dac_head_decebalus.xml"), SICA, ("shield", NOBLE), CAP], "biped/base_swordsman_shield_ready", ELITE)
+person("hero_burebista_r", "dac_body", RICH[:1], [("head", "props/units/heads/dac_head_burebista.xml"), ("weapon_R", W + "csword.xml"), ("shield_arm", NOBLE), HELM], RB + "cavalry/base_swordsman_relax_shield", [RB + "death_shield"])
 cavalry("hero_burebista_m", "hero_burebista_r", "quadraped/base_horse_trot", ["pure_black"], [REIN, "props/horse/cav_blanket_celt_basic.xml"], meat=False)
 person("hero_deceneus", "dac_robe", [("undyed-robe", "dac_robe", 1)], [("head", "props/units/heads/dac_head_elder.xml"), ("weapon_R", "props/units/staff.xml"), CAP], "biped/base_healer_male", ELITE)
 
 # --- heads and the noble shield
-def head(name, meshes, faces, hair, note):
-    write(A / f"props/units/heads/{name}.xml", group(*(variant(m.split("/")[-1][:-4], q, mesh=m) for m, q in meshes)), group(*(variant(f"face-{i}", 1, tex=[("baseTex", f), ("normTex", "default_norm.png"), ("specTex", "null_black.dds")]) for i, f in enumerate(faces))),
+def head(name, looks, hair, note):
+    """looks: [(name, mesh, face, frequency)]. Shape and face are one choice, so a modelled beard never carries a painted moustache only."""
+    write(A / f"props/units/heads/{name}.xml", group(*(variant(n, q, mesh=f"props/new/{m}.dae", tex=[("baseTex", f"props/head/{f}.dds"), ("normTex", "default_norm.png"), ("specTex", "null_black.dds")]) for n, m, f, q in looks)),
           group(*(f'    <variant frequency="{q}" name="{n}">\n      <color>{c}</color>\n    </variant>' for n, c, q in hair)), material="objectcolor_norm_spec.xml", note=note)
-MEN = [f"props/head/celt_{c}.dds" for c in "abc"]; HAIR = [("dark-brown", "75 61 38", 3), ("brown", "99 82 53", 3), ("medium-brown", "138 110 61", 2), ("fair", "186 154 92", 1)]
-head("dac_head", [("props/new/head_beard_longhair.dae", 4), ("props/new/head_beard_large.dae", 1), ("props/new/head_beard_small.dae", 1)], MEN, HAIR, 'Shipped bearded and long-haired heads, combined for the commoners whom Cassius Dio calls "the long-haired men".')
-head("dac_head_elder", [("props/new/head_beard_longhair.dae", 1)], MEN[:1], [("grey", "176 172 164", 1)], "Shipped head with grey hair.")
-head("dac_head_female", [("props/new/dudette_head_a.dae", 1), ("props/new/head_boudicca.dae", 1)], ["props/head/celt_fem_b.dds", "props/head/celt_fem_c.dds"], HAIR, "Shipped heads with brown to fair hair.")
+HAIR = [("dark-brown", "75 61 38", 3), ("brown", "99 82 53", 3), ("medium-brown", "138 110 61", 2), ("fair", "186 154 92", 1)]; GREY = [("grey", "176 172 164", 1)]; DARK = HAIR[:2]
+FULL = [("full-beard", "head_beard_longhair", "celt_c", 4), ("old-beard", "head_beard_longhair", "celt_j", 2), ("large-beard", "head_beard_large", "celt_c", 2), ("wide-beard", "head_beard_wide", "celt_j", 2)]
+TRIM = [("trimmed-beard", "head_beard_small", "celt_c", 3), ("cheek-beard", "head_beard_small", "celt_d", 2), ("dark-beard", "head_beard", "hele_d", 2)]
+head("dac_head", FULL + TRIM + [("moustache", "head_longhair", "celt_a", 2), ("youth", "head_longhair", "hele_h", 1)], HAIR, 'Shipped heads and faces, mostly bearded like the Dacians on Trajan\'s Column, for the commoners whom Cassius Dio calls "the long-haired men".')
+head("dac_head_noble", TRIM + FULL[:2], HAIR[:3], "Shipped heads and faces with kept beards, for nobles and champions.")
+head("dac_head_decebalus", FULL[2:3], DARK[:1], "Shipped head and face; the king is bearded on Trajan's Column.")
+head("dac_head_burebista", FULL[1:2], DARK[1:], "Shipped head and face; no portrait of Burebista is known.")
+head("dac_head_elder", [FULL[1], FULL[3], FULL[0]], GREY, "Shipped heads and faces with grey hair.")
+head("dac_head_female", [(f"{m}-{f[-1]}", m, f, 1) for m in ("dudette_head_a", "head_boudicca") for f in ("celt_fem_b", "celt_fem_c")], HAIR, "Shipped heads with brown to fair hair.")
 write(A / NOBLE, group(variant(mesh="skeletal/dac/dac_shield_oval.dae", tex=[("baseTex", "skeletal/dac/dac_noble.png"), ("normTex", "skeletal/dac/dac_noble_norm.png"), ("specTex", "skeletal/dac/dac_noble_spec.png")])))

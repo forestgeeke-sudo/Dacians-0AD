@@ -5,7 +5,7 @@
     <variant frequency="1" name="Base">
       <mesh>skeletal/dac/dac_body.dae</mesh>
       <props>
-        <prop actor="props/units/heads/dac_head.xml" attachpoint="head"/>
+        <prop actor="props/units/heads/dac_head_noble.xml" attachpoint="head"/>
         <prop actor="props/units/weapons/dac_sica.xml" attachpoint="weapon_R"/>
         <prop actor="props/units/standards/dac_draco.xml" attachpoint="weapon_L"/>
       </props>

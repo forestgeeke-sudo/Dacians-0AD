@@ -1,36 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shipped bearded and long-haired heads, combined for the commoners whom Cassius Dio calls "the long-haired men". -->
+<!-- Shipped heads and faces, mostly bearded like the Dacians on Trajan's Column, for the commoners whom Cassius Dio calls "the long-haired men". -->
 <actor version="1">
   <castshadow/>
   <group>
-    <variant frequency="4" name="head_beard_longhair">
+    <variant frequency="4" name="full-beard">
       <mesh>props/new/head_beard_longhair.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
     </variant>
-    <variant frequency="1" name="head_beard_large">
+    <variant frequency="2" name="old-beard">
+      <mesh>props/new/head_beard_longhair.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_j.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="large-beard">
       <mesh>props/new/head_beard_large.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
     </variant>
-    <variant frequency="1" name="head_beard_small">
+    <variant frequency="2" name="wide-beard">
+      <mesh>props/new/head_beard_wide.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_j.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="3" name="trimmed-beard">
       <mesh>props/new/head_beard_small.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
     </variant>
-  </group>
-  <group>
-    <variant frequency="1" name="face-0">
+    <variant frequency="2" name="cheek-beard">
+      <mesh>props/new/head_beard_small.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_d.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="dark-beard">
+      <mesh>props/new/head_beard.dae</mesh>
+      <textures>
+        <texture file="props/head/hele_d.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="moustache">
+      <mesh>props/new/head_longhair.dae</mesh>
       <textures>
         <texture file="props/head/celt_a.dds" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>
     </variant>
-    <variant frequency="1" name="face-1">
+    <variant frequency="1" name="youth">
+      <mesh>props/new/head_longhair.dae</mesh>
       <textures>
-        <texture file="props/head/celt_b.dds" name="baseTex"/>
-        <texture file="default_norm.png" name="normTex"/>
-        <texture file="null_black.dds" name="specTex"/>
-      </textures>
-    </variant>
-    <variant frequency="1" name="face-2">
-      <textures>
-        <texture file="props/head/celt_c.dds" name="baseTex"/>
+        <texture file="props/head/hele_h.dds" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>

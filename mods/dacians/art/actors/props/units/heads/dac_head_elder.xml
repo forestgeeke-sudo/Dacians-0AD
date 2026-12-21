@@ -1,16 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shipped head with grey hair. -->
+<!-- Shipped heads and faces with grey hair. -->
 <actor version="1">
   <castshadow/>
   <group>
-    <variant frequency="1" name="head_beard_longhair">
+    <variant frequency="2" name="old-beard">
       <mesh>props/new/head_beard_longhair.dae</mesh>
-    </variant>
-  </group>
-  <group>
-    <variant frequency="1" name="face-0">
       <textures>
-        <texture file="props/head/celt_a.dds" name="baseTex"/>
+        <texture file="props/head/celt_j.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="wide-beard">
+      <mesh>props/new/head_beard_wide.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_j.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="4" name="full-beard">
+      <mesh>props/new/head_beard_longhair.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
         <texture file="default_norm.png" name="normTex"/>
         <texture file="null_black.dds" name="specTex"/>
       </textures>

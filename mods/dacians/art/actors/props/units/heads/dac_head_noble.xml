@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shipped heads and faces with kept beards, for nobles and champions. -->
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="3" name="trimmed-beard">
+      <mesh>props/new/head_beard_small.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="cheek-beard">
+      <mesh>props/new/head_beard_small.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_d.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="dark-beard">
+      <mesh>props/new/head_beard.dae</mesh>
+      <textures>
+        <texture file="props/head/hele_d.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="4" name="full-beard">
+      <mesh>props/new/head_beard_longhair.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_c.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+    <variant frequency="2" name="old-beard">
+      <mesh>props/new/head_beard_longhair.dae</mesh>
+      <textures>
+        <texture file="props/head/celt_j.dds" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="3" name="dark-brown">
+      <color>75 61 38</color>
+    </variant>
+    <variant frequency="3" name="brown">
+      <color>99 82 53</color>
+    </variant>
+    <variant frequency="2" name="medium-brown">
+      <color>138 110 61</color>
+    </variant>
+  </group>
+  <material>objectcolor_norm_spec.xml</material>
+</actor>
