@@ -4,11 +4,11 @@
 
 Actions run in order after the map has rendered. Uses Xvfb, ImageMagick `import`, libX11 and libXtst. Everything it starts is stopped at the end."""
 import argparse, ctypes, os, pathlib, signal, subprocess, sys, time, hashlib
-a = argparse.ArgumentParser(); a.add_argument("--display", type=int, default=101); a.add_argument("--mods", default="public"); a.add_argument("--mod", action="append", default=[]); a.add_argument("--profile"); a.add_argument("--size", default="1600x1000"); a.add_argument("--timeout", type=int, default=80); a.add_argument("actions", nargs="*"); o = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument("--game", action="store_true", help="open the main menu instead of Atlas (menus only: never start a match)"); a.add_argument("--display", type=int, default=101); a.add_argument("--mods", default="public"); a.add_argument("--mod", action="append", default=[]); a.add_argument("--profile"); a.add_argument("--size", default="1600x1000"); a.add_argument("--timeout", type=int, default=80); a.add_argument("actions", nargs="*"); o = a.parse_args()
 H = pathlib.Path(__file__).resolve().parent; D = f":{o.display}"; W, Hh = map(int, o.size.split("x")); prof = pathlib.Path(o.profile or pathlib.Path.home() / f".cache/dacians-0ad/profile-{o.display}")
 if pathlib.Path(f"/tmp/.X{o.display}-lock").exists(): sys.exit(f"display {D} is in use; choose another with --display")
 xv = subprocess.Popen(["Xvfb", D, "-screen", "0", o.size + "x24", "+extension", "GLX", "-nolisten", "tcp"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(.7)
-log = open(prof.with_suffix(".out"), "w"); cmd = [str(H / "run-isolated.sh"), "--display", D] + [x for m in o.mod for x in ("--mod", m)] + ["--", "-editor", "-mod=mod"] + ["-mod=" + m for m in o.mods.split(",")]
+log = open(prof.with_suffix(".out"), "w"); cmd = [str(H / "run-isolated.sh"), "--display", D] + [x for m in o.mod for x in ("--mod", m)] + ["--"] + ([] if o.game else ["-editor"]) + ["-mod=mod"] + ["-mod=" + m for m in o.mods.split(",")]
 g = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env={**os.environ, "ZEROAD_PROFILE": str(prof)}, start_new_session=True)
 X = ctypes.CDLL("libX11.so.6"); T = ctypes.CDLL("libXtst.so.6"); X.XOpenDisplay.restype = ctypes.c_void_p; UL = ctypes.c_ulong; d = ctypes.c_void_p(X.XOpenDisplay(D.encode())); X.XDefaultRootWindow.restype = UL; root = UL(X.XDefaultRootWindow(d)); X.XStringToKeysym.restype = UL;
 HND = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p)(lambda *_: 0); X.XSetErrorHandler(HND)

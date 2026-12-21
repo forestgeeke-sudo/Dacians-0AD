@@ -47,6 +47,7 @@ def validate(mod, base=("mod", "public"), schema=None):
                 else: m = pmd.read_pmd(v.read(real))
                 if m is None: err.append(f"{real}: conversion produced nothing"); continue
                 lo, hi = m.bounds(); info.append(f"{real}: {len(m.faces)} triangles, {len(m.pos)} vertices, size {[round(float(b - a), 1) for a, b in zip(lo, hi)]}, attach points {[p.name for p in m.props]}")
+                u = m.uvs[:, 0]; (u.min() < -.01 or u.max() > 1.01) and err.append(f"{real}: UVs run from {u.min():.2f} to {u.max():.2f}; the game clamps model textures, so they smear outside 0..1")
                 if "aoTex" in req and m.uvs.shape[1] < 2: err.append(f"{real}: aoTex needs a second UV set")
                 pts = {p.name for p in m.props}; err += [f"{f}: attach point '{a}' not in mesh" for a, _, _ in r.props if a not in pts and not a.startswith("loaded-")]
         elif f.startswith("art/textures/") and f.endswith(".png"):
