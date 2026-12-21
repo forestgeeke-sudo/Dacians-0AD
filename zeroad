@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Entry point: ./zeroad <command> ... Uses $ZEROAD_PYTHON, then ./.venv, then the shared 0ad-dev environment, then python3.
+R="$(cd "$(dirname "$0")" && pwd)"
+for p in "${ZEROAD_PYTHON:-}" "$R/.venv/bin/python" "$HOME/Projects/0ad-dev/.venv/bin/python" "$(command -v python3)"; do [ -x "$p" ] && break; done
+PYTHONPATH="$R/tools" exec "$p" -m zeroad "$@"

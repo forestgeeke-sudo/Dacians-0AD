@@ -4,3 +4,4 @@
 *.pdf binary
 *.png binary
 *.dae text
+assets/**/*.png filter=lfs diff=lfs merge=lfs -text

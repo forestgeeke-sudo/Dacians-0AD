@@ -1,0 +1,19 @@
+{
+  "size": 2048,
+  "metres_per_u": 6.0,
+  "comment": "Horizontal strips tile in U. Pixel rows are measured from the top of the image. `rows` = sub-strips in the band.",
+  "bands": {
+    "shingle": {"y0": 0,    "y1": 640,  "rows": 8},
+    "stone":   {"y0": 640,  "y1": 1024, "rows": 3},
+    "daub":    {"y0": 1024, "y1": 1408, "rows": 1},
+    "log":     {"y0": 1408, "y1": 1664, "rows": 4},
+    "plank":   {"y0": 1664, "y1": 1856, "rows": 3}
+  },
+  "cells": {
+    "logend_a": [0, 1856, 192, 2048], "logend_b": [192, 1856, 384, 2048],
+    "cloth": [384, 1856, 768, 2048], "shield": [768, 1856, 960, 2048],
+    "wattle": [960, 1856, 1344, 2048], "clayfloor": [1344, 1856, 1536, 2048],
+    "pottery": [1536, 1856, 1728, 2048], "iron": [1728, 1856, 1856, 2048], "dark": [1856, 1856, 1984, 2048],
+    "rope": [1984, 1856, 2048, 2048]
+  }
+}
