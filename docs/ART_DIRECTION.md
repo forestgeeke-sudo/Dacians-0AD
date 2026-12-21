@@ -1,6 +1,6 @@
-# Art direction: Dacian buildings
+# Art direction: Dacian buildings and people
 
-How Dacian buildings should look in this project and why. **Evidence** = the cited source says it. **Interpretation** = our choice, open to change.
+How Dacians and their buildings should look in this project and why. **Evidence** = the cited source says it. **Interpretation** = our choice, open to change.
 
 **Source for every page number:** the bilingual catalogue of the Dacian sites in the Orăștie Mountains, Technical University of Cluj-Napoca. Page numbers are those
 of the online viewer (the printed number is 2 lower):
@@ -79,6 +79,17 @@ The player's colour goes on cloth and shields only, never on stone, plaster or r
 
 The catalogue calls the region's stone architecture **sober, with no excessive decoration** (p. 144, Evidence). Keep ornament small and rare. How temple woodwork was decorated is lost: "impossible at present" to reconstruct (p. 196).
 
+## People
+
+Evidence for each item is in [HISTORICAL_SOURCES.md](HISTORICAL_SOURCES.md#units-and-warfare). Pictures: `docs/images/units/`.
+
+- **Silhouette first.** Belted tunic to mid-thigh, loose trousers gathered at the ankle, bare or capped head. A soldier must read as Dacian from the game camera without any emblem.
+- **Rank grows like status:** bareheaded, then a cloak, then the felt cap. Armour belongs to champions and heroes only.
+- **Natural wool colours** (undyed, brown, grey) for common people; madder red and dark green for the rich. Player colour on cloak, borders and shield face.
+- **Faces:** nine looks in four hair colours. Full and trimmed beards are common, moustaches fewer, clean-shaven young men rare. Head shape and face are chosen together.
+- **Curved blades** are the signature. The edge is on the *inside* of the curve.
+- **Avoid:** bare chests, fur, horned helmets, skulls, war paint, tartan, studded leather, giant weapons. No armour on common soldiers.
+
 ## Avoid
 
 **Generic medieval European, fantasy or exaggerated barbarian aesthetics.** In practice (all Interpretation, by contrast with the evidence above):
@@ -92,21 +103,21 @@ The catalogue calls the region's stone architecture **sober, with no excessive d
 
 ## Our buildings against the evidence
 
-Compared with `assets/dacian_set/buildings.py`, as of commit `5f7c37e`. The builder of the set decides what to change.
+Compared with `assets/dacian_set/buildings.py`.
 
 | Building | Matches | Mismatch |
 |---|---|---|
-| **farmstead** | clay walls on a frame, stone footing | **Strongest mismatch.** Its text says "like the round house on terrace V", but that house had **shingle**, we show **thatch**; it had a **circular porch**, we show a small gabled one at the door. Room is 7.8 m across, not 6 m. Raised granary and hayrick: nothing in these pages |
-| **house_a, house_b** | two rooms, stone base, notched beams, one plastered room, shingle | Roof is hipped with small gables; p. 168 gives rectangular buildings a plain **gable**. The porch is not reported for this house. Rooms 6.4 and 3.9 m long instead of 7 and 5 |
-| **defense_tower** | stone base, brick above, tiles, outside stair, ground-floor door | Base 3.5 m high (evidence 1.8-2 m). Brick shows for 0.9 m, then plaster. Top at 17 m, while the brick stood about 5-6 m. 7.8 m wide, the size of a corner tower, not of a dwelling tower. Its text gives **Blidaru** the same brick and tiles, but only the stone base survived there (p. 226) |
-| **wall_long, medium, short** | two faces, socketed ties, clay and timber above, walkway, battlements | Stone 3 m high though its own text says "about two metres". Walkway at 7.6 m (estimate for the whole wall: 5-6 m). The text says the stone "stood" two metres high; the source says it is **preserved** up to that, and leaves the original open |
-| **wall_tower** | 8 m square, limestone below | Stone 3.5 m high. The timber-and-clay upper part is evidence for the towers *around* Blidaru, not these corner towers. Text: three were 8 m, the fourth 7 m |
+| **farmstead** | round house: clay walls on a frame, circular porch, shingle roof, stone footing | Room 6.5 m across and porch 1.7 m deep instead of 6 m and 2 m. Raised granary, hayrick and yard: nothing in these pages |
+| **house_a, house_b** | two rooms, stone base, notched beams, one plastered room, shingle, plain gable | The small porch is not reported for this house. Rooms 6.4 and 3.9 m long instead of 7 and 5 |
+| **defense_tower** | stone base, brick above, tiles, outside stair, ground-floor door | Base 3.5 m high (evidence 1.8-2 m). Brick shows for 0.9 m, then plaster. Top at 17 m, while the brick stood about 5-6 m. 7.8 m wide, the size of a corner tower, not of a dwelling tower. |
+| **wall_long, medium, short** | two faces, socketed ties, clay and timber above, walkway, battlements | Stone 3 m high, more than the 2 m preserved. Walkway at 7.6 m (estimate for the whole wall: 5-6 m). |
+| **wall_tower** | 8 m square, limestone below | Stone 3.5 m high. The timber-and-clay upper part is evidence for the towers *around* Blidaru, not these corner towers. |
 | **wall_gate** | near towers (p. 225-226), wooden gate, iron discs | Symmetrical twin towers with a gallery, and a 12 m passage (the text admits it). Blidaru's gate forced attackers to turn right (p. 226); a straight gate does not |
 | **civil_centre** | 20 sides, 1.5 m porch, two storeys, clay over timber on stone, two annexes | Sides 1.85 m, about 108 m² (evidence 2 m, over 122 m²). One entrance instead of two. The walled terrace, small tower and granary beside it are ours. The catalogue leaves open whether it was a home or a ceremonial building |
 | **barracks** | "some timber buildings" stood on the Costești plateau (p. 225) | Everything else, stone ground floor and palisade included. Its text says so honestly |
 | **storehouse** | timber on stone, shingle, iron and stone as goods | Open hoist gable and lean-to are ours. Storage evidence is large jars in towers and fortress rooms (p. 226) |
 
-**Suggested order:** farmstead roof and porch, plain gables for at least one house variant, tower and wall proportions, then the wording of the Blidaru texts.
+**Next, if wanted:** tower and wall proportions. Their stone parts are higher than the evidence so that they read from the game camera.
 
 ## Unresolved questions
 

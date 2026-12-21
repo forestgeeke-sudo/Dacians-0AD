@@ -1,24 +1,28 @@
 # Project status
 
-Updated 2026-12-21. Branch `phase-1-infrastructure`. **Phase 1 is complete**, with the limits below.
+Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waiting for the owner's first playtest.** Phase 1 is complete (`reports/0AD_Phase_1_Technical_Report.md`).
 
-| # | Experiment | Result |
-|---|---|---|
-| 1 | Import game assets | **Pass** (static). Animated: **partial** |
-| 2 | Original Dacian building | **Pass** |
-| 3 | Automated conversion | **Pass** (buildings) |
-| 4 | Native integration | **Pass** in Atlas; building it in a live match is untested by design |
-| 5 | Map import | **Pass** |
-| 6 | Map export | **Pass** |
-| 7 | Asset library | **Pass** as a prototype |
+| Phase 2 objective | State |
+|---|---|
+| Selectable civilization `dac` | **Done.** Seen in the civilization list, overview and structure tree of the real game |
+| Art direction and research | **Done** for buildings and people. No specialist review |
+| Core buildings | **Done:** 13 original models (centre, 2 houses, storehouse, farmstead, barracks, tower, walls, gate) |
+| Original infantry | **Done, and more:** 4 citizen foot soldiers in 3 ranks, falx warrior, noble guard, draco bearer, 2 riders, Roxolani lancer, villagers, priest, 3 heroes |
+| Bonuses and balance | **Done on paper** (`docs/BALANCE.md`). Unproven in play |
+| Atlas demonstration map | **Done:** `dacians_showcase` |
+| Graphics-card rendering | **Done** without touching drivers (`docs/GPU_RENDERING.md`) |
+| Licences | **Applied.** Two questions open, see below |
+| Match test | **Not done, by design.** Only the owner may play: `docs/PLAYTEST.md` |
 
-## Works now
-Everything in the README's "Use" section. 11 automated tests pass, also from a fresh clone.
+## Checks
+`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 37 pass. Every original building and unit was looked at in Atlas on the graphics card.
 
-## Open
-- `structures/dac/house` uses civ `gaul` as a placeholder. A real `dac` civ needs `simulation/data/civs/dac.json` and more.
-- Nobody has built the house in a match. AI agents must not start matches; the owner has to try it.
-- No damage or construction-stage models for the house.
-- Atlas was checked with software rendering, not on the graphics card.
-- The repository has no licence for its own code and art yet. The owner must choose (see `docs/LICENSING.md`).
-- `kush-extreme` and `dacians_dev` are the only mods the catalog was run with.
+## Still borrowed
+21 templates use Gallic models or numbers: forge, temple, market, fortress, arsenal, stable, dock, corral, outposts, wonder, ships, ram, trader ([list](docs/STANDINS.md)).
+The bolt shooter shows a Greek crew. Heads, horses, spears, bows, animations, sounds and music are the game's own, used by reference.
+
+## Open, for the owner
+1. Play the first match and report.
+2. Licence of documentation text and maps (`LICENSE.md`, "To confirm"). Suggested: GPL-2.0-or-later.
+3. Older commits contain Blender files with the computer's account name in them, and commits show the author address; one commit (`206818f`) has menu pictures with the account name as player name. Current files are clean. Removing it from history would need a forced rewrite of the published branches.
+4. Ask the 0 A.D. team about AI-assisted work before offering anything to them.

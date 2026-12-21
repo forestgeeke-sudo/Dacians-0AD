@@ -48,7 +48,7 @@ def validate(mod, base=("mod", "public"), schema=None):
     mod = pathlib.Path(mod).resolve(); v = VFS([*base, str(mod)]); A, T = Actors(v), Templates(v); err, warn, info = [], [], []; stat, seen = None, {}                    # stat: filled when first needed; seen: one engine conversion per mesh
     files = [p.relative_to(mod).as_posix() for p in mod.rglob("*") if p.is_file()]
     for f in files:
-        if f != f.lower(): warn.append(f"{f}: upper case in a path (breaks on case-sensitive systems)")
+        if f.startswith(("art/", "simulation/", "maps/", "gui/", "audio/")) and f != f.lower(): warn.append(f"{f}: upper case in a path (breaks on case-sensitive systems)")
         if f.endswith(".xml"):
             try: etree.fromstring((mod / f).read_bytes(), etree.XMLParser(huge_tree=True))
             except etree.XMLSyntaxError as x: err.append(f"{f}: {x}")

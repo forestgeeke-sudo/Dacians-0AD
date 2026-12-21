@@ -143,5 +143,5 @@ def test_export_of_a_skinned_mod_unit(dac_vfs):
 
 
 def test_mod_carries_its_licences():
-    ROOT = pathlib.Path(__file__).resolve().parents[1]; m = ROOT / "mods/dacians"
-    for f in ["LICENSE.md", "CREDITS.md", *(f"LICENSES/{p.name}" for p in (ROOT / "LICENSES").iterdir())]: assert (m / f).read_bytes() == (ROOT / f).read_bytes(), f"{f}: run examples/build_dacian_set.sh"
+    m = R / "mods/dacians"
+    for f in ["LICENSE.md", "CREDITS.md", *(f"LICENSES/{p.name}" for p in (R / "LICENSES").iterdir())]: assert (m / f).read_bytes() == (R / f).read_bytes(), f"{f}: run examples/build_dacian_set.sh"

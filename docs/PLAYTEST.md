@@ -3,7 +3,7 @@
 For a person with 0 A.D. **0.28.0** from Flatpak on Linux.
 
 > **Nobody has played this yet.** No match has been run, by people or by AI. The files pass our checks and the buildings and soldiers show correctly in the scenario editor, but
-> whether the civilization *plays* properly is unverified. That is what you are testing. Many units still borrow another civilization's look and statistics ([list](STANDINS.md)).
+> whether the civilization *plays* properly is unverified. That is what you are testing. Units, heroes and the main buildings are our own. Forge, temple, market, fortress and some other buildings, ships and the ram still borrow a Gallic look ([list](STANDINS.md)); the bolt shooter borrows a Greek one.
 
 ## 1. Install
 
@@ -27,7 +27,7 @@ If it is missing or greyed out, check that `mod.json` is directly inside `mods/d
 
 ## 3. Look before you play (5 minutes)
 
-- **Learn to Play > Structure Tree**, choose *Dacians*: do all buildings and units have a picture and a name?
+- **Learn to Play > Structure Tree**, choose *Dacians*: do all buildings and units have a picture and a name? (An AI agent opened this page, the overview and the civilization list; no match was started.)
 - **Scenario Editor > File > Open > `dacians_showcase`**: every original building and soldier on one map.
 
 ## 4. First match (20-30 minutes)
@@ -57,13 +57,16 @@ A second match as another civilization against a Dacian bot shows whether the co
 - [ ] Towers shoot, and soldiers can enter and leave
 
 **Soldiers**
-- [ ] Swordsman, spearman, javelin thrower and slinger walk, fight, gather, build and die naturally
+- [ ] Swordsman, spearman, javelin thrower, bowman and both riders walk, fight, gather, build and die naturally
 - [ ] Weapons and shields stay in the hands; cloak and tunic do not tear
-- [ ] Common, advanced and elite ranks are easy to tell apart
+- [ ] Common, advanced and elite ranks are easy to tell apart (nothing, cloak, cloak and cap)
+- [ ] Falx warrior: swings the two-handed blade properly, is deadly in melee and falls quickly to arrows
+- [ ] Noble guard, draco bearer, Roxolani lancer and the three heroes can be trained (barracks, fortress, stable)
+- [ ] The technologies Curved Iron (forge), The Deathless (temple) and Foreign Engineers (arsenal) can be researched and do what they say
 
 **Feel**
 - [ ] At normal distance you can tell the buildings apart, and Dacians from Gauls
-- [ ] Nothing seems far too strong, weak, cheap or slow (only an impression at this stage)
+- [ ] Nothing seems far too strong, weak, cheap or slow (the four questions at the end of [BALANCE.md](BALANCE.md) are the ones that matter)
 - [ ] The game stays smooth with many Dacian buildings on screen
 
 ## 6. Report

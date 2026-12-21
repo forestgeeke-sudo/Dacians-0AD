@@ -1,18 +1,14 @@
 # Roadmap
 
-**Phase 1: pipelines. Done.** See `reports/`.
+**Phase 1: pipelines. Done.**
 
-**Phase 2: first playable Dacian slice**
-1. `dac` civilization file, reusing Gaul units at first, so the civ can be selected.
-2. Building set from the shared texture sheet: civic centre, storehouse, farmstead, barracks, tower, *murus Dacicus* walls.
-3. Damage and construction stages; texture variants through actor groups.
-4. The owner plays a test match and reports.
-5. Unit test case: one Dacian soldier made from existing skeletons and new clothing/weapon props.
+**Phase 2: first playable Dacians. Built; needs the owner's playtest.** See `reports/0AD_Phase_2_Technical_Report.md`.
 
-**Phase 3: Asset Studio** (interface over `convert`, `validate`, `catalog`)
-Live preview, footprint editing, attachment-point picking, budgets per building class, batch jobs.
+**Phase 3, in this order**
+1. Fix what the playtest finds. Tune numbers only from play, starting with the four questions in `docs/BALANCE.md`.
+2. Replace the visible stand-ins: temple and wonder (the sanctuaries of Sarmizegetusa are well documented), fortress, forge, stable, market, arsenal. Then bolt-shooter crew, trader, ram, ships.
+3. More construction and damage stages of our own.
+4. Asset Studio: an interface over `convert`, `batch`, `skin`, `validate`. What it should automate first is in the report, section 9.
+5. World Studio: an interface over `map-*`; a Carpathian map with terraces and conifer slopes.
 
-**Phase 4: World Studio** (interface over `map-*`)
-Terrain blending preview, entity palette from the catalog, map resize, garrison/turret/trigger editing, script export.
-
-**Later:** more civilizations, publishing on mod.io, continuous integration for the tests that do not need the game.
+**Later:** specialist review of the history, sound and music, publishing on mod.io, continuous integration for tests that do not need the game.

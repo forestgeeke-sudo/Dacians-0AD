@@ -23,7 +23,7 @@ Romanian: the English says an upper door group "two upstairs", the Romanian "one
 on a stone slab in the middle of it; limestone threshold on the south-west; an oval hearth in each room. Model: `house_a`, `house_b`.
 
 **Round house, terrace V (p. 170).** Room 6 m across with a circular porch about 2 m wide; posts 1 m apart, wattle and clay walls; shingle roof; entrance from the south over
-limestone blocks; it held a medical kit. Model: `farmstead`, loosely.
+limestone blocks; it held a medical kit. Model: the round house of `farmstead`.
 
 **Polygonal building, terrace II (p. 170-171, 179-181).** Twenty sides of 2 m, porch 1.5 m wide, very possibly two storeys, two entrances. It held the vessel stamped DECEBALVS PER SCORILO.
 A large home or a ceremonial building; the catalogue leans to the second. Model: hall of `civil_centre`.
@@ -53,7 +53,34 @@ Painted pottery, iron discs and a few carved stones carry the known motifs; the 
 
 ## Units and warfare
 
-*To be written with the unit work.*
+**Texts read** (public-domain translations): Cassius Dio 67-68 ([Gutenberg 10890](https://www.gutenberg.org/ebooks/10890)), Strabo 7.3 ([44884](https://www.gutenberg.org/ebooks/44884)),
+Jordanes, *Getica* ([14809](https://www.gutenberg.org/ebooks/14809)), Herodotus 4 ([2707](https://www.gutenberg.org/ebooks/2707)), Ammianus 16 ([28587](https://www.gutenberg.org/ebooks/28587)).
+Finds: catalogue p. 131-136. Orientation only, not checked against the relief itself: [Dacian warfare](https://en.wikipedia.org/wiki/Dacian_warfare), [falx](https://en.wikipedia.org/wiki/Falx) and
+[draco](https://en.wikipedia.org/wiki/Dacian_draco) on Wikipedia, and the [National Geographic guide to Trajan's Column](https://www.nationalgeographic.com/trajan-column/index.html).
+
+| Element in the mod | Evidence | What is our interpretation |
+|---|---|---|
+| Two ranks of men: long-haired commoners, capped nobles | Dio 68.9 contrasts "the long-haired men" with "the cap-wearers", the chief men; Jordanes: kings and priests came from the *pilleati* | felt cap as the mark of the elite rank and of champions |
+| Tunic, gathered trousers, cloak, beards | Trajan's Column | colours, zigzag borders, how common each beard is |
+| Sica, short curved sword | finds; a status object; Decebalus kills himself with a curved blade on the Column (p. 131-135) | carried by common swordsmen; lengths |
+| Falx, larger curved blade | single-edged; few finds, mostly from the Orastie Mountains; Fronto on its wounds; Roman helmets were reinforced (p. 131-135) | a two-handed haft (after the Adamclisi monument; the Column shows smaller ones); that its bearers form a champion unit |
+| Oval shield | the main protection; only iron fittings survive (p. 131-135); shape from the Column | painted patterns |
+| Almost no armour on common men | the Column shows Dacians without helmet or mail; finds of both are rare and Roman | |
+| Scale armour on nobles and champions | armour scales were found at Sarmizegetusa (p. 136) | that a guard of nobles wore it |
+| Helmet with curled crown | only among the captured arms carved on the Column's base | use by champions |
+| Bow | double-curved on the Column; arrowheads of iron, bronze and bone | |
+| Draco standard | wolf-headed on the Column. Ammianus describes *later Roman* dragon standards that hissed in the wind | its effect on courage |
+| Few horsemen, armoured Roxolani lancers | allies fought beside the Dacians (Dio 68.8, 68.11); the Column shows armoured Sarmatian riders | their place in the stable |
+| Bolt shooters from foreign engineers | Dio 67.7: Domitian sent craftsmen "peaceful and warlike"; 68.9: captured engines and engine makers to be surrendered; ballista bolts and a bronze part of a machine (p. 134) | the bolts seem Roman; Dacian use is possible, not proven |
+| Belief in immortality | Herodotus 4.94-95 on the Getae and Salmoxis; Strabo 7.3.5 on the holy mountain Cogaeonum | the health bonus |
+| Burebista, Deceneus, Decebalus | Strabo 7.3.11: training, sobriety and obedience under Burebista, with Deceneus as adviser; Dio 67.6 on Decebalus' skill in ambush and in using a victory | the size of every bonus |
+
+**Left out:** slingers, elephants, women in arms: no evidence found.
+
+**Names.** *Comatus, Pileatus, Sica, Falx, Draco, Roxolani* are Latin or Greek words from literature. Few Dacian words are known; none of these names claims to be one.
+
+**Open questions:** how long the falx was (Column and Adamclisi differ); whether falx bearers were a separate body; real colours of cloth, shields and draco; details of women's
+dress; how priests dressed. J. C. N. Coulston's work on the Column would help and could not be reached.
 
 ## Further reading
 

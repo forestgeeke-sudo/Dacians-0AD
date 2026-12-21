@@ -11,16 +11,30 @@ Blender and Python (README, "Install"). Execution mode: solo (chosen 2026-12-21)
 - "Valid files" is not proof. Look at a render or an Atlas screenshot before calling an asset done.
 
 ## Next step
-Phase 2, item 1 in `ROADMAP.md`. Add `simulation/data/civs/dac.json` to `mods/dacians_dev`, switch the house to `--civ dac`, and drop
-`--buildable-by`: builders list `structures/{civ}/house`, so units of civ `dac` find it on their own.
+The owner plays the first match (`docs/PLAYTEST.md`). Until there are results, continue with item 2 of Phase 3 in `ROADMAP.md`: the temple.
+
+## Where things are made
+Never edit generated files in `mods/dacians` by hand; the next build overwrites them.
+
+| To change | Edit | Then run |
+|---|---|---|
+| A building's shape | `assets/dacian_set/buildings.py` | `examples/build_dacian_set.sh` |
+| A building's text, size or numbers | `assets/dacian_set/set.json` | the same, with `--convert-only` |
+| Bodies, weapons, caps | `assets/dacian_infantry/build.py` | the same script |
+| Who wears what, faces, beards | `assets/dacian_infantry/build_actors.py` | the same, with `--convert-only` |
+| Borrowed templates | `assets/dacian_civ/standins.json` | `zeroad scaffold-civ` (line at the top of `docs/STANDINS.md`) |
+| Unit numbers, heroes, bonuses, technologies | the files in `mods/dacians/simulation/` **directly** (hand-written, except those marked "TEMPORARY stand-in" and the buildings) | `zeroad validate`, `zeroad balance` |
+| Showcase map | `assets/dacian_civ/build_demo_map.py` | that script |
+
+Details: `docs/PRODUCTION.md`.
 
 ## Checking something in Atlas
 ```bash
-python tools/engine/make_overlay.py mods/dacians_dev/maps/scenarios/miletus_external_edit /tmp/view 163 219   # map, output, x, z
-python tools/engine/atlas_session.py --display 101 --mods public,dacians_dev,view \
-  --mod dacians_dev=mods/dacians_dev --mod view=/tmp/view zoom:4 shot:out.png
+python tools/engine/make_overlay.py mods/dacians/maps/scenarios/dacians_showcase /tmp/view 256 200      # map, output, x, z
+ZEROAD_GPU=1 python tools/engine/atlas_session.py --display 101 --mods public,dacians,view \
+  --mod dacians=$PWD/mods/dacians --mod view=/tmp/view zoom:4 shot:out.png
 ```
-Atlas has no "open this map" option, so the overlay replaces its start-up map. It works on a copy.
+Atlas has no "open this map" option, so the overlay replaces its start-up map. It works on a copy. `--game` instead of Atlas opens the main menu (menus only, never start a match).
 
 ## Traps already hit
 | Trap | What to do |
@@ -33,6 +47,11 @@ Atlas has no "open this map" option, so the overlay replaces its start-up map. I
 | Building fronts face -Y in Blender; the engine adds 180 degrees to entity rotation | Handled in `map_import.py` and `map_export.py` |
 | Atlas ignores the map's `<Camera>` | Set player `StartingCamera` (the overlay does) |
 | Atlas survives its wrapper process and may ignore SIGTERM after its display is gone | `atlas_session.py` stops it by profile path before closing the display |
+| A bonus that names a class no unit has does nothing and gives no message | `validate` now checks classes, statistics, icons and technologies |
+| Blender shows faces from both sides, the game does not: shields looked right in Blender and showed their back in the game | `inside_out` in `build.py` and `tests/test_people_models.py` |
+| A variant without `frequency` is only chosen by name; if every variant of a group has one, any animation can become the resting pose | give a frequency to the default only |
+| Several Flatpak starts at once sometimes fail ("invalid merge-dirs") | `engine.py` retries |
+| Blender writes the home folder into `.blend` files | build with `examples/build_dacian_set.sh` |
 | Tile priorities are signed 32-bit in PMP but 16-bit in scripts | `map-to-js` re-ranks them |
 
 ## On the Nitro computer

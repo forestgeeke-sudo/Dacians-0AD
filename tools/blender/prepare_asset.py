@@ -196,6 +196,14 @@ if o.dae45:
 # --- interface icon
 if o.icon:
     lo, hi = bounds(me); g = bpy.data.objects.new("s", bpy.data.lights.new("s", "SUN")); g.data.energy = 3.5; g.data.color = (1, .95, .86); g.rotation_euler = (math.radians(48), 0, math.radians(-20)); S.collection.objects.link(g)
+    for mt in me.materials:                                              # player-colour cloth has no colour of its own: show it in madder red
+        nt = mt and mt.node_tree; bs = nt and next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None); lk = bs and bs.inputs["Base Color"].links
+        if not lk or lk[0].from_node.type != "TEX_IMAGE": continue
+        t = lk[0].from_node; t.image.alpha_mode = "CHANNEL_PACKED"; mx = nt.nodes.new("ShaderNodeMixRGB"); mx.inputs[2].default_value = (.30, .035, .02, 1); inv = nt.nodes.new("ShaderNodeInvert")
+        mul = nt.nodes.new("ShaderNodeMixRGB"); mul.blend_type = "MULTIPLY"; mul.inputs[0].default_value = 1; mul.inputs[2].default_value = (.30, .035, .02, 1); nt.links.new(t.outputs["Color"], mul.inputs[1]); nt.links.new(t.outputs["Color"], mx.inputs[1])
+        nt.links.new(mul.outputs[0], mx.inputs[2]); nt.links.new(t.outputs["Alpha"], inv.inputs["Color"]); nt.links.new(inv.outputs[0], mx.inputs[0]); nt.links.new(mx.outputs[0], bs.inputs["Base Color"])
+        for l in list(bs.inputs["Alpha"].links): nt.links.remove(l)
+        bs.inputs["Alpha"].default_value = 1
     bpy.ops.mesh.primitive_plane_add(size=400); bpy.context.object.is_holdout = True                 # hides buried foundations
     w.use_nodes = True; bg = next((n for n in w.node_tree.nodes if n.type == "BACKGROUND"), None)
     if bg: bg.inputs[0].default_value = (.55, .62, .72, 1); bg.inputs[1].default_value = .8
