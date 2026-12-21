@@ -20,9 +20,9 @@ Games, which must be credited.
 | `zeroad`, `tools/`, `tests/`, `examples/` | GPL-2.0-or-later | original |
 | `assets/**/*.py`, `assets/**/*.json` | GPL-2.0-or-later | original |
 | `assets/dacian_house/{model,textures}/`, `assets/dacian_set/{models,textures}/`, `assets/dacian_infantry/{models,textures}/` | CC BY-SA 3.0 | original |
-| `assets/dacian_infantry/rig/` | CC BY-SA 3.0 | **WFG**, unmodified copy |
+| `assets/dacian_infantry/rig/` | CC BY-SA 3.0 | **WFG**, unmodified copies |
 | `mods/dacians/art/` | CC BY-SA 3.0 | original, except the next three rows |
-| `mods/dacians/art/meshes/skeletal/dac/dac_body*.dae` | CC BY-SA 3.0 | original mesh bound to a **WFG** skeleton |
+| bodies in `mods/dacians/art/meshes/skeletal/dac/` (`dac_body*`, `dac_robe*`, `dac_dress*`) | CC BY-SA 3.0 | original mesh bound to a **WFG** skeleton |
 | `mods/dacians/art/textures/ui/session/portraits/units/` | CC BY-SA 3.0 | pictures of original bodies with **WFG** heads and weapons |
 | `mods/dacians/art/actors/props/units/heads/dac_head.xml` | CC BY-SA 3.0 | original file that combines **WFG** heads by reference |
 | `mods/dacians/simulation/` | GPL-2.0-or-later | original buildings and swordsman; stand-ins and `data/civs/dac.json` are adapted from **WFG** |

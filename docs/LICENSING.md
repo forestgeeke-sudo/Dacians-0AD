@@ -16,7 +16,7 @@ what is original, what is not, and what is uncertain.
   building and swordsman templates; the showcase map. Textures are computed by scripts in this repository, with no photographs or third-party images.
 - **Derived from 0 A.D.:** the skinned bodies (its skeleton), unit portraits (its heads and weapons), stand-in templates, `dac.json`, the edited Miletus maps,
   the catalog sample, and pictures that show the game.
-- **Third-party, unmodified:** one file, the rig. It is byte for byte the shipped `m_armor_pants_tunic_long.dae`, so it holds Wildfire Games' mesh too.
+- **Third-party, unmodified:** the files in `assets/dacian_infantry/rig/`. They are byte for byte the shipped ones, so they hold Wildfire Games' meshes too.
 - **Referenced only:** heads, weapons, animations, sounds and the models behind the stand-ins. They stay in the installed game.
 
 ## What is uncertain

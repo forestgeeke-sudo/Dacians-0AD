@@ -12,8 +12,8 @@ This project is not made, checked or endorsed by Wildfire Games.
 
 | Here | From 0 A.D. | Changes |
 |---|---|---|
-| `assets/dacian_infantry/rig/m_armor_pants_tunic_long.dae` | `art/meshes/skeletal/new/m_armor_pants_tunic_long.dae` | none; the complete file, with skeleton, skin weights and the original mesh |
-| `mods/dacians/art/meshes/skeletal/dac/dac_body.dae`, `dac_body_cloak.dae` | skeleton, bind pose and attachment points of that file | its mesh, weights and materials replaced by ours |
+| every file in `assets/dacian_infantry/rig/`, such as `m_armor_pants_tunic_long.dae` | the file of the same name in `art/meshes/skeletal/new/` | none; complete files, with skeleton, skin weights and the original mesh |
+| every body in `mods/dacians/art/meshes/skeletal/dac/` (`dac_body*`, `dac_robe*`, `dac_dress*`) | skeleton, bind pose and attachment points of those files | mesh, weights and materials replaced by ours |
 | `mods/dacians/art/textures/ui/session/portraits/units/dac/` | heads, hair and weapons visible in the pictures | rendered with our bodies |
 | `mods/dacians/simulation/data/civs/dac.json` | `simulation/data/civs/gaul.json` | civilization, templates and names replaced; music list kept |
 | `mods/dacians/simulation/templates/`: every file marked "TEMPORARY stand-in" ([list](docs/STANDINS.md)) | the Gaul template of the same name | generated child template with changed references and names |
@@ -23,11 +23,12 @@ This project is not made, checked or endorsed by Wildfire Games.
 
 ### Used by reference, not copied
 
-`mods/dacians` needs the installed game and points to these files in it:
+`mods/dacians` needs the installed game and points to these files in it (listed from its actors and templates on 2026-12-21, unit branch `742f11e` included):
 
-- **Heads:** `props/new/head_beard_longhair`, `head_beard_large`, `head_beard_small`, with textures `props/head/celt_a`, `celt_b`, `celt_c`
-- **Weapons:** `props/units/weapons/spear`, `jav_loaded`, `jav_ammo`
-- **Animations and behaviour:** the variants `biped/base_*`, `carry_*`, `approach_*`, `gather_*`, `attack_*`, `build*`, `death_infantry`
+- **Heads:** `props/new/head_beard_longhair`, `head_beard_large`, `head_beard_small`, `head_boudicca`, `dudette_head_a`, with textures `props/head/celt_*`
+- **Weapons and gear:** `props/units/weapons/` `spear`, `spear_lance_cavalry`, `jav_loaded`, `jav_ammo`, `csword`, `bow_recurve`, `arrow_back`; `quiver_back`, `staff`, helmet `hele_scythian_b`
+- **Horses:** mesh `skeletal/horse_celtic`, with armour, blankets and reins from `props/horse/cav_*`
+- **Animations and behaviour:** the variants `biped/base_*`, `carry_*`, `approach_*`, `gather_*`, `attack_*`, `build*`, `female_*`, `death_infantry` and the like
 - **Building parts:** foundations `structures/fndn_*`, rubble `rubble/rubble_stone_*`, `scaf_9x3_wall`, destruction variants, `garrison_flag_celt`, smoke and
   dust particles, the rally-flag base
 - **Materials and neutral textures:** `player_trans_*`, `objectcolor_*`, `basic_trans_*`, `default_norm`, `null_black`
