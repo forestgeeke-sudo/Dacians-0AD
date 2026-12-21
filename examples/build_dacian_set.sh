@@ -9,14 +9,16 @@ set -euo pipefail; cd "$(dirname "$0")/.."
 S=assets/dacian_set; I=assets/dacian_infantry; LOGS="${LOGS:-$HOME/.cache/dacians-0ad/build-logs}"; mkdir -p "$LOGS"
 PY="${ZEROAD_PYTHON:-}"; for p in "$PY" .venv/bin/python "$HOME/Projects/0ad-dev/.venv/bin/python" python3; do command -v "$p" >/dev/null 2>&1 && PY="$p" && break; done
 BL="${BLENDER:-$(PYTHONPATH=tools "$PY" -c 'from zeroad.convert import find_blender as f; print(f())')}"
-mkdir -p "$HOME/.cache/dacians-0ad"; exec 9>"$HOME/.cache/dacians-0ad/build.lock"; flock -n 9 || { echo "waiting for another build to finish"; flock 9; }      # `zeroad batch` always uses the same work folder
+mkdir -p "$HOME/.cache/dacians-0ad"; exec 9>"$HOME/.cache/dacians-0ad/build.lock"; flock -n 9 || { echo "waiting for another build to finish"; flock 9; }      # one build at a time on this computer
 PIDS=(); NAMES=()
 start() { local n="$1"; shift; echo "  $n"; "$@" >"$LOGS/$n.log" 2>&1 9>&- & PIDS+=($!); NAMES+=("$n"); }
 finish() {                                          # wait for every started step; stop with the log of the first that failed
   local bad=0 i; for i in "${!PIDS[@]}"; do wait "${PIDS[$i]}" || { echo "FAILED: ${NAMES[$i]}" >&2; tail -n 20 "$LOGS/${NAMES[$i]}.log" >&2; bad=1; }; done
   PIDS=(); NAMES=(); [ $bad = 0 ] || exit 1; }
 # Blender reports success even when a script inside it fails, unless told otherwise
-blend() { "$BL" -b --factory-startup --python-exit-code 1 -P "$@"; }
+# and it writes the home folder into every .blend, so it gets a neutral one
+BH="$(mktemp -d /var/tmp/dacians-home.XXXX)"; trap 'rm -rf "$BH"' EXIT
+blend() { HOME="$BH" "$BL" -b --factory-startup --python-exit-code 1 -P "$@"; }
 
 if [ "${1:-}" != --convert-only ]; then
   echo "Textures"; start building-textures "$PY" $S/build_textures.py; start infantry-textures "$PY" $I/build_textures.py; finish
@@ -34,4 +36,5 @@ skins m_armor_pants_tunic_long dac_body dac_body_cloak dac_robe
 skins f_dress dac_dress
 start infantry-actors "$PY" $I/build_actors.py; finish
 cp $I/textures/*.png mods/dacians/art/textures/skins/skeletal/dac/          # all colour variants; batch copies only the first sheet
+mkdir -p mods/dacians/LICENSES; cp LICENSE.md CREDITS.md mods/dacians/; cp LICENSES/* mods/dacians/LICENSES/      # the mod must carry them when it is given out alone
 echo "Check"; ./zeroad validate mods/dacians | grep -v '^INFO'

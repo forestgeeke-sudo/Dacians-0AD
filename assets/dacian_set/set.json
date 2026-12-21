@@ -26,7 +26,14 @@
      "smoke",
      "particle/smoke_small_light.xml"
     ]
-   ]
+   ],
+   "extra": {
+    "Researcher": {
+     "Technologies": [
+      "-unlock_civilians_house_kush"
+     ]
+    }
+   }
   },
   {
    "name": "civil_centre",
@@ -73,7 +80,7 @@
    ],
    "template": "structures/dac/farmstead",
    "parent": "template_structure_economic_farmstead",
-   "history": "Round clay-walled house with a porch, like the round house on terrace V of Sarmizegetusa Regia, with a raised granary and a wattle yard.",
+   "history": "Round clay-walled house with a circular porch and a shingle roof, after the round house on terrace V of Sarmizegetusa Regia. The raised granary and the wattle yard are an interpretation.",
    "props": [
     [
      "smoke",
@@ -115,7 +122,7 @@
    "template": "structures/dac/defense_tower",
    "parent": "template_structure_defensive_tower_stone",
    "generic_name": "Tower House",
-   "history": "Dwelling towers with thick limestone bases, walls of lightly fired brick and tiled roofs guarded Costesti-Cetatuie and Blidaru. An outside stair led to the upper door.",
+   "history": "The dwelling towers of Costesti-Cetatuie had thick limestone bases, walls of lightly fired brick and tiled roofs; an outside stair led to the upper door. At Blidaru only the stone bases survived.",
    "defensive": true,
    "garrison_flag": "props/special/common/garrison_flag_celt.xml",
    "height": 15
@@ -138,7 +145,7 @@
    "template": "structures/dac/wall_long",
    "parent": "template_structure_defensive_wall_long",
    "generic_name": "Murus Dacicus",
-   "history": "Two faces of dressed limestone, tied by oak beams set in swallow-tail sockets, with a fill of earth and rubble. The stone stood about two metres high; clay and timber continued above it.",
+   "history": "Two faces of dressed limestone, tied by timber beams set in swallow-tail sockets, with a fill of earth and rubble. The stone is preserved to about two metres; whether clay and timber or more stone stood above it is debated.",
    "no_center": true,
    "auto_stages": false,
    "obstruction": [
@@ -178,7 +185,7 @@
    "template": "structures/dac/wall_medium",
    "parent": "template_structure_defensive_wall_medium",
    "generic_name": "Murus Dacicus",
-   "history": "Two faces of dressed limestone, tied by oak beams set in swallow-tail sockets, with a fill of earth and rubble. The stone stood about two metres high; clay and timber continued above it.",
+   "history": "Two faces of dressed limestone, tied by timber beams set in swallow-tail sockets, with a fill of earth and rubble. The stone is preserved to about two metres; whether clay and timber or more stone stood above it is debated.",
    "no_center": true,
    "auto_stages": false,
    "obstruction": [
@@ -213,7 +220,7 @@
    "template": "structures/dac/wall_short",
    "parent": "template_structure_defensive_wall_short",
    "generic_name": "Murus Dacicus",
-   "history": "Two faces of dressed limestone, tied by oak beams set in swallow-tail sockets, with a fill of earth and rubble. The stone stood about two metres high; clay and timber continued above it.",
+   "history": "Two faces of dressed limestone, tied by timber beams set in swallow-tail sockets, with a fill of earth and rubble. The stone is preserved to about two metres; whether clay and timber or more stone stood above it is debated.",
    "no_center": true,
    "auto_stages": false,
    "obstruction": [
@@ -235,7 +242,7 @@
    "template": "structures/dac/wall_tower",
    "parent": "template_structure_defensive_wall_tower",
    "generic_name": "Curtain Tower",
-   "history": "The corner towers of Blidaru were eight metres square, with limestone walls two metres thick.",
+   "history": "Three of the four corner towers of Blidaru were eight metres square, the fourth seven, with limestone walls about two metres thick.",
    "defensive": true,
    "garrison_flag": "props/special/common/garrison_flag_celt.xml",
    "no_center": true,

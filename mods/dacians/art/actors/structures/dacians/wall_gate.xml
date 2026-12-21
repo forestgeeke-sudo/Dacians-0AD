@@ -48,9 +48,9 @@
     <variant frequency="1" name="alive"/>
     <variant file="structures/destruction_medium.xml">
       <props>
+        <prop attachpoint="leaf_l_closed"/>
         <prop attachpoint="leaf_l_open"/>
         <prop attachpoint="leaf_r_closed"/>
-        <prop attachpoint="leaf_l_closed"/>
         <prop attachpoint="leaf_r_open"/>
       </props>
     </variant>

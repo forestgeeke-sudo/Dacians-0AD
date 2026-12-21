@@ -6,6 +6,8 @@ blender -b --factory-startup -P buildings.py -- [names...]      writes models/<n
 import sys, math, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from kit import Kit, V, UP, DEEP, N, HERE
+sys.path.insert(0, str(HERE.parents[1] / "tools/blender"))
+from neutral_path import neutral
 rect = lambda x0, x1, y0, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
@@ -21,13 +23,9 @@ def house(K, mirror=1, tall=0.0, cloth=(0, 1), plaster="right"):
     K.daubwall((XP, Y0 - .1), (X1 + .1, Y0 - .1), ZF, ZW, (0, -1), posts=1); K.daubwall((X1 + .1, Y0 - .1), (X1 + .1, Y1 + .1), ZF, ZW, (1, 0)); K.daubwall((X1 + .1, Y1 + .1), (XP, Y1 + .1), ZF, ZW, (0, 1), posts=1)
     q = V((X1 + .13, .1, 1.15)); K.cquad([q + V((0, a, b)) for a, b in ((-.75, -.35), (.7, -.35), (.55, .55), (-.4, .6))], "wattle", (0, 0, .5, .6), out=(1, 0, 0))      # fallen plaster shows the nailed wattle
     K.window((3.2, Y0 - .12, 2.45), .95, .9, shutter=1); K.door((DX, Y0 - .05, ZF), 1.3, 2.3)
-    EX, EY0, EY1, EZ, RZ = 5.9, -3.3, 4.3, 3.78, 8.3 + tall; HG = .78; zg = EZ + (RZ - EZ) * HG; hx = 2.95; y0g, y1g, ry = EY0 + (.5 - EY0) * HG, EY1 + (.5 - EY1) * HG, .5; ov = .32
-    for s, ey, gy in ((-1, EY0, y0g), (1, EY1, y1g)):
-        K.slope((-EX, ey, EZ), (EX, ey, EZ), (-hx, gy, zg), (hx, gy, zg), "shingle", None, 2.4, sag=.14); K.slope((-hx - ov, gy, zg), (hx + ov, gy, zg), (-hx - ov, ry, RZ), (hx + ov, ry, RZ), "shingle", 1, 2.2, sag=.14)
-    for s in (-1, 1):
-        K.slope((s * EX, EY0, EZ), (s * EX, EY1, EZ), (s * hx, y0g, zg), (s * hx, y1g, zg), "shingle", None, 2.6); a, b, c = (s * (hx + .02), y0g, zg), (s * (hx + .02), y1g, zg), (s * (hx + .02), ry, RZ - .06); K.cquad([a, b, c, c], "dark", out=(s, 0, 0)); K.beam((s * (hx + .1), y0g * .55 + ry * .45, zg + .45), (s * (hx + .1), y1g * .55 + ry * .45, zg + .45), .05, .16, caps=False)
-        for gy, ey in ((y0g, EY0), (y1g, EY1)): K.ridgecap((s * EX, ey, EZ + .1), (s * hx, gy, zg + .1)); K.beam((s * (hx + ov), gy + (gy - ry) * .15, zg - .15), (s * (hx + ov), ry, RZ + .14), .07, .24, r=1, caps=False)
-    n = 11; w = (2 * hx + 2 * ov) / n
+    EX, EY0, EY1, EZ, RZ = 5.9, -3.3, 4.3, 3.78, 8.3 + tall; ry = .5
+    hx, ov = X1, EX - X1; K.gable(X0, X1, Y0, Y1, EZ, RZ, "shingle", "x", EX - X1, "plank", 2.4, sag=.14, wall=ZW)      # plain gable, as the catalogue gives for rectangular houses
+    n = 19; w = (2 * hx + 2 * ov) / n
     for i in range(n):                                                    # ridge comb: weather-side shingles project past the ridge
         x = -hx - ov + i * w; h = K.R.uniform(.5, .72); a, b = V((x, ry + .1, RZ - .28)), V((x + w * .94, ry + .1, RZ - .28)); u = V((0, -.3, .95)) * h
         for o in (-1, 1): v0, v1 = K.row("shingle", i % 2); c = K.R.random(); K.face([a, b, b + u, a + u], [(c, v0), (c + .05, v0), (c + .05, v0 + .03), (c, v0 + .03)], (0, o, 0))
@@ -39,7 +37,7 @@ def house(K, mirror=1, tall=0.0, cloth=(0, 1), plaster="right"):
     K.beam((px[0] - .5, yb, 3.07), (px[3] + .5, yb, 3.07), .28, .24)
     for i in (0, 2): [K.beam((px[i], yb, z), (px[i + 1], yb, z), .12, caps=False) for z in (.95, 1.5)]
     a, b = (px[2] + .3, yb - .12, 1.6), (px[3] - .3, yb - .12, 1.6); K.cloth(a, b, 1.0); K.shield((2.05, Y0 - .24, 2.5), .85, 1.35); K.shield((px[0], yb - .2, 2.0), .74, 1.16)
-    K.jar(X0 + .55, -3.4, .42); K.jar(X0 + 1.2, -3.2, .42, .75); K.jar(2.4, -3.35, 0, .85); K.logpile(X1 + .85, 2.0, 1.1, (4, 3, 2), .16, "x"); K.box((-.3, -3.15, .85), (1.7, .42, .1), "plank", 2); K.log((4.3, -4.1, -.2), (4.3, -4.1, .5), .3, .28, 7, (0, 1)); K.prop("smoke", (hx, ry, RZ - .4))
+    K.jar(X0 + .55, -3.4, .42); K.jar(X0 + 1.2, -3.2, .42, .75); K.jar(2.4, -3.35, 0, .85); K.logpile(X1 + .85, 2.0, 1.1, (4, 3, 2), .16, "x"); K.box((-.3, -3.15, .85), (1.7, .42, .1), "plank", 2); K.log((4.3, -4.1, -.2), (4.3, -4.1, .5), .3, .28, 7, (0, 1)); K.prop("smoke", (3.0, ry, RZ - .2))
     if mirror < 0:
         for v in K.verts: v.x = -v.x
         K.faces = [f[::-1] for f in K.faces]; K.uvs = [u[::-1] for u in K.uvs]; K.props = {k: ((-p[0], p[1], p[2]), r) for k, (p, r) in K.props.items()}
@@ -95,19 +93,21 @@ def storehouse(K):
 
 
 def farmstead(K):
-    """Round house (terrace V) with thatch and porch, raised granary, hayrick and wattle yard."""
-    c = (-3.0, 2.6); n = 14; P = lambda r, i: (c[0] + r * math.cos(2 * math.pi * (i + .5) / n), c[1] + r * math.sin(2 * math.pi * (i + .5) / n)); R = 3.9; ring = [P(R, i) for i in range(n)]
+    """Round house with a circular porch and shingle roof (terrace V, Sarmizegetusa Regia); the raised granary, hayrick and wattle yard are ours."""
+    c = (-3.2, 2.2); n = 14; P = lambda r, i: (c[0] + r * math.cos(2 * math.pi * (i + .5) / n), c[1] + r * math.sin(2 * math.pi * (i + .5) / n)); R = 3.25; Q = 4.95; ring = [P(R, i) for i in range(n)]
     out = [P(R + .3, i) for i in range(n)]; K.ring(out, DEEP, 0, "rubble"); K.ring(out, 0, .5, "rubble"); K.face([(*p, .5) for p in out], [(p[0] / 12, K.row("ashlar", 2)[0] + .02 * (i % 2)) for i, p in enumerate(out)], UP); K.ring(ring, .5, 3.1, "daub", single=True); [K.post(P(R + .03, i), .5, 3.1, .22, 0, back=V((*P(1, i), 0)) - V((*c, 0))) for i in range(n)]
-    K.cone(c, R + 1.35, 2.55, .35, 8.0, n, "thatch", 3, phase=math.pi / n); K.cone(c, .85, 7.55, .08, 8.7, 7, "thatch", 1); m = c[1] - R; K.door((c[0], m - .02, .5), 1.35, 2.05); K.box((c[0], m - .75, .22), (2.0, 1.2, .44), "ashlar", 2, 0, "d")
-    for x in (-1.35, 1.35): K.post((c[0] + x, m - 1.5), 0, 2.7, .24, 0)
-    K.gable(c[0] - 1.35, c[0] + 1.35, m - 1.5, m + 1.2, 2.75, 4.35, "thatch", "y", .35, seg=0, layers=1)
-    X, Y, a, b = 4.6, 3.9, 2.1, 2.7; [K.log((X + i, Y + j, -.4), (X + i, Y + j, 1.35), .2, .17, 6, (0, 0)) for i in (-a, a) for j in (-b, 0, b)]; [K.lathe((X + i, Y + j, 1.32), [(.42, 0), (.42, .13)], 7, "clayfloor", top="clayfloor") for i in (-a, a) for j in (-b, 0, b)]      # raised granary on capped posts
+    walk = [P(Q + .3, i) for i in range(n)]; K.ring(walk, DEEP, 0, "rubble"); K.ring(walk, 0, .22, "rubble"); K.face([(*p, .22) for p in walk], [(p[0] / 12, K.row("ashlar", 2)[0] + .02 * (i % 2)) for i, p in enumerate(walk)], UP)
+    for i in range(n):                                                    # circular porch, open in front of the door
+        if i != 10: K.post(P(Q, i), .22, 2.35, .22, 0)
+        K.beam((*P(Q, i), 2.42), (*P(Q, i + 1), 2.42), .2, caps=False)
+    K.cone(c, Q + .55, 2.25, .3, 7.7, n, "shingle", 4, phase=math.pi / n); K.cone(c, .7, 7.3, .06, 8.2, 7, "shingle", 1); m = c[1] - R; K.door((c[0], m - .02, .5), 1.3, 1.95); K.box((c[0], m - .55, .33), (1.7, .7, .3), "ashlar", 2, 0, "d"); K.box((c[0], c[1] - Q - .65, .08), (1.8, .7, .2), "ashlar", 1, 0, "d")
+    X, Y, a, b = 5.1, 3.9, 1.8, 2.7; [K.log((X + i, Y + j, -.4), (X + i, Y + j, 1.35), .2, .17, 6, (0, 0)) for i in (-a, a) for j in (-b, 0, b)]; [K.lathe((X + i, Y + j, 1.32), [(.42, 0), (.42, .13)], 7, "clayfloor", top="clayfloor") for i in (-a, a) for j in (-b, 0, b)]      # raised granary on capped posts
     K.box((X, Y, 1.56), (2 * a + .6, 2 * b + .6, .24), "plank", 0); q = rect(X - a, X + a, Y - b, Y + b)
     for i in range(4): j = (i + 1) % 4; K.logwall(q[i], q[j], 1.68, 3.9, 5, (V((*q[i], 0)) + V((*q[j], 0))) / 2 - V((X, Y, 0)), shift=.5 * (i % 2), ext=.3)
-    K.gable(X - a, X + a, Y - b, Y + b, 3.7, 6.5, "thatch", "y", .55, "plank", 0, layers=2, wall=3.9); K.door((X, Y - b - .12, 1.7), 1.0, 1.65); K.beam((X - .3, Y - b - 1.5, 0), (X - .3, Y - b - .35, 1.7), .1); K.beam((X + .3, Y - b - 1.5, 0), (X + .3, Y - b - .35, 1.7), .1); [K.beam((X - .3, Y - b - 1.5 + 1.15 * t, 1.7 * t), (X + .3, Y - b - 1.5 + 1.15 * t, 1.7 * t), .07, caps=False) for t in (.2, .4, .6, .8)]
+    K.gable(X - a, X + a, Y - b, Y + b, 3.7, 6.2, "shingle", "y", .55, "plank", 0, layers=3, wall=3.9); K.door((X, Y - b - .12, 1.7), 1.0, 1.65); K.beam((X - .3, Y - b - 1.5, 0), (X - .3, Y - b - .35, 1.7), .1); K.beam((X + .3, Y - b - 1.5, 0), (X + .3, Y - b - .35, 1.7), .1); [K.beam((X - .3, Y - b - 1.5 + 1.15 * t, 1.7 * t), (X + .3, Y - b - 1.5 + 1.15 * t, 1.7 * t), .07, caps=False) for t in (.2, .4, .6, .8)]
     K.lathe((4.9, -4.3, 0), [(1.35, 0), (1.6, .9), (1.45, 1.8), (.75, 3.0), (.12, 3.8)], 9, band=("thatch", 0), top=None); K.log((4.9, -4.3, 3.2), (4.9, -4.3, 4.7), .07, n=5, caps=(0, 0))
     K.fence([(-8.0, 1.0), (-8.0, -6.6), (-1.3, -7.0)]); K.fence([(1.2, -7.0), (7.6, -6.6), (7.7, 0.2)]); [K.jar(*p) for p in ((-6.6, -1.2, 0, 1.1), (-5.8, -1.7, 0, .95), (-6.8, -2.2, 0, .85))]; K.cloth((-6.6, -4.2, 1.7), (-3.6, -4.2, 1.7), 1.15, seg=4); [K.beam((x, -4.2, -.3), (x, -4.2, 1.85), .12) for x in (-6.7, -3.5)]; K.beam((-6.7, -4.2, 1.74), (-3.5, -4.2, 1.74), .07, caps=False)
-    K.box((.4, -3.6, .28), (2.0, .7, .5), "plank", 1, .3, "t"); K.box((.4, -3.6, .44), (1.8, .5, .08), None, k="clayfloor", rot=.3, skip="d"); K.logpile(7.0, 5.0, 2.2, (3, 2, 1), .15); K.prop("smoke", (*c, 8.6)); K.weather()
+    K.box((.4, -3.6, .28), (2.0, .7, .5), "plank", 1, .3, "t"); K.box((.4, -3.6, .44), (1.8, .5, .08), None, k="clayfloor", rot=.3, skip="d"); K.logpile(7.0, 5.0, 2.2, (3, 2, 1), .15); K.prop("smoke", (*c, 8.1)); K.weather()
 
 
 def barracks(K):
@@ -229,6 +229,7 @@ def export(name, K, out):
 
 
 if __name__ == "__main__":
+    HERE = neutral(HERE)
     names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for n in names or BUILD:
         seed, fn = BUILD[n]; K = Kit(seed); fn(K); bad = export(n, K, HERE / "models"); lo = [min(v[i] for v in K.verts) for i in range(3)]; hi = [max(v[i] for v in K.verts) for i in range(3)]; print("MODEL", n, "tris", K.tris(), "size", [round(b - a, 1) for a, b in zip(lo, hi)], "top", round(hi[2], 1), "fixed" if bad else "", flush=True)

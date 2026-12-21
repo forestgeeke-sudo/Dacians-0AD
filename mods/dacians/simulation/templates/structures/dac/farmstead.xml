@@ -2,21 +2,21 @@
 <Entity parent="template_structure_economic_farmstead">
   <Footprint>
     <Square width="17.0" depth="15.0"/>
-    <Height>5.2</Height>
+    <Height>4.9</Height>
   </Footprint>
   <Health>
     <SpawnEntityOnDeath>decay|rubble/rubble_stone_3x3</SpawnEntityOnDeath>
   </Health>
   <Identity>
     <Civ>dac</Civ>
-    <History>Round clay-walled house with a porch, like the round house on terrace V of Sarmizegetusa Regia, with a raised granary and a wattle yard.</History>
+    <History>Round clay-walled house with a circular porch and a shingle roof, after the round house on terrace V of Sarmizegetusa Regia. The raised granary and the wattle yard are an interpretation.</History>
     <Icon>structures/dac/farmstead.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="15.0" depth="13.0"/>
   </Obstruction>
   <StatusBars>
-    <HeightOffset>10.2</HeightOffset>
+    <HeightOffset>9.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dacians/farmstead.xml</Actor>

@@ -140,3 +140,8 @@ def test_export_of_a_skinned_mod_unit(dac_vfs):
     assert len(dac_vfs.list("art/skeletons/", ".xml")) > 1 and engine.skeletons(dac_vfs).count(b"<standard_skeleton") > 1
     e = ActorExporter(dac_vfs, Actors(dac_vfs), 128); j, _ = read_glb(e.export("units/dacians/infantry_swordsman_e.xml", anim="Idle")); assert not [w for w in e.warn if "conversion failed" in w or "missing" in w]
     assert len(j["skins"]) == 1 and len(j["skins"][0]["joints"]) > 40 and j["animations"] and "JOINTS_0" in next(m for m in j["meshes"] if "dac_body" in m["name"])["primitives"][0]["attributes"]
+
+
+def test_mod_carries_its_licences():
+    ROOT = pathlib.Path(__file__).resolve().parents[1]; m = ROOT / "mods/dacians"
+    for f in ["LICENSE.md", "CREDITS.md", *(f"LICENSES/{p.name}" for p in (ROOT / "LICENSES").iterdir())]: assert (m / f).read_bytes() == (ROOT / f).read_bytes(), f"{f}: run examples/build_dacian_set.sh"

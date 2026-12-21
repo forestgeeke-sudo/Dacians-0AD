@@ -7,7 +7,9 @@ Coordinates are those of the game's biped at rest: front -Y, Z up, 3.85 units to
 so `zeroad skin` can bind the mesh to the shipped skeleton and every shipped infantry animation works."""
 import math, pathlib, sys
 import bpy
-H = pathlib.Path(__file__).parent; OUT = H / "models"; OUT.mkdir(exist_ok=True)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/blender"))
+from neutral_path import neutral
+H = neutral(pathlib.Path(__file__).parent); OUT = H / "models"; OUT.mkdir(exist_ok=True)
 C = lambda i, j: (768 + 128 * i + 6, 512 + 128 * j + 6, 116, 116)
 UV = dict(tunic=(0, 0, 512, 512), sleeve=(512, 0, 256, 512), trousers=(768, 0, 256, 512), cloak=(0, 512, 512, 512), shield=(512, 512, 256, 512), skin=C(0, 0), shoe=C(1, 0), felt=C(0, 1), back=C(1, 1), blade=C(0, 2), wood=C(1, 2), iron=C(0, 3), bronze=C(1, 3))
 

@@ -17,12 +17,10 @@
     <Static width="12.0" depth="8.0"/>
   </Obstruction>
   <Researcher>
-    <Technologies datatype="tokens">
-      -unlock_civilians_house_kush
-    </Technologies>
+    <Technologies datatype="tokens">-unlock_civilians_house_kush</Technologies>
   </Researcher>
   <StatusBars>
-    <HeightOffset>10.6</HeightOffset>
+    <HeightOffset>10.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dacians/house.xml</Actor>

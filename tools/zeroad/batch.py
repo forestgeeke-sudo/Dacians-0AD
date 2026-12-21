@@ -3,7 +3,7 @@
 """Batch conversion of a building set that shares one texture sheet: manifest.json -> meshes, AO, actors, templates, icons.
 The manifest is the single source for every generated template and actor, so a rebuild never loses hand edits. Fields: docs/PRODUCTION.md."""
 from __future__ import annotations
-import argparse, json, math, pathlib, shutil
+import argparse, hashlib, json, math, pathlib, shutil
 from concurrent.futures import ThreadPoolExecutor
 from lxml import etree
 from .convert import dump, ensure_mod, footprint, prepare, write_mesh
@@ -47,7 +47,7 @@ def actor(a, D, tex, props):
     if a.get("scaffold"): g = etree.SubElement(x, "group"); etree.SubElement(g, "variant", frequency="1", name="Idle"); v = etree.SubElement(g, "variant", name="upgrading"); P(v, [("root", a["scaffold"]), ("root", "particle/destruction_dust_small.xml")])
     if a.get("destruction", D.get("destruction")):
         g = etree.SubElement(x, "group"); etree.SubElement(g, "variant", frequency="1", name="alive"); v = etree.SubElement(g, "variant", file=f"structures/destruction_{a.get('destruction', D.get('destruction'))}.xml")
-        gone = [(p, None) for p in props if p.startswith(("leaf_", "smoke")) and any(p == q[0] for q in a.get("props", []) + [r for s in a.get("states", {}).values() for r in s])]; P(v, gone)
+        gone = [(p, None) for p in sorted(props) if p.startswith(("leaf_", "smoke")) and any(p == q[0] for q in a.get("props", []) + [r for s in a.get("states", {}).values() for r in s])]; P(v, gone)
     etree.SubElement(x, "material").text = D["material"]; return x
 
 
@@ -64,7 +64,7 @@ def template(a, D, fp, act, icon, vfs):
 
 
 def batch(vfs, manifest, only=(), jobs=4, blender_work=None):
-    mf = pathlib.Path(manifest).resolve(); D = json.loads(mf.read_text()); R = mf.parent; mod = ensure_mod(R / D["mod"], D.get("label")); work = pathlib.Path(blender_work or pathlib.Path.home() / ".cache/dacians-0ad/batch"); skins = mod / "art/textures/skins"; tex = {}
+    mf = pathlib.Path(manifest).resolve(); D = json.loads(mf.read_text()); R = mf.parent; mod = ensure_mod(R / D["mod"], D.get("label")); work = pathlib.Path(blender_work or pathlib.Path.home() / f".cache/dacians-0ad/batch/{hashlib.sha1(str(mf).encode()).hexdigest()[:8]}"); skins = mod / "art/textures/skins"; tex = {}
     for k, suf in (("baseTex", ""), ("normTex", "_norm"), ("specTex", "_spec")): s, d = R / f"{D['textures']}{suf}.png", f"{D['group']}/{pathlib.Path(D['textures']).name}{suf}.png"; (skins / d).parent.mkdir(parents=True, exist_ok=True); shutil.copy(s, skins / d); tex[k] = d
     A = [a for a in D["assets"] if not only or a["name"] in only]; meshes = [(a, m) for a in A for m in a["meshes"]]
     def one(am):

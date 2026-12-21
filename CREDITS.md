@@ -23,9 +23,9 @@ This project is not made, checked or endorsed by Wildfire Games.
 
 ### Used by reference, not copied
 
-`mods/dacians` needs the installed game and points to these files in it (listed from its actors and templates on 2026-12-21, unit branch `742f11e` included):
+`mods/dacians` needs the installed game and points to these files in it (listed from its actors and templates on 2026-12-21, units included):
 
-- **Heads:** `props/new/head_beard_longhair`, `head_beard_large`, `head_beard_small`, `head_boudicca`, `dudette_head_a`, with textures `props/head/celt_*`
+- **Heads:** `props/new/head_beard`, `head_beard_longhair`, `head_beard_large`, `head_beard_small`, `head_beard_wide`, `head_longhair`, `head_boudicca`, `dudette_head_a`, with textures `props/head/celt_*`, `hele_d`, `hele_h`
 - **Weapons and gear:** `props/units/weapons/` `spear`, `spear_lance_cavalry`, `jav_loaded`, `jav_ammo`, `csword`, `bow_recurve`, `arrow_back`; `quiver_back`, `staff`, helmet `hele_scythian_b`
 - **Horses:** mesh `skeletal/horse_celtic`, with armour, blankets and reins from `props/horse/cav_*`
 - **Animations and behaviour:** the variants `biped/base_*`, `carry_*`, `approach_*`, `gather_*`, `attack_*`, `build*`, `female_*`, `death_infantry` and the like

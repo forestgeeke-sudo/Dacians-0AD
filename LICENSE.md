@@ -24,8 +24,8 @@ Games, which must be credited.
 | `mods/dacians/art/` | CC BY-SA 3.0 | original, except the next three rows |
 | bodies in `mods/dacians/art/meshes/skeletal/dac/` (`dac_body*`, `dac_robe*`, `dac_dress*`) | CC BY-SA 3.0 | original mesh bound to a **WFG** skeleton |
 | `mods/dacians/art/textures/ui/session/portraits/units/` | CC BY-SA 3.0 | pictures of original bodies with **WFG** heads and weapons |
-| `mods/dacians/art/actors/props/units/heads/dac_head.xml` | CC BY-SA 3.0 | original file that combines **WFG** heads by reference |
-| `mods/dacians/simulation/` | GPL-2.0-or-later | original buildings and swordsman; stand-ins and `data/civs/dac.json` are adapted from **WFG** |
+| `mods/dacians/art/actors/props/units/heads/dac_head*.xml` | CC BY-SA 3.0 | original files that combine **WFG** heads and faces by reference |
+| `mods/dacians/simulation/` | GPL-2.0-or-later | original buildings, units, heroes, bonuses and technologies; stand-ins and `data/civs/dac.json` are adapted from **WFG** |
 | `mods/dacians/maps/` | GPL-2.0-or-later | original showcase map (see "To confirm") |
 | `mods/dacians_dev/maps/` | GPL-2.0-or-later | **WFG** map "Miletus", edited (see "To confirm") |
 | `mods/*/mod.json` | GPL-2.0-or-later | original |

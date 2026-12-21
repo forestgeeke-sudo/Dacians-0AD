@@ -10,7 +10,7 @@
   <Identity>
     <Civ>dac</Civ>
     <GenericName>Tower House</GenericName>
-    <History>Dwelling towers with thick limestone bases, walls of lightly fired brick and tiled roofs guarded Costesti-Cetatuie and Blidaru. An outside stair led to the upper door.</History>
+    <History>The dwelling towers of Costesti-Cetatuie had thick limestone bases, walls of lightly fired brick and tiled roofs; an outside stair led to the upper door. At Blidaru only the stone bases survived.</History>
     <Icon>structures/dac/defense_tower.png</Icon>
   </Identity>
   <Obstruction>
