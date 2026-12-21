@@ -80,7 +80,7 @@ def stamp(files): return tuple(f.stat().st_mtime_ns if f.exists() else 0 for f i
 
 PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><title>Preview</title><style>:root{color-scheme:light dark}body{margin:0;font:16px system-ui;background:Canvas;color:CanvasText}header{padding:.6rem 1rem}img{display:block;max-width:100%%;margin:auto}pre{padding:0 1rem;white-space:pre-wrap}</style>
 <header role="status" id="s"></header><pre id="e"></pre><main id="m"></main><script>let last;function show(d){if(d.n===last)return;last=d.n;s.textContent=d.text;e.textContent=d.error;m.replaceChildren(...d.images.map(f=>{const i=new Image;i.alt=f;i.src=f+"?"+d.n;return i}))}
-setInterval(()=>{const j=document.createElement("script");j.src="state.js?"+Date.now();j.onload=j.onerror=()=>j.remove();document.head.append(j)},700)</script></html>"""
+const poll=()=>{const j=document.createElement("script");j.src="state.js?"+Date.now();j.onload=j.onerror=()=>j.remove();document.head.append(j)};poll();setInterval(poll,700)</script></html>"""
 
 
 def page(images, text, error=""):
