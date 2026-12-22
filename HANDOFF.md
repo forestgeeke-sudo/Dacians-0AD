@@ -69,6 +69,7 @@ Atlas has no "open this map" option, so the overlay replaces its start-up map. I
 | One bad skeleton file stopped the conversion of all others | `engine.py` hands them over one by one, as the game does |
 | Several Flatpak starts at once sometimes fail ("invalid merge-dirs", "Can't mkdir") | `engine.py` retries |
 | Blender writes the home folder into `.blend` files | build with `examples/build_dacian_set.sh` |
+| Sounds, music, maps and models are in Git LFS. A copy made without Git LFS holds 130-byte notes instead: the mod loads and is silent | compare checksums with a complete copy; `git lfs pull`, or as in the Mac's `~/bin/dacians-sync` |
 | `Engine.PlayUISound` says nothing about a missing sound group | `validate` checks them; test clips by path |
 | More than about 6 zoom steps in Atlas put the camera underground: black picture | `zoom:6` is the closest safe view |
 | The automatic footprint of a building with an open yard covers only its hall | set `obstruction` and `footprint` in `set.json` |
