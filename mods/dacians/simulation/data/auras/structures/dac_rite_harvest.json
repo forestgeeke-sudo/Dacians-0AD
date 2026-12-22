@@ -1,0 +1,16 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Worker"
+	],
+	"modifications": [
+		{
+			"value": "ResourceGatherer/BaseSpeed",
+			"multiply": 1.25
+		}
+	],
+	"auraName": "Zalmoxis Gives",
+	"auraDescription": "Workers +25% gather speed. Several fires do not add up.",
+	"overlayIcon": "art/textures/ui/session/auras/buildgather_bonus.png"
+}

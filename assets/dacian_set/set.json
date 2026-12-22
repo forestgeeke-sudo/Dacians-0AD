@@ -115,6 +115,11 @@
    "cite": "Catalogue p. 167-173, 223",
    "says": "Timber dwellings on artificial terraces, plentiful wood, debated seasonal sites in the uplands, and settlement all around the mountain forts.",
    "ours": "The hamlet as an outlying collecting place, its open wood shed, raised store and drying rack."
+  },
+  "messenger": {
+   "cite": "Herodotus 4.94-95",
+   "says": "The Getae send a messenger chosen by lot to Salmoxis every four years: men hold three javelins and others throw him upon the points, after telling him what they need.",
+   "ours": "The fire, the two pleas and everything they do in the game. The rite itself is not shown."
   }
  },
  "assets": [
@@ -708,11 +713,11 @@
      "Classes": [
       "CivSpecific"
      ],
-     "Tooltip": "Train Priests and research healing and religious technologies."
+     "Tooltip": "Train Priests, and after its technology the Messenger to Zalmoxis. Research healing and religious technologies."
     },
     "Researcher": {
      "Technologies": [
-      "dac_deathless",
+      "dac_messenger",
       "dac_sacred_mountain"
      ]
     },
@@ -720,6 +725,11 @@
      "SoundGroups": {
       "constructed": "interface/dacian/complete_timber.xml"
      }
+    },
+    "Trainer": {
+     "Entities": [
+      "units/{civ}/messenger"
+     ]
     }
    },
    "sources": [
@@ -1275,6 +1285,164 @@
    ],
    "sources": [
     "danube_boats",
+    "cloth_and_emblems"
+   ]
+  },
+  {
+   "name": "rite_victory",
+   "meshes": [
+    "rite_victory"
+   ],
+   "template": "structures/dac/rite_victory",
+   "parent": "template_structure",
+   "generic_name": "Plea for Victory",
+   "history": "Herodotus tells how the Getae sent a messenger to Zalmoxis with their requests, thrown upon the points of three spears. This fire asks the god to stand by the warriors; it is an interpretation.",
+   "props": [
+    [
+     "flame",
+     "particle/flame_med.xml"
+    ],
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ],
+   "no_center": true,
+   "auto_stages": false,
+   "destruction": "",
+   "obstruction": [
+    2,
+    2
+   ],
+   "footprint": [
+    5,
+    5
+   ],
+   "height": 4,
+   "extra": {
+    "Auras": [
+     "structures/dac_rite_victory"
+    ],
+    "Capturable": null,
+    "Health": {
+     "Max": 450,
+     "RegenRate": -10,
+     "DeathType": "vanish"
+    },
+    "Identity": {
+     "Phenotype": [
+      "male"
+     ],
+     "VisibleClasses": [
+      "Rite"
+     ],
+     "Tooltip": "Its health is the time it still burns. A wounded Messenger leaves a shorter fire."
+    },
+    "Obstruction": {
+     "Static": {
+      "@width": "2.0",
+      "@depth": "2.0"
+     },
+     "BlockMovement": "false",
+     "BlockPathfinding": "false",
+     "BlockFoundation": "false"
+    },
+    "RallyPoint": null,
+    "RallyPointRenderer": null,
+    "Repairable": null,
+    "Sound": {
+     "SoundGroups": {
+      "select": "attack/fire/crackling_fire.xml",
+      "upgraded": "interface/dacian/battle_cry.xml",
+      "death": null
+     }
+    },
+    "TerritoryDecay": null,
+    "Visibility": {
+     "RetainInFog": "false"
+    }
+   },
+   "sources": [
+    "messenger",
+    "cloth_and_emblems"
+   ]
+  },
+  {
+   "name": "rite_harvest",
+   "meshes": [
+    "rite_harvest"
+   ],
+   "template": "structures/dac/rite_harvest",
+   "parent": "template_structure",
+   "generic_name": "Plea for Harvest",
+   "history": "Herodotus tells how the Getae sent a messenger to Zalmoxis with their requests, thrown upon the points of three spears. This fire asks the god for food and full stores; it is an interpretation.",
+   "props": [
+    [
+     "flame",
+     "particle/flame_med.xml"
+    ],
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ],
+   "no_center": true,
+   "auto_stages": false,
+   "destruction": "",
+   "obstruction": [
+    2,
+    2
+   ],
+   "footprint": [
+    5,
+    5
+   ],
+   "height": 4,
+   "extra": {
+    "Auras": [
+     "structures/dac_rite_harvest"
+    ],
+    "Capturable": null,
+    "Health": {
+     "Max": 450,
+     "RegenRate": -5,
+     "DeathType": "vanish"
+    },
+    "Identity": {
+     "Phenotype": [
+      "male"
+     ],
+     "VisibleClasses": [
+      "Rite"
+     ],
+     "Tooltip": "Its health is the time it still burns. A wounded Messenger leaves a shorter fire."
+    },
+    "Obstruction": {
+     "Static": {
+      "@width": "2.0",
+      "@depth": "2.0"
+     },
+     "BlockMovement": "false",
+     "BlockPathfinding": "false",
+     "BlockFoundation": "false"
+    },
+    "RallyPoint": null,
+    "RallyPointRenderer": null,
+    "Repairable": null,
+    "Sound": {
+     "SoundGroups": {
+      "select": "attack/fire/crackling_fire.xml",
+      "upgraded": "attack/fire/crackling_fire.xml",
+      "death": null
+     }
+    },
+    "TerritoryDecay": null,
+    "Visibility": {
+     "RetainInFog": "false"
+    }
+   },
+   "sources": [
+    "messenger",
     "cloth_and_emblems"
    ]
   }

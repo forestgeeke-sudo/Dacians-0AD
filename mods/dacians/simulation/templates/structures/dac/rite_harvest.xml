@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure">
+  <Auras datatype="tokens">structures/dac_rite_harvest</Auras>
+  <Capturable disable=""/>
+  <Footprint>
+    <Square width="5.0" depth="5.0"/>
+    <Height>4</Height>
+  </Footprint>
+  <Health>
+    <Max>450</Max>
+    <RegenRate>-5</RegenRate>
+    <DeathType>vanish</DeathType>
+  </Health>
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Plea for Harvest</GenericName>
+    <History>Herodotus tells how the Getae sent a messenger to Zalmoxis with their requests, thrown upon the points of three spears. This fire asks the god for food and full stores; it is an interpretation.</History>
+    <Icon>structures/dac/rite_harvest.png</Icon>
+    <Phenotype datatype="tokens">male</Phenotype>
+    <VisibleClasses datatype="tokens">Rite</VisibleClasses>
+    <Tooltip>Its health is the time it still burns. A wounded Messenger leaves a shorter fire.</Tooltip>
+  </Identity>
+  <Obstruction>
+    <Static width="2.0" depth="2.0"/>
+    <BlockMovement>false</BlockMovement>
+    <BlockPathfinding>false</BlockPathfinding>
+    <BlockFoundation>false</BlockFoundation>
+  </Obstruction>
+  <RallyPoint disable=""/>
+  <RallyPointRenderer disable=""/>
+  <Repairable disable=""/>
+  <Sound>
+    <SoundGroups>
+      <select>attack/fire/crackling_fire.xml</select>
+      <upgraded>attack/fire/crackling_fire.xml</upgraded>
+      <death disable=""/>
+    </SoundGroups>
+  </Sound>
+  <StatusBars>
+    <HeightOffset>5.7</HeightOffset>
+  </StatusBars>
+  <TerritoryDecay disable=""/>
+  <Visibility>
+    <RetainInFog>false</RetainInFog>
+  </Visibility>
+  <VisualActor>
+    <Actor>structures/dacians/rite_harvest.xml</Actor>
+  </VisualActor>
+</Entity>

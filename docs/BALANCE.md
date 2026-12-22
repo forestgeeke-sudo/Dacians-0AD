@@ -24,7 +24,7 @@ The evidence points at strong walls and towers, forests, curved blades, and alli
 | Mountain Kingdom (civilization bonus) | structures +10% capture points; warships and cavalry train 15% slower | Greek buildings +10% health and capture points, no drawback |
 | Team bonus | towers, fortresses, walls −15% stone | other team bonuses, 10–50% |
 | Curved Iron (ironworks, city phase, 400 food 400 metal, 360 after the discount) | swordsmen +15% melee damage | Iberian/Mauryan sword technology, +20% |
-| Deathless (temple, town phase, 400 food 200 metal) | infantry +5% health | Spartan and Athenian hoplite technology, +10% for hoplites |
+| Messenger to Zalmoxis (temple, town phase, 300 food 200 metal; each messenger 150 food, 120 s, one at a time) | soldiers within 40 m +2 resistance (19% less damage) for 45 s, **or** workers within 40 m +25% gathering for 90 s | Iberian monument, +20% attack within 50 m, permanent but fixed; heroes +1 resistance |
 | Tower House | also accepts wood, so a defended settlement can follow the forest | no shipped tower takes resources |
 | Foreign Engineers (ironworks, city phase, 100 food 100 metal, 90 after the discount) | one Draco Bearer inside a battering ram: +40% crush damage | garrisoned infantry speeds up every civilization's rams; no other bonus on the blow |
 | Woodland Hamlet (village phase, 100 wood) | +5 population and a dropsite for wood and food, also in neutral territory; weak and cannot be garrisoned | house 75 wood, storehouse or farmstead 100 wood each, all bound to own territory |
@@ -86,3 +86,4 @@ An earlier version (20 hack + 6 crush) lost to the standard swordsman, because c
 5. Is Curved Iron always bought? If so, raise the cost before lowering the effect.
 6. Do you still build houses and storehouses, or only hamlets? Can an enemy punish a hamlet outside the border?
 7. Is a Draco Bearer worth 300 resources in the town phase, and is it worth taking him out of the army to lead the ram?
+8. Is a messenger every two minutes an event or a chore? Do you use both pleas, and does the enemy ever stop one?

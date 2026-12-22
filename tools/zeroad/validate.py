@@ -131,6 +131,7 @@ def validate(mod, base=("mod", "public"), schema=None):
                 for u in T.names():
                     if u.startswith("units/"):
                         c = T.load(u)["Entity"].get_v("Builder/Entities", "").split(); uc = T.load(u)["Entity"].get_v("Identity/Civ", "")
+                        up = T.load(u)["Entity"].at("Upgrade"); c += [r.get_v("Entity", "") for k, r in (up.items() if up is not None else ()) if k[0] != "@"]      # a unit may also turn into it
                         if n in [x.replace("{civ}", uc).replace("{native}", uc) for x in c]: by.append(u)
                 info.append(f"{n}: footprint {fs and (fs['@width'].v, fs['@depth'].v)}, obstruction {ob and (ob['@width'].v, ob['@depth'].v)}, category {t.get_v('BuildRestrictions/Category')}, territory {t.get_v('BuildRestrictions/Territory')}, cost {({k: r.v for k, r in t.at('Cost/Resources').items() if r.v != '0'})}, needs {t.get_v('Identity/Requirements/Techs')}, health {t.get_v('Health/Max')}; buildable by {len(by)} unit template(s) {by[:3]}")
                 if not by and t.get_v("BuildRestrictions/Category") != "Wall": warn.append(f"{n}: no unit template can build it")

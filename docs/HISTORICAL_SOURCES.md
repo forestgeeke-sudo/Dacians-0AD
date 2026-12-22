@@ -75,7 +75,7 @@ Finds: catalogue p. 131-136. Orientation only, not checked against the relief it
 | Draco standard | wolf-headed on the Column. Ammianus describes *later Roman* dragon standards that hissed in the wind | its effect on courage |
 | Few horsemen, armoured Roxolani lancers | allies fought beside the Dacians (Dio 68.8, 68.11); the Column shows armoured Sarmatian riders | their place in the stable |
 | Bolt shooters from foreign engineers | Dio 67.7: Domitian sent craftsmen "peaceful and warlike"; 68.9: captured engines and engine makers to be surrendered; ballista bolts and a bronze part of a machine (p. 134) | the bolts seem Roman; Dacian use is possible, not proven |
-| Belief in immortality | Herodotus 4.94-95 on the Getae and Salmoxis; Strabo 7.3.5 on the holy mountain Cogaeonum | the health bonus |
+| Belief in immortality | Herodotus 4.94-95 on the Getae and Salmoxis; Strabo 7.3.5 on the holy mountain Cogaeonum. A messenger chosen by lot every four years, thrown upon three javelins with the people's requests | that the Dacians of the kings still did so; the fire and the effect of the pleas. The killing is not shown |
 | Woodland Hamlet | timber dwellings on terraces and settlement around the forts (p. 167-173, 223); wood was plentiful | that it gathers wood and food outside the border; shed, raised store, drying rack |
 | Draco Bearer at the ram | the standard and the ram are both on the Column | that one leads the other |
 | Burebista, Deceneus, Decebalus | Strabo 7.3.11: training, sobriety and obedience under Burebista, with Deceneus as adviser; Dio 67.6 on Decebalus' skill in ambush and in using a victory | the size of every bonus |

@@ -470,6 +470,23 @@ def dugout(K, x, y, z, ln=5.0, turn=0.0):
     K.beam(P(-.1 * ln, .1, .6), P(.38 * ln, -.15, .62), .06, caps=False)
 
 
+def rite(K, harvest=False):
+    """Fire of the Messenger to Zalmoxis: hearth of stones, laid logs and the three spears of Herodotus 4.94; arms for the plea for victory, sheaves and jars for the plea for harvest. The look is ours."""
+    n = 11
+    for i in range(n): a = 2 * math.pi * i / n; r = 1.28 + .06 * K.R.uniform(-1, 1); K.box((r * math.cos(a), r * math.sin(a), .16), (.34, .62, .42 + .1 * K.R.random()), "rubble", i % 4, a, "d")
+    K.lathe((0, 0, -.1), [(1.15, 0), (1.05, .17), (.3, .26)], 11, "iron", top="iron")      # ash bed
+    for i in range(6): a = 2 * math.pi * i / 6 + .3; K.log((.95 * math.cos(a), .95 * math.sin(a), .16), (.1 * math.cos(a + 1), .1 * math.sin(a + 1), .95), .11, .08, 6)
+    for i, a in enumerate((90, 200, 340)):                                  # three spears, points up, leaning together over the fire
+        a = math.radians(a); f, h = V((1.95 * math.cos(a), 1.95 * math.sin(a), -.3)), V((1.05 * math.cos(a), 1.05 * math.sin(a), 3.7)); K.log(f, h, .055, .045, 6, (0, 0)); K.lathe(tuple(h - V((0, 0, .05))), [(.05, 0), (.11, .14), (.075, .3), (.008, .56)], 6, "iron", top=None)
+    a = math.radians(340); K.cloth((1.35 * math.cos(a) - .02, 1.35 * math.sin(a), 3.0), (1.35 * math.cos(a) + 1.0, 1.35 * math.sin(a), 2.95), .62, sub=(0, 0, 1, .7), seg=3)
+    if harvest:
+        for x, y, s in ((-1.75, -1.35, 1), (-2.15, -.55, .85), (-1.2, -1.95, .9)): K.lathe((x, y, 0), [(.3 * s, 0), (.17 * s, .5 * s), (.4 * s, 1.15 * s), (.12 * s, 1.3 * s)], 8, band=("thatch", 0), top=None); K.lathe((x, y, .44 * s), [(.2 * s, 0), (.2 * s, .12)], 8, "wattle", top=None)      # sheaves
+        K.jar(1.35, -1.75, 0, .95); K.jar(1.95, -1.3, 0, .75); K.lathe((.45, -2.1, 0), [(.32, 0), (.42, .3)], 8, "wattle", top="clayfloor")
+    else:
+        K.shield((-.5, -1.6, .6), .85, 1.25, (0, -1, .35)); K.shield((.72, -1.52, .54), .75, 1.1, (.25, -1, .4)); K.standard(-2.05, -.6, -.2, 4.1, .8)
+    K.prop("flame", (0, 0, .55)); K.prop("smoke", (0, 0, 1.2)); K.weather(.01)
+
+
 def dock(K):
     """River landing: boathouse on the bank, pier on driven piles, hoist, net rack and dugout boats. Height 0 is the water; the front (-Y) faces it."""
     zd, D = 1.15, -6.0; K.box((0, -4.6, zd - .1), (6.4, 13.6, .2), "plank", 1, 0, "t"); K.box((0, 6.7, zd - .12), (10.6, 9.2, .24), "plank", 0, 0, "t"); K.flat(-3.2, 3.2, -11.4, 2.1, zd, "plank", None, strip=.42); K.flat(-5.3, 5.3, 2.1, 11.3, zd, "plank", None, strip=.42)
@@ -495,7 +512,7 @@ def dock(K):
     K.shield((-1.6, y0 - .24, zd + 2.0), .8, 1.25); K.shield((1.6, y0 - .24, zd + 2.0), .8, 1.25); K.cloth((-1.3, y0 - .24, zw - .05), (1.3, y0 - .24, zw - .05), .75, sub=(0, 0, 1, .6)); K.standard(-2.7, -11.0, zd, 5.6, 1.35); K.weather(.015)
 
 
-BUILD = dict(dock=(53, dock), market=(83, market), stable=(97, stable), arsenal=(71, arsenal), corral=(29, corral), outpost=(19, outpost), sentry_tower=(37, sentry_tower), house_a=(87, house), house_b=(41, lambda K: house(K, -1, .35)), civil_centre=(12, civil_centre), storehouse=(23, storehouse), farmstead=(31, farmstead), woodland_hamlet=(43, woodland_hamlet), barracks=(47, barracks), defense_tower=(58, tower), wall_long=(61, wall_long), wall_medium=(62, wall_medium), wall_short=(63, wall_short), wall_tower=(64, wall_tower), wall_gate=(65, wall_gate), wall_gate_leaf=(66, gate_leaf), temple=(71, temple), wonder=(72, wonder), forge=(73, forge), fortress=(74, fortress))
+BUILD = dict(rite_victory=(17, rite), rite_harvest=(18, lambda K: rite(K, True)), dock=(53, dock), market=(83, market), stable=(97, stable), arsenal=(71, arsenal), corral=(29, corral), outpost=(19, outpost), sentry_tower=(37, sentry_tower), house_a=(87, house), house_b=(41, lambda K: house(K, -1, .35)), civil_centre=(12, civil_centre), storehouse=(23, storehouse), farmstead=(31, farmstead), woodland_hamlet=(43, woodland_hamlet), barracks=(47, barracks), defense_tower=(58, tower), wall_long=(61, wall_long), wall_medium=(62, wall_medium), wall_short=(63, wall_short), wall_tower=(64, wall_tower), wall_gate=(65, wall_gate), wall_gate_leaf=(66, gate_leaf), temple=(71, temple), wonder=(72, wonder), forge=(73, forge), fortress=(74, fortress))
 
 
 def export(name, K, out):

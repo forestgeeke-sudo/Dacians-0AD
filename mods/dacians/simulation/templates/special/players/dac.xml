@@ -3,6 +3,11 @@
   <Auras datatype="tokens">
     teambonuses/dac_player_teambonus
   </Auras>
+  <EntityLimits>
+    <Limits>
+      <Messenger>1</Messenger>
+    </Limits>
+  </EntityLimits>
   <Identity>
     <Civ>dac</Civ>
     <GenericName>Dacians</GenericName>

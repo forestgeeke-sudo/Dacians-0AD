@@ -27,7 +27,7 @@ if [ "${1:-}" != --convert-only ]; then
   start models-2 blend $S/buildings.py -- barracks defense_tower wall_tower wall_gate_leaf
   start models-3 blend $S/buildings.py -- wall_gate wall_long wall_medium wall_short
   start models-4 blend $S/buildings.py -- temple wonder forge fortress
-  start models-5 blend $S/buildings.py -- market stable arsenal corral outpost sentry_tower dock
+  start models-5 blend $S/buildings.py -- market stable arsenal corral outpost sentry_tower dock rite_victory rite_harvest
   start models-ships blend $S/ships.py
   start models-machines blend $S/machines.py
   start infantry-models blend $I/build.py; finish

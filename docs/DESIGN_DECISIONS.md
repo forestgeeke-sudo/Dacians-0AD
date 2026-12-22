@@ -6,7 +6,7 @@ The owner's list of gameplay ideas (21 December 2026) was a pool to choose from,
 
 | Technology | Where, when, cost | Effect | Evidence | Comparable to |
 |---|---|---|---|---|
-| The Deathless | sanctuary, town, 400 food 200 metal | infantry +5% health | Herodotus 4.94 | Athenian and Spartan hoplites +10% |
+| **Messenger to Zalmoxis** | sanctuary, town, 300 food 200 metal, 40 s | unlocks the Messenger: 150 food, 120 s, one at a time. Where he stands he can become a fire: **Plea for Victory** (soldiers within 40 m +2 resistance, 45 s) or **Plea for Harvest** (workers within 40 m +25% gathering, 90 s) | Herodotus 4.94: a messenger chosen by lot, three spears, requests to the god | the Iberian monument is permanent and fixed; no shipped unit is used up for a blessing |
 | Sacred Mountain *(new)* | sanctuary, town, 200 food 200 stone, 40 s | healers +20% base healing (the fixed gains from ranks are not multiplied), +10% speed | Strabo 7.3.5, Cogaeonum | shared healing technology, −20% time |
 | Foreign Engineers | ironworks, city, 100 food 100 metal, 30 s | a Draco Bearer garrisoned in a battering ram: +40% crush damage | Dio 67.7, 68.9 for the engineers; the standard bearer at the ram is ours | Romans and others speed up rams with garrisoned infantry, nobody strengthens the blow |
 | Curved Iron | ironworks, city, 400 food 400 metal | swordsmen +15% damage | curved blades (p. 131–135) | Iberian and Mauryan variant, a further +20% for swordsmen |
@@ -58,6 +58,9 @@ A second AI model read all rules and numbers against the 15 shipped civilization
   - a **siege role** for the Draco Bearer: after Foreign Engineers, one inside a battering ram gives +40% crush damage, and the army outside loses its standard meanwhile;
   - bolt shooters without a technology, as other civilizations have them;
   - Decebalus only attacks (his building health is gone); Terraces and Cap-Wearers removed.
+- **The Deathless replaced (22 December 2026, chosen by the owner from five options):** +5% infantry health was dull. The Messenger is a decision (economy or battle, now or later) and a moment both players see. The enemy can kill him on the way or during the 3 seconds, wound him (the fire starts with his share of health), destroy the fire (450 health) or step back.
+  - Not chosen: heroes who return once from the sanctuary; an oath button (stronger, but bleeding to death); enemies shaken by a fallen Dacian; wounded soldiers who hit harder (the game cannot do that without a script of our own).
+  - He cannot be garrisoned, because a rite inside a building would have no place to burn. So he cannot cross water either.
 - **Advised against:** new units, a stone thrower, a stronger falx, speed for all infantry, forest or height bonuses.
 
 ## Heroes
@@ -69,6 +72,7 @@ A second AI model read all rules and numbers against the 15 shipped civilization
 
 - **Falx warrior with everything:** Curved Iron 1.15 × draco bearer 1.10 × Decebalus 1.10 = **1.39 times** the damage, and 1.19 times the speed with Draco Standards. It takes two technologies, a champion and a hero in one place, but this is the first thing to weaken if attacks feel unstoppable.
 - **Defence:** wall bonus 1.20 plus cisterns. Siege engines should still settle it; if not, lower the healing of the cisterns first.
+- **Plea for Victory:** in a simple calculation 20 swordsmen then beat 22 equal ones three times out of four, and lose to 24. With Dromichaetes +3. If fights feel decided by it: first 30 instead of 45 seconds, then +1.
 - **Hamlet:** house (75 wood) and dropsite (100 wood) in one for 100. If players build only hamlets, first raise it to 125 wood and 65 m distance.
 - **Ram with a Draco Bearer:** 150 → 210 crush damage a blow. If fortresses fall too fast, lower it to +25%.
 - **Tower houses as housing:** 3 population for 250 resources is a poor price beside a house (5 for 75), so it should not replace houses.

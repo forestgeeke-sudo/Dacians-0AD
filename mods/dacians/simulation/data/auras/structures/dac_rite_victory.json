@@ -1,0 +1,24 @@
+{
+	"type": "range",
+	"radius": 40,
+	"affects": [
+		"Soldier"
+	],
+	"modifications": [
+		{
+			"value": "Resistance/Entity/Damage/Hack",
+			"add": 2
+		},
+		{
+			"value": "Resistance/Entity/Damage/Pierce",
+			"add": 2
+		},
+		{
+			"value": "Resistance/Entity/Damage/Crush",
+			"add": 2
+		}
+	],
+	"auraName": "Zalmoxis Stands By Us",
+	"auraDescription": "Soldiers +2 crush, hack, pierce resistance. Several fires do not add up.",
+	"overlayIcon": "art/textures/ui/session/auras/standground.png"
+}

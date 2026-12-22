@@ -1,0 +1,23 @@
+{
+	"genericName": "Messenger to Zalmoxis",
+	"description": "Herodotus says the Getae believed they did not truly die but went to the god Zalmoxis, and that they sent him a messenger, chosen by lot, with their requests.",
+	"cost": {
+		"food": 300,
+		"metal": 200
+	},
+	"requirements": {
+		"all": [
+			{
+				"tech": "phase_town"
+			},
+			{
+				"civ": "dac"
+			}
+		]
+	},
+	"requirementsTooltip": "Unlocked in Town Phase.",
+	"icon": "dac_messenger.png",
+	"researchTime": 40,
+	"tooltip": "Unlocks the Messenger to Zalmoxis at the Great Sanctuary. He gives his life for one of two pleas: Victory protects Soldiers around him, Harvest speeds up Workers.",
+	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
+}

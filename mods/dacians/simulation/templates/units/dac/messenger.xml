@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_unit_support">
+  <Cost>
+    <BuildTime>120</BuildTime>
+    <Resources>
+      <food>150</food>
+    </Resources>
+  </Cost>
+  <Garrisonable disable=""/>
+  <Identity>
+    <Civ>dac</Civ>
+    <Lang>dacian</Lang>
+    <GenericName>Messenger to Zalmoxis</GenericName>
+    <History>Every four years, says Herodotus, the Getae chose one man by lot, told him what they needed and sent him to Zalmoxis upon the points of three spears. If he died, the god was favourable. That the Dacians of the kings still did so is an interpretation.</History>
+    <Icon>units/dac/messenger.png</Icon>
+    <Classes datatype="tokens">-ConquestCritical</Classes>
+    <VisibleClasses datatype="tokens">Messenger</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens">dac_messenger</Techs>
+    </Requirements>
+    <Tooltip>Only one at a time. Lead him to where he is needed and choose a plea: after 3 seconds he is gone and a sacred fire burns in his place. Cannot be garrisoned.</Tooltip>
+  </Identity>
+  <TrainingRestrictions>
+    <Category>Messenger</Category>
+  </TrainingRestrictions>
+  <Upgrade>
+    <Victory>
+      <Entity>structures/{civ}/rite_victory</Entity>
+      <Tooltip>For 45 seconds Soldiers within 40 meters +2 crush, hack, pierce resistance.</Tooltip>
+      <Time>3</Time>
+    </Victory>
+    <Harvest>
+      <Entity>structures/{civ}/rite_harvest</Entity>
+      <Tooltip>For 90 seconds Workers within 40 meters +25% gather speed.</Tooltip>
+      <Time>3</Time>
+    </Harvest>
+  </Upgrade>
+  <VisualActor>
+    <Actor>units/dacians/messenger.xml</Actor>
+  </VisualActor>
+</Entity>

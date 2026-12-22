@@ -53,6 +53,22 @@ def test_draco_bearer_in_town_phase_and_at_the_ram(game):
     assert any(_match(x, classes(r)) for x in a["affects"]) and not any(_match(x, classes(ent(T, "units/rome/siege_ram"))) for x in a["affects"]) and set(words(r, "GarrisonHolder/List")) & classes(d) and float(r.get_v("Attack/Melee/Damage/Crush")) > 0
 
 
+def test_messenger(game):
+    """one at a time, needs the technology, two pleas; the fires burn down by themselves, help only near them and cannot be captured, repaired or healed"""
+    v, T = game; m = ent(T, "units/dac/messenger"); temple = ent(T, "structures/dac/temple")
+    assert words(m, "Identity/Requirements/Techs") == ["dac_messenger"] and "units/{civ}/messenger" in words(temple, "Trainer/Entities") and "units/{civ}/support_healer_b" in words(temple, "Trainer/Entities") and "dac_messenger" in words(temple, "Researcher/Technologies")
+    assert m.get_v("TrainingRestrictions/Category") == "Messenger" and ent(T, "special/players/dac").get_v("EntityLimits/Limits/Messenger") == "1" and m.at("Garrisonable") is None and "modifications" not in tech(v, "dac_messenger")
+    for plea, seconds, who, not_who in (("Victory", 45, "infantry_spearman_b", "support_civilian"), ("Harvest", 90, "support_civilian", "champion_infantry_swordsman")):
+        n = m.get_v(f"Upgrade/{plea}/Entity").replace("{civ}", "dac"); r = ent(T, n); g = r.get_v; assert float(m.get_v(f"Upgrade/{plea}/Time")) == 3 and str(seconds) in m.get_v(f"Upgrade/{plea}/Tooltip") and float(g("Health/Max")) / -float(g("Health/RegenRate")) == seconds and g("Health/Unhealable") == "true"
+        assert g("Identity/Phenotype") and all(r.at(k) is None for k in ("Capturable", "Repairable", "TerritoryDecay", "RallyPoint"))      # without a phenotype the game cannot turn a person into it
+        a = json.loads(v.read(f"simulation/data/auras/{g('Auras')}.json")); hit = lambda u: any(_match(x, classes(ent(T, "units/dac/" + u))) for x in a["affects"]); assert a["radius"] == 40 and hit(who) and not hit(not_who) and not a.get("stackable")
+
+
+def test_a_unit_that_turns_into_a_building_counts_as_its_builder():
+    from zeroad.validate import validate
+    r = validate(ROOT / "mods/dacians"); assert not [w for w in r.get("warnings", r.get("warn", [])) if "rite_" in w]
+
+
 def test_decebalus_only_attacks(game): assert [x for x in words(ent(game[1], "units/dac/hero_decebalus"), "Auras") if "decebalus" in x] == ["units/heroes/dac_hero_decebalus_1"]
 
 
