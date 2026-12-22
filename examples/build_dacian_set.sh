@@ -36,7 +36,7 @@ echo "Game files"; start buildings ./zeroad batch $S/set.json; finish
 start infantry-pieces ./zeroad batch $I/set.json; finish
 skins() { local rig="$1" n f=(); shift; for n in "$@"; do [ -f "$I/models/$n.blend" ] && f+=("$I/models/$n.blend"); done      # bodies that exist, one rig each
   [ ${#f[@]} = 0 ] || start "bodies-$rig" ./zeroad skin "${f[@]}" --rig "$I/rig/$rig.dae" --mod mods/dacians --group skeletal/dac; }
-skins m_armor_pants_tunic_long dac_body dac_body_cloak dac_robe
+skins m_armor_pants_tunic_long dac_body dac_body_cloak dac_robe dac_robe_hide
 skins f_dress dac_dress
 start machines ./zeroad machine $S/models/siege_ram.blend --mod mods/dacians --group structural/dac
 start infantry-actors "$PY" $I/build_actors.py; finish

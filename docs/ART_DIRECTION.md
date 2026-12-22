@@ -107,7 +107,8 @@ Compared with `assets/dacian_set/buildings.py`.
 
 | Building | Matches | Mismatch |
 |---|---|---|
-| **rite_victory, rite_harvest** | hearth of stones with three spears leaning together, points up | The three spears are Herodotus'; hearth, shields, wolf standard, sheaves and jars are ours |
+| **rite_victory, rite_harvest** | hearth of stones with three spears leaning together, points up | The three spears are Herodotus'; hearth, shields, wolf standard, sheaves and jars are ours. Ground circles: `assets/dacian_set/build_rings.py` |
+| **messenger** (`assets/dacian_infantry`) | bear hide with head, forelegs and claws; staff with a rayed sun disc | See `docs/HISTORICAL_SOURCES.md`; how such a man dressed is not known |
 | **woodland_hamlet** | log hut on a stone footing, open shed with split logs, raised clay store, drying rack | Smaller and rougher than the House. The grouping, the crossed gable boards and the rack: nothing in these pages |
 | **farmstead** | round house: clay walls on a frame, circular porch, shingle roof, stone footing | Room 6.5 m across and porch 1.7 m deep instead of 6 m and 2 m. Raised granary, hayrick and yard: nothing in these pages |
 | **house_a, house_b** | two rooms, stone base, notched beams, one plastered room, shingle, plain gable | The small porch is not reported for this house. Rooms 6.4 and 3.9 m long instead of 7 and 5 |

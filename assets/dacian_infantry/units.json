@@ -32,7 +32,10 @@
   "cone_helmet": ["helmet", "props/units/helmets/dac_helmet_cone.xml"],
   "sica": ["weapon_R", "props/units/weapons/dac_sica.xml"],
   "spear": ["weapon_R", "props/units/weapons/spear.xml"],
-  "staff": ["weapon_R", "props/units/staff.xml"]
+  "staff": ["weapon_R", "props/units/staff.xml"],
+  "bear_hood": ["helmet", "props/units/helmets/dac_bear_hood.xml"],
+  "torch": ["weapon_L", "props/units/weapons/dac_torch.xml"],
+  "sun_staff": ["weapon_R", "props/units/standards/dac_sun_staff.xml"]
  },
  "cloths": {
   "undyed-tunic": "dac_infantry",
@@ -42,7 +45,8 @@
   "madder-dress": "dac_dress",
   "undyed-dress": "dac_dress_b",
   "woad-weld-dress": "dac_dress_c",
-  "undyed-robe": "dac_robe"
+  "undyed-robe": "dac_robe",
+  "bear-hide-robe": "dac_messenger"
  },
  "faces": {
   "full-beard": ["head_beard_longhair", "celt_c"],
@@ -99,7 +103,7 @@
   "riders": {"cite": "Cassius Dio 68.8, 68.11; Trajan's Column", "says": "Allies fought beside the Dacians; the Column shows armoured Sarmatian riders.", "ours": "Dacian riders in the dress of the foot soldiers; the long sword and the horse gear are the game's Celtic ones."},
   "roxolani": {"cite": "Cassius Dio 68.8, 68.11; Trajan's Column", "says": "Allies fought beside the Dacians; the Column shows armoured Sarmatian riders.", "ours": "Their place in the stable and the exact shape of the tall riveted helmet; lance and horse armour are the game's own."},
   "women": {"cite": "", "says": "", "ours": "Details of women's dress are an open question: dress, headscarf and colours are ours."},
-  "messenger": {"cite": "Herodotus 4.94-95", "says": "The Getae send a messenger chosen by lot to Salmoxis every four years: men hold three javelins and others throw him upon the points, after telling him what they need.", "ours": "His plain robe and bare head, and that he is a unit at all."},
+  "messenger": {"cite": "Herodotus 4.94-95", "says": "The Getae send a messenger chosen by lot to Salmoxis every four years: men hold three javelins and others throw him upon the points, after telling him what they need.", "ours": "That he is a unit at all, and all of his dress: the bear hide after Porphyry, Life of Pythagoras 14 (Zalmoxis named after the bear skin put round him at birth), the sun staff after the round andesite altar of Sarmizegetusa, gold spirals after the bracelets found there, the torch."},
   "priests": {"cite": "Jordanes, Getica; Strabo 7.3.5", "says": "Kings and priests came from the cap-wearers; the holy mountain Cogaeonum.", "ours": "How priests dressed is not known: the robe and the staff are ours."},
   "burebista": {"cite": "Strabo 7.3.11", "says": "Training, sobriety and obedience under Burebista.", "ours": "No portrait is known: face, arms, horse and its saddle cloth with sun discs are ours."},
   "deceneus": {"cite": "Strabo 7.3.11", "says": "Deceneus was the adviser of Burebista.", "ours": "His looks."},
@@ -124,7 +128,7 @@
   {"name": "infantry_draco_c", "body": "dac_body", "cloth": {"iron-scales": 3, "bronze-scales": 2}, "wears": ["noble_head", "sica", "draco"], "either": [{"cap": 1, "helmet": 1}], "rest": ["biped/base_carnyx"], "acts": ["elite"], "sources": ["dress", "ranks", "scales", "sica", "draco", "helmet"]},
   {"name": "citizen_male", "body": "dac_body", "cloth": {"undyed-tunic": 3, "walnut-tunic": 2}, "wears": ["common_head"], "rest": ["biped/base_peasant_male", "carry"], "acts": ["biped/attack_capture", "biped/attack_melee_female", "biped/attack_slaughter", "biped/gather_tree", "biped/gather_grain", "biped/gather_fruit", "biped/gather_meat", "biped/gather_rock", "biped/gather_ore", "biped/gather_ruins", "biped/gather_praise", "biped/build", "biped/build_farm", "biped/death_infantry"], "sources": ["dress", "no_armour"]},
   {"name": "citizen_female", "body": "dac_dress", "cloth": {"madder-dress": 2, "undyed-dress": 2, "woad-weld-dress": 1}, "wears": ["female_head"], "either": [{"headscarf": 4, "bareheaded": 1}], "rest": ["biped/female_base_walk", "female_carry"], "acts": ["biped/attack_capture", "biped/attack_melee_female", "biped/attack_slaughter", "biped/female_death", "biped/female_gather_tree", "biped/female_gather_grain", "biped/female_gather_fruit", "biped/female_gather_meat", "biped/female_gather_rock", "biped/female_gather_ore", "biped/female_gather_ruins", "biped/gather_praise", "biped/female_build", "biped/female_build_farm"], "sources": ["women"]},
-  {"name": "messenger", "body": "dac_robe", "cloth": {"undyed-robe": 1}, "wears": ["common_head"], "rest": ["biped/base_healer_male"], "acts": ["elite"], "sources": ["messenger"]},
+  {"name": "messenger", "body": "dac_robe_hide", "cloth": {"bear-hide-robe": 1}, "wears": ["common_head", "bear_hood", "torch", "sun_staff"], "rest": ["biped/base_healer_male"], "acts": ["elite", "biped/dac_rite_victory", "biped/dac_rite_harvest"], "sources": ["messenger"]},
   {"name": "healer_b", "body": "dac_robe", "cloth": {"undyed-robe": 1}, "wears": ["common_head", "staff"], "rest": ["biped/base_healer_male"], "acts": ["elite"], "sources": ["priests"]},
   {"name": "healer_a", "body": "dac_robe", "cloth": {"undyed-robe": 1}, "wears": ["common_head", "staff", "cap"], "rest": ["biped/base_healer_male"], "acts": ["elite"], "sources": ["priests", "ranks"]},
   {"name": "healer_e", "body": "dac_robe", "cloth": {"undyed-robe": 1}, "wears": ["common_head", "staff", "cap"], "rest": ["biped/base_healer_male"], "acts": ["elite"], "sources": ["priests", "ranks"]},

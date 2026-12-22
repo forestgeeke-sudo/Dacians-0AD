@@ -2,8 +2,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """The Dacian economy and technologies as decided on 2026-12-21: where things are researched, who profits, and no research without effect."""
 import json, pathlib, sys
+import numpy as np
 import pytest
+from lxml import etree
+from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "tools"))
+from zeroad.pmd import read_psa                                             # noqa: E402
 from zeroad.templates import Templates                                      # noqa: E402
 from zeroad.validate import _match                                          # noqa: E402
 from zeroad.vfs import VFS                                                  # noqa: E402
@@ -62,6 +66,14 @@ def test_messenger(game):
         n = m.get_v(f"Upgrade/{plea}/Entity").replace("{civ}", "dac"); r = ent(T, n); g = r.get_v; assert float(m.get_v(f"Upgrade/{plea}/Time")) == 3 and str(seconds) in m.get_v(f"Upgrade/{plea}/Tooltip") and float(g("Health/Max")) / -float(g("Health/RegenRate")) == seconds and g("Health/Unhealable") == "true"
         assert g("Identity/Phenotype") and all(r.at(k) is None for k in ("Capturable", "Repairable", "TerritoryDecay", "RallyPoint"))      # without a phenotype the game cannot turn a person into it
         a = json.loads(v.read(f"simulation/data/auras/{g('Auras')}.json")); hit = lambda u: any(_match(x, classes(ent(T, "units/dac/" + u))) for x in a["affects"]); assert a["radius"] == 40 and hit(who) and not hit(not_who) and not a.get("stackable")
+        # the circle on the ground: shown while he pleads and while the fire burns, as wide as the aura; the plea has its own sound and one round of the animation outlasts it
+        k = plea.lower(); var = m.get_v(f"Upgrade/{plea}/Variant"); assert var == f"rite_{k}" and m.get_v(f"Sound/SoundGroups/{var}") == f"interface/dacian/plea_{k}.xml" and g("Sound/SoundGroups/upgraded") == f"interface/dacian/lit_{k}.xml" and g("Sound/SoundGroups/death") == "interface/dacian/fire_out.xml"
+        ring = f"props/structures/decals/dac_rite_ring_{k}.xml"; x = etree.fromstring(v.read(f"art/variants/biped/dac_{var}.xml")); an = x.find("animations/animation"); assert x.get("name") == an.get("name") == var and float(an.get("event")) < .1
+        psa = read_psa(v.read(v.mesh(an.get("file"), "psa", "art/animation/"))); assert len(psa.keys) * psa.frame_time / 1000 / (float(an.get("speed")) / 100) > 3.2
+        for part in (x, etree.fromstring(v.read("art/actors/" + g("VisualActor/Actor")))): p = part.find(f".//prop[@actor='{ring}']"); assert p.get("attachpoint") == "root" and p.get("selectable") == "false"
+        dec = etree.fromstring(v.read("art/actors/" + ring)).find(".//decal"); im = Image.open(ROOT / f"mods/dacians/art/textures/skins/structural/dac/rite_ring_{k}.png"); al = np.asarray(im)[im.height // 2, :, 3]; solid = np.flatnonzero(al > 230)
+        assert abs((im.width / 2 - solid[0]) / im.width * float(dec.get("width")) - a["radius"]) < 2.5 and np.asarray(im)[im.height // 2, im.width // 2, 3] == 0      # line at the edge, middle clear
+    wears = etree.fromstring(v.read("art/actors/" + m.get_v("VisualActor/Actor"))).xpath("//prop/@actor"); assert {"props/units/helmets/dac_bear_hood.xml", "props/units/weapons/dac_torch.xml", "props/units/standards/dac_sun_staff.xml"} <= set(wears)
 
 
 def test_a_unit_that_turns_into_a_building_counts_as_its_builder():

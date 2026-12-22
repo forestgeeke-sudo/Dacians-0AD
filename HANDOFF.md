@@ -25,6 +25,8 @@ Never edit generated files in `mods/dacians` by hand; the next build overwrites 
 | A boat's shape | `assets/dacian_set/ships.py` (its numbers and text: the unit template) | the same |
 | The battering ram's shape and movements | `assets/dacian_set/machines.py` (its numbers and text: the unit template) | the same |
 | The phone gallery | `tools/gallery/` | `python tools/gallery/build_gallery.py` |
+| The Messenger's circles on the ground | `assets/dacian_set/build_rings.py` (radius comes from the aura files) | `python assets/dacian_set/build_rings.py` |
+| Computed sounds (Messenger) | `assets/dacian_audio/made_sounds.py`; list `made` in `audio.json` | as the next row |
 | Sounds and music | `assets/dacian_audio/audio.json` | `python3 assets/dacian_audio/build_audio.py`; read `docs/AUDIO.md` |
 | A building's text, size or numbers | `assets/dacian_set/set.json` | the same, with `--convert-only` |
 | Bodies, weapons, caps | `assets/dacian_infantry/build.py` | the same script |

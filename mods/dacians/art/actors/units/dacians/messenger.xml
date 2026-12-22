@@ -3,20 +3,23 @@
   <castshadow/>
   <group>
     <variant frequency="1" name="Base">
-      <mesh>skeletal/dac/dac_robe.dae</mesh>
+      <mesh>skeletal/dac/dac_robe_hide.dae</mesh>
       <props>
         <prop actor="props/units/heads/dac_head.xml" attachpoint="head"/>
+        <prop actor="props/units/helmets/dac_bear_hood.xml" attachpoint="helmet"/>
+        <prop actor="props/units/weapons/dac_torch.xml" attachpoint="weapon_L"/>
+        <prop actor="props/units/standards/dac_sun_staff.xml" attachpoint="weapon_R"/>
       </props>
       <textures>
-        <texture file="skeletal/dac/dac_robe_norm.png" name="normTex"/>
-        <texture file="skeletal/dac/dac_robe_spec.png" name="specTex"/>
+        <texture file="skeletal/dac/dac_messenger_norm.png" name="normTex"/>
+        <texture file="skeletal/dac/dac_messenger_spec.png" name="specTex"/>
       </textures>
     </variant>
   </group>
   <group>
-    <variant frequency="1" name="undyed-robe">
+    <variant frequency="1" name="bear-hide-robe">
       <textures>
-        <texture file="skeletal/dac/dac_robe.png" name="baseTex"/>
+        <texture file="skeletal/dac/dac_messenger.png" name="baseTex"/>
       </textures>
     </variant>
   </group>
@@ -29,6 +32,8 @@
     <variant file="biped/attack_slaughter.xml"/>
     <variant file="biped/gather_praise.xml"/>
     <variant file="biped/death_infantry.xml"/>
+    <variant file="biped/dac_rite_victory.xml"/>
+    <variant file="biped/dac_rite_harvest.xml"/>
   </group>
   <material>player_trans_norm_spec.xml</material>
 </actor>

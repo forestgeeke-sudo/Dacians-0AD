@@ -21,7 +21,7 @@
    {"out": "units/dac/support_trader.png", "actor": "units/dacians/trader_r.xml", "select": ["undyed-tunic", "old-beard", "brown"], "span": 2.4, "lift": -0.45},
    {"out": "units/dac/support_civilian.png", "actor": "units/dacians/citizen_female.xml", "select": ["madder-dress", "headscarf", "dark-brown"], "span": 2.2, "lift": -0.42},
    {"out": "units/dac/support_healer.png", "actor": "units/dacians/healer_e.xml", "select": ["dark-brown", "full-beard"], "span": 2.35, "lift": -0.33},
-   {"out": "units/dac/messenger.png", "actor": "units/dacians/messenger.xml", "select": ["fair", "trimmed-beard"], "span": 2.35, "lift": -0.33},
+   {"out": "units/dac/messenger.png", "actor": "units/dacians/messenger.xml", "select": ["fair", "trimmed-beard"], "span": 2.6, "lift": 0.05, "right": -0.2, "look": [22, 8]},
    {"out": "units/dac/siege_ram.png", "actor": "units/dacians/siege_ram.xml", "focus": null, "at": [0, -1, 3.1], "tall": 9.2, "look": [-38, 14]},
    {"out": "units/dac/siege_oxybeles.png", "actor": "units/dacians/siege_oxybeles.xml", "focus": null, "at": [0, -0.3, 1.9], "tall": 5.6, "look": [-40, 14]},
    {"out": "units/dac/siege_oxybeles_packed.png", "actor": "units/dacians/siege_oxybeles_packed.xml", "focus": null, "at": [0, 0, 1.9], "tall": 7.5, "look": [-45, 14]},

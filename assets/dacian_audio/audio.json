@@ -11,6 +11,7 @@
   "male_attack": {"id": 517858, "preview": "517/517858_11074083", "by": "mf_gloom", "title": "TELV 152 Worker Attack grunt.mp3"},
   "female_labor": {"id": 507730, "preview": "507/507730_9875501", "by": "Keskaowl", "title": "EffortNoise.wav"}
  },
+ "made": ["messenger_ready", "messenger_tap_1", "messenger_tap_2", "plea_victory", "plea_harvest", "fire_flare", "harvest_bells", "low_drum", "fire_out"],
  "clips": {
   "smithy": [["smithy", 5.0, 1.57, 0, 1, 0.16]],
   "door": [["door", 3.53, 1.55, 0, 1, 0.12]],
@@ -24,15 +25,30 @@
   "male_attack_2": [["male_attack", 5.01, 0.48, 0, 1, 0.05]],
   "male_effort_1": [["male_labor", 2.77, 0.41, 0, 1, 0.05]],
   "male_effort_2": [["male_labor", 7.88, 0.49, 0, 1, 0.05]],
-  "female_effort_1": [["female_labor", 0, 0.329, 0, 1, 0.035]]
+  "female_effort_1": [["female_labor", 0, 0.329, 0, 1, 0.035]],
+  "messenger_ready": [["messenger_ready", 0, 2.9, 0, 1, 0.3]],
+  "messenger_tap_1": [["messenger_tap_1", 0, 0.7, 0, 1, 0.1]],
+  "messenger_tap_2": [["messenger_tap_2", 0, 0.7, 0, 1, 0.1]],
+  "plea_victory": [["plea_victory", 0, 3.0, 0, 1, 0.1]],
+  "plea_harvest": [["plea_harvest", 0, 3.0, 0, 1, 0.1]],
+  "lit_victory": [["low_drum", 0, 1.2, 0, 0.9, 0.2], ["fire_flare", 0, 2.2, 0, 0.8, 0.3], ["war_pipe", 0, 2.6, 0.25, 0.75, 0.5], ["group", 1.61, 2.6, 0.45, 1.9, 0.6]],
+  "lit_harvest": [["low_drum", 0, 1.2, 0, 0.7, 0.2], ["fire_flare", 0, 2.2, 0, 0.8, 0.3], ["harvest_bells", 0, 3.0, 0.3, 0.8, 0.6]],
+  "fire_out": [["fire_out", 0, 2.8, 0, 1, 0.5]]
  },
- "peaks_db": {"smithy": -6, "door": -8, "timber": -7, "horn": -8, "battle_cry": -9, "male_effort": -11, "female_effort": -11, "male_attack": -9, "male_fight": -9},
+ "peaks_db": {"smithy": -6, "door": -8, "timber": -7, "horn": -8, "battle_cry": -9, "male_effort": -11, "female_effort": -11, "male_attack": -9, "male_fight": -9, "messenger_ready": -6, "messenger_tap": -10, "plea_victory": -5, "plea_harvest": -10, "lit": -7, "fire_out": -6},
  "groups": {
   "interface/dacian/select_forge": {"like": "select", "clips": ["smithy"]},
   "interface/dacian/select_house": {"like": "select", "clips": ["door"]},
   "interface/dacian/complete_timber": {"like": "complete", "clips": ["timber"]},
   "interface/dacian/horn": {"like": "alarm", "clips": ["horn"], "gain": 0.6},
-  "interface/dacian/battle_cry": {"like": "alarm", "clips": ["battle_cry"], "gain": 0.7}
+  "interface/dacian/battle_cry": {"like": "alarm", "clips": ["battle_cry"], "gain": 0.7},
+  "interface/dacian/messenger_ready": {"like": "alarm", "clips": ["messenger_ready"], "gain": 0.7},
+  "interface/dacian/messenger_answer": {"like": "select", "clips": ["messenger_tap_1", "messenger_tap_2"], "gain": 0.8},
+  "interface/dacian/plea_victory": {"like": "world", "clips": ["plea_victory"]},
+  "interface/dacian/plea_harvest": {"like": "world", "clips": ["plea_harvest"]},
+  "interface/dacian/lit_victory": {"like": "alarm", "clips": ["lit_victory"], "gain": 0.75},
+  "interface/dacian/lit_harvest": {"like": "alarm", "clips": ["lit_harvest"], "gain": 0.75},
+  "interface/dacian/fire_out": {"like": "alarm", "clips": ["fire_out"], "gain": 0.6}
  },
  "voices": {
   "male": {"select": ["male_effort_1", "male_effort_2"], "walk": ["male_effort_1", "male_effort_2", "male_fight_1"], "attack": ["male_attack_1", "male_attack_2", "male_fight_1", "male_fight_2", "male_fight_3"], "build": ["male_effort_1", "male_effort_2"], "repair": ["male_effort_1", "male_effort_2"], "gather": ["male_effort_1", "male_effort_2"], "collect_treasure": ["male_effort_1"], "garrison": ["male_effort_2", "male_fight_1"], "heal": ["male_effort_1"], "trade": ["male_effort_1"]},

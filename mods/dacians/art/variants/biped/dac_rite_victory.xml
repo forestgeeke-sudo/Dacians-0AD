@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The three seconds in which the Messenger speaks his plea: arms raised, the circle of the coming fire on the ground. Slowed so that one round outlasts them and the sound starts once. The sound group rite_victory of his template plays at the event. -->
+<variant name="rite_victory">
+  <animations>
+    <animation event="0.02" file="biped/citizen/pray.dae" name="rite_victory" speed="70"/>
+  </animations>
+  <props>
+    <prop actor="props/structures/decals/dac_rite_ring_victory.xml" attachpoint="root" selectable="false"/>
+  </props>
+</variant>

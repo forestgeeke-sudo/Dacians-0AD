@@ -14,7 +14,7 @@ build, and copy the file list to `Music` in `dac.json` (a test compares them).
 
 ## Sounds
 
-Approved by the owner by ear; rejected and undecided candidates are not used. Records of the auditions: [first ideas](DACIAN_AUDIO_DESIGN.md),
+Recorded sounds were approved by the owner by ear; rejected and undecided candidates are not used. Records of the auditions: [first ideas](DACIAN_AUDIO_DESIGN.md),
 [recorded sounds](DACIAN_FOLEY_AUDITION_01.md), [voices](DACIAN_VOICE_AND_AUDIO_AUDIT.md); their scripts are in `tools/audio/` and are not part of the build.
 
 | Sound | Heard when |
@@ -25,6 +25,14 @@ Approved by the owner by ear; rejected and undecided candidates are not used. Re
 | War horn | a hero arrives; the civic centre raises the alarm |
 | Group battle cry | a draco trumpeter arrives; Draco Standards researched |
 | Male grunts and effort, one female effort | unit answers to orders |
+| Two drum strokes and a bell | the Messenger to Zalmoxis is ready |
+| Drum tap with jingles | the Messenger is selected or ordered |
+| Quickening drums / rising pipe | he pleads for Victory / for Harvest (heard by anyone looking there) |
+| Fire flares up with horn and shouts / with bells | the fire of Victory / of Harvest is lit |
+| Hiss, low drum, deep bell | one of the fires has gone out |
+
+The Messenger's drums, bells, pipe, jingles and fire are computed by `made_sounds.py` (list `made` in `audio.json`), not recorded; horn and shouts are the
+approved clips. **Nobody has judged these eight by ear yet**; they were checked for level, length and pitch range only.
 
 Unit answers are wordless on purpose: Dacian is almost unrecorded, and modern Romanian would be false. Before this, units answered in Greek, the game's
 default when a template names no language. The female voice has a single approved clip, so it repeats; more short ones like it are wanted.

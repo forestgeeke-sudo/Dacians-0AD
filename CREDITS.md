@@ -67,6 +67,9 @@ Changes: cut, filtered below 55 Hz, faded, level adjusted, two pieces of `timber
 | `male_attack_1, male_attack_2` | "TELV 152 Worker Attack grunt.mp3" | mf_gloom | [freesound.org/s/517858](https://freesound.org/s/517858/) |
 | `female_effort_1` | "EffortNoise.wav" | Keskaowl | [freesound.org/s/507730](https://freesound.org/s/507730/) |
 
+`messenger_ready`, `messenger_tap_1`, `messenger_tap_2`, `plea_victory`, `plea_harvest`, `lit_harvest`, `fire_out`: computed by `assets/dacian_audio/made_sounds.py`, our own work
+([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)). `lit_victory` mixes such sounds with the horn and the group shout above.
+
 The sound-group files (`.xml`) and `assets/dacian_audio/` are ours (GPL-2.0-or-later). Licences checked on the source pages on 2026-12-21.
 
 ## This project

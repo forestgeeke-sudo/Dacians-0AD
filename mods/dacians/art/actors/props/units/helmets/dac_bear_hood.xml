@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="base">
+      <textures>
+        <texture file="skeletal/dac/dac_messenger.png" name="baseTex"/>
+        <texture file="skeletal/dac/dac_messenger_norm.png" name="normTex"/>
+        <texture file="skeletal/dac/dac_messenger_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="dac_bear_hood">
+      <mesh>skeletal/dac/dac_bear_hood.dae</mesh>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

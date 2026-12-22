@@ -6,6 +6,7 @@
       <props>
         <prop actor="particle/flame_med.xml" attachpoint="flame"/>
         <prop actor="particle/smoke_small_light.xml" attachpoint="smoke"/>
+        <prop actor="props/structures/decals/dac_rite_ring_harvest.xml" attachpoint="root" selectable="false"/>
       </props>
       <textures>
         <texture file="structural/dac/dac_trim.png" name="baseTex"/>

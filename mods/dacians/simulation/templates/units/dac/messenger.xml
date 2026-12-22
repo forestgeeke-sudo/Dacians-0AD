@@ -20,6 +20,15 @@
     </Requirements>
     <Tooltip>Only one at a time. Lead him to where he is needed and choose a plea: after 3 seconds he is gone and a sacred fire burns in his place. Cannot be garrisoned.</Tooltip>
   </Identity>
+  <Sound>
+    <SoundGroups>
+      <trained>interface/dacian/messenger_ready.xml</trained>
+      <select>interface/dacian/messenger_answer.xml</select>
+      <order_walk>interface/dacian/messenger_answer.xml</order_walk>
+      <rite_victory>interface/dacian/plea_victory.xml</rite_victory>
+      <rite_harvest>interface/dacian/plea_harvest.xml</rite_harvest>
+    </SoundGroups>
+  </Sound>
   <TrainingRestrictions>
     <Category>Messenger</Category>
   </TrainingRestrictions>
@@ -27,11 +36,13 @@
     <Victory>
       <Entity>structures/{civ}/rite_victory</Entity>
       <Tooltip>For 45 seconds Soldiers within 40 meters +2 crush, hack, pierce resistance.</Tooltip>
+      <Variant>rite_victory</Variant>
       <Time>3</Time>
     </Victory>
     <Harvest>
       <Entity>structures/{civ}/rite_harvest</Entity>
       <Tooltip>For 90 seconds Workers within 40 meters +25% gather speed.</Tooltip>
+      <Variant>rite_harvest</Variant>
       <Time>3</Time>
     </Harvest>
   </Upgrade>

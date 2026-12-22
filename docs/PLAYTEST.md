@@ -65,6 +65,7 @@ A second match as another civilization against a Dacian bot shows whether the co
 - [ ] The six Dacian technologies can be researched and do what they say: ironworks 2, sanctuary 2, stronghold 2 ([list](DESIGN_DECISIONS.md))
 - [ ] Woodland Hamlet: civilians (not soldiers) can build it from the start, also outside the border; it adds 5 population, takes wood and food, and keeps its owner in neutral land
 - [ ] Messenger: after the technology the sanctuary trains one; his two buttons are easy to find and tell apart; after 3 seconds a fire burns in his place, soldiers or workers around it show an icon, and it goes out by itself after 45 or 90 seconds
+- [ ] Messenger: easy to find in a crowd (bear hide, sun staff, torch)? Circle clear on grass, snow and sand, gone when the fire is out, no hindrance when selecting units inside it? Sounds: do you know without looking which plea it is and when it ends? (nobody has heard them yet)
 - [ ] The barracks trains Draco Bearers from the town phase; after Foreign Engineers, a ram with one inside shows more crush damage and loses it again when he leaves
 - [ ] A Tower House adds 3 population and workers bring wood to it, also without being told; after Draco Standards, soldiers near a draco bearer walk faster
 

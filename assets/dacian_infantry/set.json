@@ -73,6 +73,39 @@
    ],
    "actor": "props/units/standards/dac_draco.xml",
    "no_center": true
+  },
+  {
+   "name": "dac_bear_hood",
+   "meshes": [
+    "dac_bear_hood"
+   ],
+   "actor": "props/units/helmets/dac_bear_hood.xml",
+   "no_center": true,
+   "textures": "textures/dac_messenger"
+  },
+  {
+   "name": "dac_torch",
+   "meshes": [
+    "dac_torch"
+   ],
+   "actor": "props/units/weapons/dac_torch.xml",
+   "no_center": true,
+   "textures": "textures/dac_messenger",
+   "props": [
+    [
+     "flame",
+     "particle/flame_firepit_1.xml"
+    ]
+   ]
+  },
+  {
+   "name": "dac_sun_staff",
+   "meshes": [
+    "dac_sun_staff"
+   ],
+   "actor": "props/units/standards/dac_sun_staff.xml",
+   "no_center": true,
+   "textures": "textures/dac_messenger"
   }
  ]
 }

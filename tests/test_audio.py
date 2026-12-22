@@ -28,6 +28,7 @@ def test_everything_is_credited():
     c = (R / "CREDITS.md").read_text()
     assert all(f'"{t["title"]}" Kevin MacLeod' in c and t["file"] in c for t in J["music"]["tracks"])
     assert all(f["by"] in c and f"freesound.org/s/{f['id']}" in c for f in J["freesound"].values())
+    made = {l for k, parts in J["clips"].items() if all(p[0] in J["made"] for p in parts) for l in [k]}; assert all(f"`{k}`" in c for k in made)      # computed sounds are named as our own
 
 
 @pytest.mark.skipif(not shutil.which("ffprobe"), reason="needs ffprobe")
@@ -40,7 +41,7 @@ def test_music_is_as_long_as_other_civilizations_have():
 
 
 def test_groups_follow_the_games_grammar(V):
-    g = etree.RelaxNG(etree.fromstring(V.read("audio/sound_group.rng"))); f = list((M / "audio").rglob("*.xml")); assert len(f) == 25
+    g = etree.RelaxNG(etree.fromstring(V.read("audio/sound_group.rng"))); f = list((M / "audio").rglob("*.xml")); assert len(f) == 32
     for p in f: assert g.validate(etree.fromstring(p.read_bytes())), f"{p.name}: {g.error_log}"
 
 

@@ -32,8 +32,8 @@
   <Sound>
     <SoundGroups>
       <select>attack/fire/crackling_fire.xml</select>
-      <upgraded>attack/fire/crackling_fire.xml</upgraded>
-      <death disable=""/>
+      <upgraded>interface/dacian/lit_harvest.xml</upgraded>
+      <death>interface/dacian/fire_out.xml</death>
     </SoundGroups>
   </Sound>
   <StatusBars>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by assets/dacian_set/build_rings.py. Radius 40 m, as in simulation/data/auras/structures/dac_rite_harvest.json -->
+<actor version="1">
+  <group>
+    <variant frequency="1" name="Base">
+      <decal width="86" depth="86" angle="0" offsetx="0" offsetz="0"/>
+      <textures>
+        <texture file="structural/dac/rite_ring_harvest.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>terrain_norm_spec.xml</material>
+</actor>

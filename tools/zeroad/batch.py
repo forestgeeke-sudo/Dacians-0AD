@@ -38,7 +38,7 @@ def actor(a, D, tex, props):
     def P(v, ps):
         if ps:
             p = etree.SubElement(v, "props")
-            for at, act in ps: etree.SubElement(p, "prop", **({"actor": act} if act else {}), attachpoint=at)       # no actor = remove the prop
+            for at, act, *at2 in ps: etree.SubElement(p, "prop", **({"actor": act} if act else {}), attachpoint=at, **(at2[0] if at2 else {}))       # no actor = remove the prop; third value = more attributes
     g = etree.SubElement(x, "group"); v = etree.SubElement(g, "variant", frequency="1", name="base"); a.get("defensive") and v.set("file", "structures/defensive_building.xml")
     P(v, a.get("props", [])); T({k: f for k, f in tex.items() if k != "aoTex"}, etree.SubElement(v, "textures")); g = etree.SubElement(x, "group")
     for m in a["meshes"]: v = etree.SubElement(g, "variant", frequency="1", name=m); etree.SubElement(v, "mesh").text = f"{D['group']}/{m}.dae"; a.get("ao", D.get("ao", 512)) and T({"aoTex": f"{D['group']}/ao/{m}.png"}, etree.SubElement(v, "textures"))
@@ -66,8 +66,12 @@ def template(a, D, fp, act, icon, vfs):
 
 
 def batch(vfs, manifest, only=(), jobs=4, blender_work=None):
-    mf = pathlib.Path(manifest).resolve(); D = json.loads(mf.read_text()); R = mf.parent; mod = ensure_mod(R / D["mod"], D.get("label")); work = pathlib.Path(blender_work or pathlib.Path.home() / f".cache/dacians-0ad/batch/{hashlib.sha1(str(mf).encode()).hexdigest()[:8]}"); skins = mod / "art/textures/skins"; tex = {}
-    for k, suf in (("baseTex", ""), ("normTex", "_norm"), ("specTex", "_spec")): s, d = R / f"{D['textures']}{suf}.png", f"{D['group']}/{pathlib.Path(D['textures']).name}{suf}.png"; (skins / d).parent.mkdir(parents=True, exist_ok=True); shutil.copy(s, skins / d); tex[k] = d
+    mf = pathlib.Path(manifest).resolve(); D = json.loads(mf.read_text()); R = mf.parent; mod = ensure_mod(R / D["mod"], D.get("label")); work = pathlib.Path(blender_work or pathlib.Path.home() / f".cache/dacians-0ad/batch/{hashlib.sha1(str(mf).encode()).hexdigest()[:8]}"); skins = mod / "art/textures/skins"
+    def sheet(name):                                                        # copies one texture sheet with its relief and shine maps
+        tex = {}
+        for k, suf in (("baseTex", ""), ("normTex", "_norm"), ("specTex", "_spec")): s, d = R / f"{name}{suf}.png", f"{D['group']}/{pathlib.Path(name).name}{suf}.png"; (skins / d).parent.mkdir(parents=True, exist_ok=True); shutil.copy(s, skins / d); tex[k] = d
+        return tex
+    tex = sheet(D["textures"]); own = {a["name"]: sheet(a["textures"]) for a in D["assets"] if a.get("textures") and (not only or a["name"] in only)}
     A = [a for a in D["assets"] if not only or a["name"] in only]; meshes = list({m: (a, m) for a in reversed(A) for m in reversed(a["meshes"])}.values())[::-1]      # each model once, for the first asset that uses it: two at a time would share a work folder
     def one(am):
         a, m = am; o = argparse.Namespace(source=str(R / D["models"] / f"{m}.glb"), name=m, max_tris=a.get("max_tris", 8000), uv="keep", tex=256, ao=a.get("ao", D.get("ao", 512)) or 64, scale=1.0, rotate=0.0, fit=0.0, no_center=a.get("no_center", False), work=str(work), min_overlap=.95, no_engine_check=False); rep, z, wd = prepare(o); M, check = write_mesh(o, rep, z, wd, mod, D["group"]); 
@@ -76,9 +80,9 @@ def batch(vfs, manifest, only=(), jobs=4, blender_work=None):
     with ThreadPoolExecutor(jobs) as ex: res = dict(ex.map(one, meshes))
     out = {}
     for a in A:
-        r0 = [res[m] for m in a["meshes"]]; rel = f"{D['actor_dir']}/{a['name']}.xml"; pts = set.intersection(*[set(r["props"]) for r in r0]); used = [p for p, _ in a.get("props", [])] + [p for s in a.get("states", {}).values() for p, _ in s]; miss = [p for p in used if p not in pts and p != "root"]
+        r0 = [res[m] for m in a["meshes"]]; rel = f"{D['actor_dir']}/{a['name']}.xml"; pts = set.intersection(*[set(r["props"]) for r in r0]); used = [p[0] for p in a.get("props", [])] + [p[0] for s in a.get("states", {}).values() for p in s]; miss = [p for p in used if p not in pts and p != "root"]
         if miss: raise SystemExit(f"{a['name']}: attach points missing in the model: {miss} (found {sorted(pts)})")
-        dump(actor(a, D, tex, pts), mod / "art/actors" / a.get("actor", rel)); info = dict(triangles=[r["tris"] for r in r0], vertices=[r["verts"] for r in r0], engine_error=[r["check"]["max_position_error"] for r in r0])
+        dump(actor(a, D, own.get(a["name"], tex), pts), mod / "art/actors" / a.get("actor", rel)); info = dict(triangles=[r["tris"] for r in r0], vertices=[r["verts"] for r in r0], engine_error=[r["check"]["max_position_error"] for r in r0])
         if a.get("template"):
             icon = f"structures/{D['civ']}/{a['name']}.png"; ip = mod / "art/textures/ui/session/portraits" / icon; ip.parent.mkdir(parents=True, exist_ok=True); save(Image.open(r0[0]["dir"] / f"{a['meshes'][0]}_icon.png"), ip); rp = r0[0]["rep"]; box = lambda k: [f(r["rep"][k][i] for r in r0) for i, f in enumerate((min, min, max, max))]; fp = footprint(box("solid"), box("outline"), max(r["rep"]["bounds"][1][2] for r in r0))
             for k in ("obstruction", "footprint"):

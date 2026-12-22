@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waiting for the owner's first playtest; Phase 3 work on looks, sound and music has started.** Phase 1 is complete (`reports/0AD_Phase_1_Technical_Report.md`).
+Updated 2026-12-22. Branch `phase-2-civilization`. **Phase 2 is built and waiting for the owner's first playtest; Phase 3 work on looks, sound and music has started.** Phase 1 is complete (`reports/0AD_Phase_1_Technical_Report.md`).
 
 | Phase 2 objective | State |
 |---|---|
@@ -10,7 +10,7 @@ Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 | Original infantry | **Done, and more:** 4 citizen foot soldiers in 3 ranks, falx warrior, noble guard, draco bearer, 2 riders, Roxolani lancer, villagers, priest, 4 heroes |
 | Bonuses and balance | **Done on paper:** 3 bonuses (one with a drawback), 6 technologies, 5 specific buildings (one of them extra: the Woodland Hamlet) (`docs/BALANCE.md`, `docs/DESIGN_DECISIONS.md`). Unproven in play |
 | Atlas demonstration map | **Done:** `dacians_showcase` |
-| Sound and music | **Done, not yet judged in play:** 7 pieces (26 minutes), 13 sounds, wordless unit replies (`docs/AUDIO.md`) |
+| Sound and music | **Done, not yet judged in play:** 7 pieces (26 minutes), 21 sounds (8 for the Messenger, unheard), wordless unit replies (`docs/AUDIO.md`) |
 | Graphics-card rendering | **Done** without touching drivers (`docs/GPU_RENDERING.md`) |
 | Production automations | **Done:** preview under the game's rules, pictures from one manifest, a table of who wears what, numbers beside the shipped civilizations, evidence for each asset, a first Asset Studio page (`docs/PRODUCTION.md`) |
 | Licences | **Applied.** Two questions open, see below |
