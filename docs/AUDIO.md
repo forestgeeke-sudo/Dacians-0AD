@@ -14,7 +14,8 @@ build, and copy the file list to `Music` in `dac.json` (a test compares them).
 
 ## Sounds
 
-Approved by the owner by ear (branch `audio-prototypes`); rejected and undecided candidates are not used.
+Approved by the owner by ear; rejected and undecided candidates are not used. Records of the auditions: [first ideas](DACIAN_AUDIO_DESIGN.md),
+[recorded sounds](DACIAN_FOLEY_AUDITION_01.md), [voices](DACIAN_VOICE_AND_AUDIO_AUDIT.md); their scripts are in `tools/audio/` and are not part of the build.
 
 | Sound | Heard when |
 |---|---|

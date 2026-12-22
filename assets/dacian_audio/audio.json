@@ -1,5 +1,5 @@
 {
- "comment": "Source of truth for all Dacian sound and music. Build: python assets/dacian_audio/build_audio.py. Clips: seconds in the source. Approved by the owner by ear, 21 December 2026 (branch audio-prototypes); the music was chosen by description and measurements, not by ear.",
+ "comment": "Source of truth for all Dacian sound and music. Build: python assets/dacian_audio/build_audio.py. Clips: seconds in the source. Approved by the owner by ear, 21 December 2026 (docs/DACIAN_VOICE_AND_AUDIO_AUDIT.md); the music was chosen by description and measurements, not by ear.",
  "freesound": {
   "smithy": {"id": 609757, "preview": "609/609757_11576705", "by": "LarsErikErtzgaardRingen", "title": "Blacksmith.wav"},
   "door": {"id": 393800, "preview": "393/393800_1654262", "by": "HowardV", "title": "short creaks creek creaky door open close.wav"},
