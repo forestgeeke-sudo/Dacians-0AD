@@ -22,12 +22,12 @@ def test_every_asset_has_a_page(ask, dac_vfs):
     N = S.names(dac_vfs); c, b, h = ask("/"); t = b.decode(); assert c == 200 and len(N) > 60 and all(f'href="/asset/{n}"' in t for n in N) and "<script" not in t and "default-src 'none'" in h["Content-Security-Policy"]
     with ThreadPoolExecutor(4) as ex: R_ = dict(zip(N, ex.map(lambda n: ask("/asset/" + n), N)))
     assert {n for n, r in R_.items() if r[0] != 200} == set(); own = [n for n in N if not S.borrowed(dac_vfs, n) and not S.shipped(dac_vfs, n) and S.subjects(dac_vfs, n)]; assert all(b"<dt>" in R_[n][1] for n in own) and len(own) > 40           # each original shows its evidence
-    assert [n for n in N if S.shipped(dac_vfs, n) and not S.borrowed(dac_vfs, n)] == [] and b"Stand-in." in R_["structures/dac/field"][1] and b"Stand-in." not in R_["units/dac/siege_ram"][1]
+    assert [n for n in N if S.shipped(dac_vfs, n) and not S.borrowed(dac_vfs, n)] == ["units/dac/catafalque"] and b"Stand-in." in R_["structures/dac/field"][1] and b"Stand-in." not in R_["units/dac/siege_ram"][1]
     for n, s in {"units/dac/ship_merchant": b"single trunks", "units/dac/siege_oxybeles_packed": b"Domitian", "units/dac/support_trader": b"No source is noted for traders"}.items(): assert n in N and s in R_[n][1], n and b"above all" in R_["structures/dac/forge"][1] and ask("/icon/structures/dac/house")[1][:4] == b"\x89PNG"
 
 
 def test_filters(ask):
-    t = ask("/?show=standins")[1].decode(); assert all(f'/asset/{n}"' in t for n in ("structures/dac/field", "units/dac/catafalque")) and "2 assets<" in t and "structures/dac/market" not in t; t = ask("/?q=falx")[1].decode(); assert "1 asset<" in t; assert b"&lt;b&gt;" in ask("/?q=%3Cb%3E")[1]
+    t = ask("/?show=standins")[1].decode(); assert all(f'/asset/{n}"' in t for n in ("structures/dac/field",)) and "1 asset<" in t and "structures/dac/market" not in t and "units/dac/catafalque" not in t; t = ask("/?q=falx")[1].decode(); assert "1 asset<" in t; assert b"&lt;b&gt;" in ask("/?q=%3Cb%3E")[1]
 
 
 def test_other_pages_and_names_are_refused(ask):

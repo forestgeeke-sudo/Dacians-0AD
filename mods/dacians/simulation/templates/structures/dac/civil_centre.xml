@@ -16,9 +16,6 @@
   <Obstruction>
     <Static width="23.0" depth="25.0"/>
   </Obstruction>
-  <Researcher>
-    <Technologies datatype="tokens">dac_terraces</Technologies>
-  </Researcher>
   <Sound>
     <SoundGroups>
       <alert_raise>interface/dacian/horn.xml</alert_raise>

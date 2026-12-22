@@ -6,10 +6,10 @@ The owner's list of gameplay ideas (21 December 2026) was a pool to choose from,
 
 | Technology | Where, when, cost | Effect | Evidence | Comparable to |
 |---|---|---|---|---|
-| Carpathian Terraces *(new)* | civic centre, village, 200 wood 100 stone, 40 s | houses, storehouses, farmsteads, fields −20% build time, +10% health | artificial terraces, walls up to 12 m (catalogue p. 168, 197) | Carthage's Colonization, −25% time and cost |
+| Carpathian Terraces *(new)* | storehouse, village, 200 wood 100 stone, 40 s | houses, storehouses, farmsteads, fields −20% build time, +10% health | artificial terraces, walls up to 12 m (catalogue p. 168, 197) | Carthage's Colonization, −25% time and cost |
 | The Deathless | sanctuary, town, 400 food 200 metal | infantry +5% health | Herodotus 4.94 | Athenian and Spartan hoplites +10% |
-| Sacred Mountain *(new)* | sanctuary, town, 200 food 200 stone, 40 s | healers +20% healing, +10% speed | Strabo 7.3.5, Cogaeonum | shared healing technology, −20% time |
-| Foreign Engineers | arsenal, town, 300 food 300 metal | unlocks bolt shooters | Dio 67.7, 68.9 | others have them without a technology |
+| Sacred Mountain *(new)* | sanctuary, town, 200 food 200 stone, 40 s | healers +20% base healing (the fixed gains from ranks are not multiplied), +10% speed | Strabo 7.3.5, Cogaeonum | shared healing technology, −20% time |
+| Foreign Engineers | ironworks, town, 200 food 200 metal | unlocks bolt shooters | Dio 67.7, 68.9 | others have them without a technology |
 | Curved Iron | ironworks, city, 400 food 400 metal | swordsmen +15% damage | curved blades (p. 131–135) | Iberian and Mauryan variant, a further +20% for swordsmen |
 | Cap-Wearers *(new)* | stronghold, city, 500 food 300 metal, 50 s | champion infantry −20% training time, **but** citizen infantry +10% | Dio 68.9, Jordanes: the *pileati* | Seleucid Parade of Daphne, −20% without a drawback |
 | Draco Standards *(new)* | stronghold, city, 200 wood 300 metal, 40 s | draco bearers gain a second aura: soldiers within 30 m +8% speed | Trajan's Column | unlocked aura, like the Germanic Grove of Fetters |
@@ -40,10 +40,19 @@ The owner's list of gameplay ideas (21 December 2026) was a pool to choose from,
 | Royal Ironworks | forge | technologies −10% metal; costs 100 stone more, 25% longer to build |
 | Great Sanctuary | temple | two religious technologies; 100 wood and 200 stone instead of 300 stone |
 | Mountain Stronghold | fortress | garrison 25 instead of 20, 12 arrows instead of 10; costs 50 stone more, builds slower; three technologies |
-| Tower House | stone tower | +3 population: these towers were homes; costs 50 wood more |
+| Tower House | stone tower | +3 population: these towers were homes; takes wood deliveries (a game idea, not evidence); costs 50 wood more |
 | Great Round Sanctuary | wonder | standard numbers, original model at real size (29.4 m) |
 
 They replace the standard types instead of adding new ones, so nothing extra has to be built to keep up, and the computer player can use them. In the overview the first four appear as specific structures.
+
+## Review of 21 December 2026
+
+A second AI model read all rules and numbers against the 15 shipped civilizations. Its proposals were checked in the game's files; the first two groups below were applied.
+
+- **Mistakes corrected:** the dock sold two technologies for ships the Dacians do not have; Foreign Engineers was a town technology in a city building; the relic of *Capture the Relic* still gave Gallic bonuses (now: workers carry 5 more wood and stone).
+- **A more Dacian economy:** Tower Houses take wood; the wood bonus belongs to civilians only; Terraces moved to the storehouse, where it competes with other gathering technologies; Foreign Engineers cheaper.
+- **Waiting for the first match:** Decebalus as an attacking hero only (capture instead of building health), Burebista for citizen soldiers only, Mountain Cisterns healing 2 instead of 3, team discount for walls only.
+- **Advised against:** new units, a stone thrower, a stronger falx, speed for all infantry, forest or height bonuses.
 
 ## Heroes
 

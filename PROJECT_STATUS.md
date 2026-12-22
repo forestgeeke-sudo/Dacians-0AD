@@ -17,14 +17,14 @@ Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 | Match test | **Not done, by design.** Only the owner may play: `docs/PLAYTEST.md` |
 
 ## Checks
-`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 78 pass. Every original building and unit was looked at in Atlas on the graphics card.
+`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 83 pass. Every original building and unit was looked at in Atlas on the graphics card.
 
 ## Look-over of 2026-12-21
-Every building, boat, unit, portrait, icon and the emblem was compared with the shipped civilizations. Changed: own battering ram, 11 technology and bonus icons, wolf-headed emblem, larger wolf standards (also on tower roofs), riveted helmet for the Roxolani, sun-disc saddle cloth, browner roof tiles. No balance number changed.
+Every building, boat, unit, portrait, icon and the emblem was compared with the shipped civilizations. Changed: own battering ram, 11 technology and bonus icons, wolf-headed emblem, larger wolf standards (also on tower roofs), riveted helmet for the Roxolani, sun-disc saddle cloth, browner roof tiles. No balance number changed then; the rules review of the same day did change some ([list](docs/DESIGN_DECISIONS.md#review-of-21-december-2026)).
 Not looked at: construction and damage stages.
 
 ## Still borrowed
-2 templates use the game's shared models: field and catafalque ([list](docs/STANDINS.md)). Many civilizations share the field and all share the catafalque, so they stay.
+The field ([list](docs/STANDINS.md)) and the model of the relic cart are the game's shared ones. Many civilizations share the field and all share the cart, so they stay.
 The bolt shooter's machine and cart are the game's Greek ones; its crew is Dacian. Heads, horses, spears, bows, animations and combat sounds are the game's own, used by reference. Music, unit replies, horn, battle cry, smithy, door and timber sounds are ours to ship (docs/AUDIO.md).
 
 No source is noted yet for spears and javelins, women's dress, traders, or the market, stable and corral ([evidence](docs/EVIDENCE.md)).

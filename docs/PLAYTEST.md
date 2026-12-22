@@ -3,7 +3,7 @@
 For a person with 0 A.D. **0.28.0** from Flatpak on Linux.
 
 > **Nobody has played this yet.** No match has been run, by people or by AI. The files pass our checks and the buildings and soldiers show correctly in the scenario editor, but
-> whether the civilization *plays* properly is unverified. That is what you are testing. Units, heroes, buildings, sounds and music are our own or licensed for the mod. The field and the hero's catafalque use the game's shared look ([list](STANDINS.md)); the bolt shooter is the game's Greek machine with a Dacian crew.
+> whether the civilization *plays* properly is unverified. That is what you are testing. Units, heroes, buildings, sounds and music are our own or licensed for the mod. The field and the relic cart use the game's shared look ([list](STANDINS.md)); the bolt shooter is the game's Greek machine with a Dacian crew.
 
 ## 1. Install
 
@@ -57,13 +57,13 @@ A second match as another civilization against a Dacian bot shows whether the co
 - [ ] Towers shoot, and soldiers can enter and leave
 
 **Soldiers**
-- [ ] Swordsman, spearman, javelin thrower, bowman and both riders walk, fight, gather, build and die naturally
+- [ ] Swordsman, spearman, javelin thrower and bowman walk, fight, gather, build and die naturally; both riders fight and hunt (riders never build)
 - [ ] Weapons and shields stay in the hands; cloak and tunic do not tear
 - [ ] Common, advanced and elite ranks are easy to tell apart (nothing, cloak, cloak and cap)
 - [ ] Falx warrior: swings the two-handed blade properly, is deadly in melee and falls quickly to arrows
 - [ ] Noble guard, draco bearer, Roxolani lancer and the four heroes can be trained (barracks, fortress, stable)
-- [ ] The eight Dacian technologies can be researched and do what they say: civic centre 1, ironworks 1, sanctuary 2, arsenal 1, stronghold 3 ([list](DESIGN_DECISIONS.md))
-- [ ] A Tower House adds 3 population; after Draco Standards, soldiers near a draco bearer walk faster
+- [ ] The eight Dacian technologies can be researched and do what they say: storehouse 1, ironworks 2, sanctuary 2, stronghold 3 ([list](DESIGN_DECISIONS.md))
+- [ ] A Tower House adds 3 population and workers bring wood to it, also without being told; after Draco Standards, soldiers near a draco bearer walk faster
 
 **Feel**
 - [ ] At normal distance you can tell the buildings apart, and Dacians from Gauls

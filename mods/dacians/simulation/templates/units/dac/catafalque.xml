@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/catafalque">
-  <!-- TEMPORARY stand-in for units/gaul/catafalque: replace with original content. -->
+<Entity parent="template_unit_catafalque">
+  <Auras datatype="tokens">
+    units/catafalques/dac_catafalque
+  </Auras>
   <Identity>
     <Civ>dac</Civ>
     <GenericName>Dacian Catafalque</GenericName>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
+    <History>Large storage jars stood in the towers and fortress rooms of the Orastie Mountains, and their walls consumed great quantities of timber and stone. This relic, a game invention, stands for the labour behind them.</History>
     <Lang>dacian</Lang>
   </Identity>
 </Entity>

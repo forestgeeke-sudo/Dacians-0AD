@@ -19,13 +19,14 @@ The evidence points at strong walls and towers, forests, curved blades, and alli
 
 | Element | Effect | Comparable to |
 |---|---|---|
-| Timber (civilization bonus) | +10% wood gathering | Gallic harvester, +10% grain (paid technology) |
+| Timber (civilization bonus) | civilians +10% wood gathering (0.77 a second; soldiers stay at 0.75) | Gallic harvester, +10% grain (paid technology) |
 | Mountain strongholds (civilization bonus) | city walls and stone towers +20% health | Han walls +50% health; Greek buildings +10% |
 | Mountain Kingdom (civilization bonus) | structures +10% capture points; warships and cavalry train 15% slower | Greek buildings +10% health and capture points, no drawback |
 | Team bonus | towers, fortresses, walls −15% stone | other team bonuses, 10–50% |
-| Curved Iron (forge, city phase, 400 food 400 metal) | swordsmen +15% melee damage | Iberian/Mauryan sword technology, +20% |
+| Curved Iron (ironworks, city phase, 400 food 400 metal, 360 after the discount) | swordsmen +15% melee damage | Iberian/Mauryan sword technology, +20% |
 | Deathless (temple, town phase, 400 food 200 metal) | infantry +5% health | Spartan and Athenian hoplite technology, +10% for hoplites |
-| Foreign Engineers (arsenal, town phase, 300 food 300 metal) | unlocks bolt shooters, trained from the city phase | Athens, Carthage, Rome and Sparta have them in the city phase and Macedon in the town phase, all without a technology |
+| Tower House | also accepts wood, so a defended settlement can follow the forest | no shipped tower takes resources |
+| Foreign Engineers (ironworks, town phase, 200 food 200 metal, 180 after the ironworks discount) | unlocks bolt shooters, trained from the city phase | Athens, Carthage, Rome and Sparta have them in the city phase and Macedon in the town phase, all without a technology |
 | Five more technologies, four special buildings | see [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | listed there |
 | Draco Bearer (champion, 300 resources) | soldiers within 20 m +10% damage | Gallic trumpeter, enemy soldiers within 20 m −10% damage |
 | Decebalus | soldiers within 60 m +10% damage and speed; towers, fortresses, walls +15% health | Alexander, +10% damage +15% speed |
@@ -39,22 +40,34 @@ The evidence points at strong walls and towers, forests, curved blades, and alli
 
 Same price as a standard champion swordsman (220 resources, 80 metal) and the same health.
 
-| | Standard sword champion | Falx warrior | Strongest shipped sword champion (Rome) |
+| | Standard sword champion (also Rome's) | Falx warrior | Rome's Praetorian Guard, scenario maps only |
 |---|---|---|---|
 | Damage per second | 21.3 hack | 26 hack | 33.3 hack |
 | Resistance hack / pierce | 6 / 6 | 5 / 3 | 6 / 6 |
-| Walking speed | 9.5 | 10.4 | 9.5 |
+| Walking speed | 9.5 | 10.45 | 9.5 |
 | Duel value (1.00 = even) | 1.43 | 1.52 | 2.01 |
 | Survival under arrows (1.00 = average) | 1.15 | 0.84 | 1.03 |
 
-It beats the standard sword champion narrowly (kills in 14.5 s, dies in 15.9 s), loses to the strongest Roman and Spartan champions, and falls about a quarter faster to arrows. With Curved Iron its duel value is about 1.75, still below those two before *their* technologies.
+It beats the standard sword champion narrowly (kills in 14.5 s, dies in 15.9 s), loses to the strongest Spartan champion, and falls about a quarter faster to arrows. With Curved Iron its duel value is about 1.75. The Praetorian Guard would beat it, but no building trains it and no trainable unit is promoted to it; in a match Rome has the standard champion.
+
+## Against Rome and Carthage
+
+Seconds until one kills the other, face to face, without technologies, counters included (`Bonuses` in the templates).
+
+| Ours | Rome: champion foot | Rome: champion horse | Carthage: Sacred Band foot | Carthage: Sacred Band horse | Carthage: war elephant |
+|---|---|---|---|---|---|
+| Falx warrior: kills in / dies in | 14.5 / 15.9 | 18.8 / 14.1 | 14.5 / 16.5 | 16.9 / 17.4 | 58.6 / 14.4 |
+| Noble guard | 20.3 / 17.6 | 10.1 / 15.7 | 20.3 / 20.3 | 10.0 / 21.4 | 90.3 / 15.6 |
+| Roxolani lancer | 21.4 / 28.3 | 15.1 / 25.2 | 21.4 / 13.7 | 15.0 / 20.5 | 94.8 / 23.6 |
+
+Citizen soldiers are equal in all three. Rome adds catapults, onagers and ram and siege ships; Carthage adds elephants, slingers, mercenaries, catapults and the same ships. The Dacians answer with champion foot, armoured lancers, a larger fortress and tougher walls.
 
 An earlier version (20 hack + 6 crush) lost to the standard swordsman, because champions resist crushing damage strongly. It was replaced.
 
 ## Questions for playtesting
 
 1. Do archers and slingers stop falx warriors easily enough, or too easily?
-2. Is +10% wood from the first minute too strong together with cheap wooden buildings?
+2. Is a Tower House at the forest worth it beside a storehouse, or is it always the right choice? Can wounded workers still enter it easily (garrison key), now that a right click delivers wood?
 3. Do walls and towers make the Dacians dull to attack? Reduce Decebalus' second effect first.
 4. Is a falx attack with Decebalus, a draco bearer and Curved Iron (1.39 times the damage) stoppable at equal cost?
 5. Is Curved Iron always bought? If so, raise the cost before lowering the effect.

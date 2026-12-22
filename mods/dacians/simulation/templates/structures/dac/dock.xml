@@ -15,6 +15,9 @@
   <Obstruction>
     <Static width="10.0" depth="22.0"/>
   </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens">-warship_ramming_attack -warship_siege_attack</Technologies>
+  </Researcher>
   <Sound>
     <SoundGroups>
       <constructed>interface/dacian/complete_timber.xml</constructed>

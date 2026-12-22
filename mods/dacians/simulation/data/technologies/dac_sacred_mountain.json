@@ -18,7 +18,7 @@
 	"requirementsTooltip": "Unlocked in Town Phase.",
 	"icon": "dac_sacred_mountain.png",
 	"researchTime": 40,
-	"tooltip": "Healers +20% healing strength and +10% movement speed.",
+	"tooltip": "Healers +20% base healing strength and +10% movement speed.",
 	"modifications": [
 		{
 			"value": "Heal/Health",

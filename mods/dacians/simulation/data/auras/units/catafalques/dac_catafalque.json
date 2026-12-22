@@ -1,0 +1,18 @@
+{
+	"type": "global",
+	"affects": [
+		"Worker"
+	],
+	"modifications": [
+		{
+			"value": "ResourceGatherer/Capacities/wood",
+			"add": 5
+		},
+		{
+			"value": "ResourceGatherer/Capacities/stone",
+			"add": 5
+		}
+	],
+	"auraName": "Stores of the Mountain Forts",
+	"auraDescription": "Workers +5 wood and stone capacity."
+}

@@ -15,6 +15,9 @@
   <Obstruction>
     <Static width="11.0" depth="12.5"/>
   </Obstruction>
+  <Researcher>
+    <Technologies datatype="tokens">dac_terraces</Technologies>
+  </Researcher>
   <Sound>
     <SoundGroups>
       <constructed>interface/dacian/complete_timber.xml</constructed>

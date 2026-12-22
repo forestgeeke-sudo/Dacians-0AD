@@ -6,7 +6,7 @@
 		"civ": "dac"
 	},
 	"icon": "dac_timber.png",
-	"tooltip": "Workers +10% wood gather rate.",
+	"tooltip": "Civilians +10% wood gather rate.",
 	"modifications": [
 		{
 			"value": "ResourceGatherer/Rates/wood.tree",
@@ -14,6 +14,6 @@
 		}
 	],
 	"affects": [
-		"Worker"
+		"Civilian"
 	]
 }
