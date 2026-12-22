@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dacian civilization gallery</title>
+<meta name="claude:search" content="A phone-friendly gallery of a fan-made Dacian civilization for the strategy game 0 A.D. Scroll large pictures of every building, boat, soldier, hero, weapon and icon, play the seven music tracks, and tap each sound effect to hear it with the game's own volume and pitch. Dark pine-green look; an asset sheet or lookbook for a game mod.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Alegreya:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121a15);--ink:light-dark(#18211b,#eef0e6);--dim:light-dark(#515c53,#a9b5a8);--line:light-dark(#d3d9d2,#2e3b32);--pine:#1c3527;--lime:#e9e6da;--brass:#e8b04a;--blue:light-dark(#22459e,#9db7ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.05;margin:0}h1{font-size:clamp(38px,9vw,60px)}h2{font-size:clamp(32px,7vw,44px)}h3{font-size:20px;line-height:1.2;margin:0}h3 i{font-weight:400;color:var(--dim)}
+p{margin:6px 0 0;max-width:68ch}a{color:var(--blue)}img{display:block;max-width:100%;height:auto}code{font-size:14px;overflow-wrap:anywhere}
+header{background:var(--pine);color:var(--lime)}header>img{width:100%;max-height:62vh;object-fit:cover}header div,.in,footer{max-width:760px;margin:auto;padding:22px 16px 26px}header p{font-size:18px}
+nav{position:sticky;top:0;z-index:2;background:var(--pine);display:flex;overflow-x:auto;gap:2px;padding:0 8px;scrollbar-width:none}nav a{flex:none;color:var(--lime);text-decoration:none;padding:13px 10px;font-weight:700}nav a:focus-visible,.row:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
+section{border-bottom:1px solid var(--line)}.in>p{color:var(--dim)}
+.cards{max-width:760px;margin:auto;padding-bottom:8px}article{padding-bottom:26px}figure{margin:0;position:relative}article>figure img,.row img{width:100%}figcaption{position:absolute;left:0;bottom:0;background:var(--pine);color:var(--lime);padding:4px 12px;font-size:15px}
+.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;scrollbar-width:thin}.row figure{flex:0 0 90%;scroll-snap-align:start}
+.t{padding:12px 16px 0;display:flow-root}.icon{display:block;width:64px;height:64px;border-radius:6px;background:#26332b url(img/icons.webp) 0 0/512px auto}.t .icon{float:right;margin:0 0 8px 12px}.tag{font-weight:700;color:var(--blue)}
+ul{list-style:none;margin:0 auto;padding:0 16px 20px;max-width:760px}li{padding:14px 0;border-top:1px solid var(--line)}.it li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}.d{color:var(--dim);font-size:15px}
+.hear{width:64px;min-height:64px;border-radius:50%;border:0;background:var(--brass);color:#1b1505;font:700 16px "Alegreya Sans",sans-serif;cursor:pointer}.hear.on{background:var(--pine);color:var(--lime);box-shadow:inset 0 0 0 3px var(--brass)}
+audio{width:100%;height:48px;margin-top:8px;display:block}.big{display:block;width:100%;min-height:56px;border:0;border-radius:8px;background:var(--brass);color:#1b1505;font:700 19px "Alegreya Sans",sans-serif;cursor:pointer;margin-top:14px}
+details{max-width:760px;margin:auto;padding:0 16px 24px}summary{font-weight:700;font-size:18px;min-height:44px;padding:10px 0;cursor:pointer}details ul{padding:0}footer{font-size:16px}footer li{padding:6px 0;border:0}footer ul{padding:0}footer h2{font-size:28px}
+#err{color:light-dark(#a11,#ff9d8a)}
+</style></head><body>
+<header>{{HERO}}<div><h1>The Dacians</h1><p>Every piece made so far for the 0 A.D. mod: tap a name below, or scroll. Where a row holds several pictures, swipe it sideways.</p></div></header>
+<nav aria-label="Sections"><a href="#music">Music</a><a href="#sounds">Sounds</a><a href="#buildings">Buildings</a><a href="#boats">Boats</a><a href="#people">People</a><a href="#heroes">Heroes</a><a href="#gear">Gear</a><a href="#technologies">Technologies</a><a href="#borrowed">Borrowed</a><a href="#credits">Credits</a></nav>
+<main>
+<section id="music"><div class="in"><h2>Music</h2><p>These are the very files the mod ships, not converted again. In a match the game shuffles the seven tracks and plays them one after another, at 20% of full volume unless you change the setting.</p><button class="big" id="shuffle" data-t="{{TRACKS}}">Play all, shuffled as in a match</button><p id="now" role="status"></p></div><ul>{{MUSIC}}</ul></section>
+<section id="sounds"><div class="in"><h2>Sound effects</h2><p>The round buttons do what the game does: pick a clip, then vary volume and pitch a little each time. Tap twice to hear the difference. All of these sound equally loud wherever you look on the map.</p><p id="err" role="status"></p></div><ul class="it">{{SOUNDS}}</ul>
+<div class="in"><h2>Unit answers</h2><p>Wordless on purpose: too little of the Dacian language survives to write honest phrases.</p></div><ul class="it">{{ANSWERS}}</ul>
+<details><summary>The 13 clips on their own, unchanged</summary><ul>{{CLIPS}}</ul></details>
+<div class="in"><p>Weapon hits, footsteps, animals, chopping, mining and all other sounds are the game’s own and are not on this page.</p></div></section>
+<section id="buildings"><div class="in"><h2>Buildings</h2><p>All are original models. Blue marks the player’s colour. The small picture is the icon in the game.</p></div><div class="cards">{{BUILDINGS}}</div></section>
+<section id="boats"><div class="in"><h2>Boats</h2></div><div class="cards">{{BOATS}}</div></section>
+<section id="people"><div class="in"><h2>People</h2><p>Bodies, clothes, shields, caps and curved blades are ours. Heads, horses, spears, bows and movements are the game’s own.</p></div><div class="cards">{{PEOPLE}}</div></section>
+<section id="heroes"><div class="in"><h2>Heroes</h2><p>No portrait of them survives that shows their gear for certain; their looks are our interpretation.</p></div><div class="cards">{{HEROES}}</div></section>
+<section id="gear"><div class="in"><h2>Gear, emblem and banner</h2></div><div class="cards">{{GEAR}}</div></section>
+<section id="technologies"><div class="in"><h2>Technologies</h2><p>Eight that only the Dacians can research.</p></div><ul class="it">{{TECHS}}</ul><div class="in"><h2>Civilization bonuses</h2><p>Active from the start of a match.</p></div><ul class="it">{{BONUSES}}</ul></section>
+<section id="borrowed"><div class="in"><h2>Not ours yet</h2><p>These still show models that come with the game.</p></div><div class="cards">{{BORROWED}}</div></section>
+</main>
+<footer id="credits"><h2>Credits</h2><p>A fan project, not made, checked or endorsed by Wildfire Games.</p>
+<p><b>Pictures:</b> our models and textures, CC BY-SA 3.0. They also show heads, horses, weapons, terrain and icons from <a href="https://play0ad.com">0 A.D.</a> by Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+<p><b>Music:</b> {{TITLES}} by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons: By Attribution 4.0</a>. Changes: level adjusted, converted from MP3 to Ogg Vorbis.</p>
+<p><b>Sounds:</b> recordings from Freesound, all <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, cut and levelled:</p><ul>{{FREESOUND}}</ul><p>Much of the art, code and text was made with AI assistants (Claude, by Anthropic).</p></footer>
+<script>
+{
+  const $ = q => document.querySelector(q), all = q => [...document.querySelectorAll(q)], rnd = (a, b) => a + Math.random() * (b - a);
+  const solo = new Audio(), list = new Audio(); let btn = null, queue = [], on = false;
+  const say = t => { $('#now').textContent = t; };
+  const stopSolo = () => { solo.pause(); btn?.classList.remove('on'); btn = null; };
+  const stopList = () => { on = false; list.pause(); $('#shuffle').textContent = 'Play all, shuffled as in a match'; say(''); };
+  const fail = x => { if (x?.name !== 'AbortError') $('#err').textContent = 'This browser could not play the sound (' + (x?.message || 'unknown reason') + ').'; };
+  const others = me => all('audio').forEach(a => a !== me && a.pause());
+  all('.hear').forEach(b => b.addEventListener('click', () => {
+    stopSolo(); stopList(); others();
+    const c = b.dataset.c.split(' '), g = b.dataset.g.split(' ').map(Number), p = b.dataset.p.split(' ').map(Number);
+    solo.src = 'audio/' + c[Math.floor(Math.random() * c.length)]; solo.preservesPitch = false; solo.volume = rnd(...g); solo.defaultPlaybackRate = solo.playbackRate = rnd(...p);
+    btn = b; b.classList.add('on'); $('#err').textContent = ''; solo.play().catch(fail);
+  }));
+  solo.addEventListener('ended', stopSolo);
+  all('audio').forEach(a => a.addEventListener('play', () => { stopSolo(); stopList(); others(a); }));
+  const next = () => {
+    if (!queue.length) { queue = JSON.parse($('#shuffle').dataset.t); for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [queue[i], queue[j]] = [queue[j], queue[i]]; } }
+    const [f, t] = queue.shift(); list.src = 'audio/' + f; say('Now playing: ' + t); list.play().catch(x => { if (x?.name !== 'AbortError') { stopList(); say('This browser could not play the music.'); } });
+  };
+  list.addEventListener('ended', () => on && next());
+  $('#shuffle').addEventListener('click', () => { if (on) return stopList(); stopSolo(); others(); on = true; $('#shuffle').textContent = 'Stop the music'; next(); });
+}
+</script></body></html>

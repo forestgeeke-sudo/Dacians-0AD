@@ -44,6 +44,12 @@ def test_groups_follow_the_games_grammar(V):
     for p in f: assert g.validate(etree.fromstring(p.read_bytes())), f"{p.name}: {g.error_log}"
 
 
+def test_the_volume_we_ask_for_is_the_one_the_engine_uses():
+    for p in (M / "audio").rglob("*.xml"):                                  # with RandGain, Gain alone does nothing
+        x = etree.fromstring(p.read_bytes()); v = lambda k: float(x.findtext(k, "nan"))
+        assert x.findtext("RandGain") != "1" or v("GainUpper") == v("Gain") and .8 * v("Gain") <= v("GainLower") <= v("Gain"), p.name
+
+
 def test_units_answer_in_dacian_and_nothing_is_missing(V):
     T = Templates(V)
     for p in (M / "simulation/templates/units/dac").glob("*.xml"):

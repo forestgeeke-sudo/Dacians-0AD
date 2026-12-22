@@ -36,7 +36,8 @@ def clip(item):
 
 KIND = {"select": dict(Distanceless=1, Gain=1, Priority=70), "complete": dict(Distanceless=1, HeardBy="owner", Gain=1, Priority=30), "alarm": dict(Omnipresent=1, HeardBy="owner", Gain=1, Priority=100), "voice": dict(Distanceless=1, Gain=.8, Priority=100)}
 def group(path, kind, clips, gain=None):
-    f = dict(KIND[kind]); f.update(Gain=gain or f["Gain"]); f.update(ConeGain=1, Looping=0, RandOrder=1, RandGain=1, RandPitch=1); f.update(dict(PitchUpper=1.08, PitchLower=.92) if kind == "voice" else dict(PitchUpper=1.03, PitchLower=.97)); f.update(Threshold=1, Path="audio/dacian/")
+    # with RandGain the engine ignores Gain and draws from GainLower to GainUpper, 0.8 to 1 unless given (SoundGroup.cpp)
+    f = dict(KIND[kind]); f.update(Gain=gain or f["Gain"]); f.update(ConeGain=1, Looping=0, RandOrder=1, RandGain=1, GainUpper=f["Gain"], GainLower=round(.9 * f["Gain"], 2), RandPitch=1); f.update(dict(PitchUpper=1.08, PitchLower=.92) if kind == "voice" else dict(PitchUpper=1.03, PitchLower=.97)); f.update(Threshold=1, Path="audio/dacian/")
     p = OUT / f"{path}.xml"; p.parent.mkdir(parents=True, exist_ok=True); p.write_text('<?xml version="1.0" encoding="utf-8" standalone="no" ?>\n<SoundGroup>\n' + "".join(f"\t<{k}>{v}</{k}>\n" for k, v in f.items()) + "".join(f"\t<Sound>{c}.ogg</Sound>\n" for c in clips) + "</SoundGroup>\n")
 
 
