@@ -13,6 +13,9 @@ Blender and Python (README, "Install"). Execution mode: solo (chosen 2026-12-21)
 ## Next step
 The owner plays the first match (`docs/PLAYTEST.md`). Until there are results, continue with Phase 3 in `ROADMAP.md`. Read `docs/DESIGN_DECISIONS.md` before changing any technology, bonus or special building.
 
+## After every change: push
+Other computers follow the default branch on GitHub and update their installed mod by themselves within minutes. So: tests and validator clean, **commit, push**, then reinstall on the computer you work on (README, "Install"). What is not pushed reaches nobody, and what is pushed is played: do not push a broken `mods/dacians` to the default branch.
+
 ## Where things are made
 Never edit generated files in `mods/dacians` by hand; the next build overwrites them.
 
