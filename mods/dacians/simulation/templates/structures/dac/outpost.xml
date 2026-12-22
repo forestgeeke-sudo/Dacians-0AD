@@ -10,7 +10,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>Watchtowers stood on the heights around the fortress of Blidaru, usually with a few courses of limestone below and a timber frame filled with clay above. This lighter lookout on trunks is an interpretation.</History>
-    <Icon>structures/dac/outpost.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="5.5" depth="5.5"/>

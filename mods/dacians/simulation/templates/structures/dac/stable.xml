@@ -16,7 +16,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>No Dacian stable has been identified. The open stalls, hay loft and log tack room are an interpretation in the local way of building with timber.</History>
-    <Icon>structures/dac/stable.png</Icon>
   </Identity>
   <Loot>
     <wood>50</wood>

@@ -122,6 +122,11 @@
    "ours": "The fire, the two pleas and everything they do in the game. The rite itself is not shown."
   }
  },
+ "own_icons": [
+  "woodland_hamlet",
+  "rite_victory",
+  "rite_harvest"
+ ],
  "assets": [
   {
    "name": "house",

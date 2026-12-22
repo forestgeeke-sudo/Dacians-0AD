@@ -4,7 +4,6 @@
     <Civ>dac</Civ>
     <GenericName>Murus Dacicus</GenericName>
     <History>Limestone-faced walls tied with oak beams protected the fortresses of the Orastie Mountains, a UNESCO World Heritage site since 1999.</History>
-    <Icon>structures/dac/wall_long.png</Icon>
   </Identity>
   <WallSet>
     <Templates>

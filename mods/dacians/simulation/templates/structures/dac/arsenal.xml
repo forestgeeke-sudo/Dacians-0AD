@@ -10,7 +10,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>Cassius Dio writes that Domitian sent Decebalus craftsmen of every kind, peaceful and warlike, and that captured engines had to be surrendered in the peace of AD 102. The workshop itself is an interpretation.</History>
-    <Icon>structures/dac/arsenal.png</Icon>
     <Tooltip>Construct Battering Rams and Bolt Shooters. Research siege engine technologies.</Tooltip>
   </Identity>
   <Obstruction>

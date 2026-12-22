@@ -10,7 +10,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>Timber store with a loading gable. Iron blooms, dressed limestone and felled fir recall the workshops of the Orastie Mountains.</History>
-    <Icon>structures/dac/storehouse.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="11.0" depth="12.5"/>

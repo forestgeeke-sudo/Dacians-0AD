@@ -8,7 +8,6 @@
     <Civ>dac</Civ>
     <GenericName>Curtain Tower</GenericName>
     <History>Three of the four corner towers of Blidaru were eight metres square, the fourth seven, with limestone walls about two metres thick.</History>
-    <Icon>structures/dac/wall_tower.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="8.0" depth="8.0"/>

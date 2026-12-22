@@ -11,7 +11,6 @@
     <Civ>dac</Civ>
     <GenericName>Great Round Sanctuary</GenericName>
     <History>The largest round building known in Dacia, 29.4 metres across, on terrace XI of Sarmizegetusa Regia: 104 andesite blocks, thirty groups of six tall pillars and a low one, and a clay-walled room under a conical shingle roof. A round andesite altar stood close by.</History>
-    <Icon>structures/dac/wonder.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="33.0" depth="42.0"/>

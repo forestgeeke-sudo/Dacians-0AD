@@ -17,7 +17,6 @@
     <Civ>dac</Civ>
     <GenericName>Royal Ironworks</GenericName>
     <History>Sarmizegetusa Regia was one of the most important metalworking centres of temperate Europe in the first century AD; a forge workshop stood on its terrace VIII. The furnaces, charcoal and roof louver here are an interpretation.</History>
-    <Icon>structures/dac/forge.png</Icon>
     <Classes datatype="tokens">CivSpecific</Classes>
     <Tooltip>Research attack and resistance technologies for 10% less metal, but costs 100 stone more than other Forges.</Tooltip>
   </Identity>

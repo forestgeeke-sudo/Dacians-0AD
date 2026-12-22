@@ -23,7 +23,6 @@
     <Civ>dac</Civ>
     <GenericName>Mountain Stronghold</GenericName>
     <History>After Blidaru and Costesti: corner towers, an entrance led through a tower, limestone-faced walls and a dwelling tower for the lord inside. Only the lower courses survive; what stands above them is an interpretation.</History>
-    <Icon>structures/dac/fortress.png</Icon>
     <Classes datatype="tokens">CivSpecific</Classes>
     <Tooltip>Train Draco Bearers and Heroes. Holds 25 instead of 20 units and shoots 2 more arrows, but costs 50 stone more than other Fortresses.</Tooltip>
   </Identity>

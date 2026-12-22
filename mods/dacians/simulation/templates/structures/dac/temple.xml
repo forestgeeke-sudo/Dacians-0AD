@@ -17,7 +17,6 @@
     <Civ>dac</Civ>
     <GenericName>Great Sanctuary</GenericName>
     <History>After the largest limestone sanctuary on terrace XI of Sarmizegetusa Regia, where four rows of fifteen plinths carried timber columns and a stair flanked by walls led up from the south. The clay-walled inner room and the roof are an interpretation.</History>
-    <Icon>structures/dac/temple.png</Icon>
     <Classes datatype="tokens">CivSpecific</Classes>
     <Tooltip>Train Priests, and after its technology the Messenger to Zalmoxis. Research healing and religious technologies.</Tooltip>
   </Identity>

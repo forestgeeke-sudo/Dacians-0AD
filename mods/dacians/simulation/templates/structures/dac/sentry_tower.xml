@@ -10,7 +10,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>A log tower on a fieldstone foot, simpler than the watchtowers around Blidaru, which had limestone below and timber and clay above. The open fighting floor is an interpretation.</History>
-    <Icon>structures/dac/sentry_tower.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="6.5" depth="6.0"/>

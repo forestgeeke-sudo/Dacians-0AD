@@ -11,7 +11,6 @@
     <Civ>dac</Civ>
     <GenericName>House</GenericName>
     <History>Two-room beam house on a stone base with a shingle roof, after the terrace houses of Sarmizegetusa Regia. Only the smaller room was plastered with clay.</History>
-    <Icon>structures/dac/house.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="12.0" depth="8.0"/>

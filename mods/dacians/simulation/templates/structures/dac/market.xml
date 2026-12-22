@@ -10,7 +10,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>No market building has been identified on the Dacian sites. This yard with its store hall, stalls and weighing beam is an interpretation; the painted jars follow finds from the capital.</History>
-    <Icon>structures/dac/market.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="20.0" depth="21.0"/>

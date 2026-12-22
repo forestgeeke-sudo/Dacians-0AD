@@ -57,7 +57,8 @@ def template(a, D, fp, act, icon, vfs):
     t = etree.Element("Entity", parent=a["parent"]); w, d = fp["obstruction"]; ob = {"Static": {"@width": f"{w:.1f}", "@depth": f"{d:.1f}"}}; base = {"Footprint": {"Square": {"@width": f"{fp['footprint'][0]:.1f}", "@depth": f"{fp['footprint'][1]:.1f}"}, "Height": fp["height"]}, "Identity": {"Civ": D["civ"]}, "StatusBars": {"HeightOffset": fp["bar"]}, "VisualActor": {"Actor": act}}
     for k, j in (("GenericName", "generic_name"), ("SpecificName", "specific_name"), ("History", "history")):
         if a.get(j): base["Identity"][k] = a[j]
-    base["Identity"]["Icon"] = icon; extra = a.get("extra", {})
+    if icon: base["Identity"]["Icon"] = icon                               # else the one of the parent, shared by all civilizations
+    extra = a.get("extra", {})
     if "Obstruction" not in extra: base["Obstruction"] = ob
     if a.get("auto_stages", True): base["Health"] = {"SpawnEntityOnDeath": pick(vfs, "rubble", w, d)}; base["VisualActor"]["FoundationActor"] = pick(vfs, "foundation", w, d)
     if a.get("turrets"):
@@ -84,7 +85,9 @@ def batch(vfs, manifest, only=(), jobs=4, blender_work=None):
         if miss: raise SystemExit(f"{a['name']}: attach points missing in the model: {miss} (found {sorted(pts)})")
         dump(actor(a, D, own.get(a["name"], tex), pts), mod / "art/actors" / a.get("actor", rel)); info = dict(triangles=[r["tris"] for r in r0], vertices=[r["verts"] for r in r0], engine_error=[r["check"]["max_position_error"] for r in r0])
         if a.get("template"):
-            icon = f"structures/{D['civ']}/{a['name']}.png"; ip = mod / "art/textures/ui/session/portraits" / icon; ip.parent.mkdir(parents=True, exist_ok=True); save(Image.open(r0[0]["dir"] / f"{a['meshes'][0]}_icon.png"), ip); rp = r0[0]["rep"]; box = lambda k: [f(r["rep"][k][i] for r in r0) for i, f in enumerate((min, min, max, max))]; fp = footprint(box("solid"), box("outline"), max(r["rep"]["bounds"][1][2] for r in r0))
+            icon = f"structures/{D['civ']}/{a['name']}.png" if a["name"] in D.get("own_icons", [a["name"]]) else None
+            if icon: ip = mod / "art/textures/ui/session/portraits" / icon; ip.parent.mkdir(parents=True, exist_ok=True); ip.exists() or save(Image.open(r0[0]["dir"] / f"{a['meshes'][0]}_icon.png"), ip)      # a better one may come from assets/pictures.json
+            rp = r0[0]["rep"]; box = lambda k: [f(r["rep"][k][i] for r in r0) for i, f in enumerate((min, min, max, max))]; fp = footprint(box("solid"), box("outline"), max(r["rep"]["bounds"][1][2] for r in r0))
             for k in ("obstruction", "footprint"):
                 if a.get(k): fp[k] = tuple(a[k])
             if a.get("height"): fp["height"] = a["height"]

@@ -8,7 +8,6 @@
     <Civ>dac</Civ>
     <GenericName>Murus Dacicus</GenericName>
     <History>Two faces of dressed limestone, tied by timber beams set in swallow-tail sockets, with a fill of earth and rubble. The stone is preserved to about two metres; whether clay and timber or more stone stood above it is debated.</History>
-    <Icon>structures/dac/wall_long.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="36.0" depth="5.0"/>

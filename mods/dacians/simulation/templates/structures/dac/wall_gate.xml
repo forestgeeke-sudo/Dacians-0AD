@@ -8,7 +8,6 @@
     <Civ>dac</Civ>
     <GenericName>Fortified Gate</GenericName>
     <History>Gates were set beside or inside towers so that attackers exposed a flank. The width of the passage is a concession to the game.</History>
-    <Icon>structures/dac/wall_gate.png</Icon>
   </Identity>
   <Obstruction>
     <Obstructions>

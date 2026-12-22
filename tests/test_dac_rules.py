@@ -76,6 +76,22 @@ def test_messenger(game):
     wears = etree.fromstring(v.read("art/actors/" + m.get_v("VisualActor/Actor"))).xpath("//prop/@actor"); assert {"props/units/helmets/dac_bear_hood.xml", "props/units/weapons/dac_torch.xml", "props/units/standards/dac_sun_staff.xml"} <= set(wears)
 
 
+def test_building_icons_are_the_shared_ones(game):
+    """all civilizations show the same icon for the same building, so players find it at once; only what nobody else has gets its own"""
+    v, T = game; names = {n for n in T.names() if n.startswith("structures/")}; icon = lambda n: ent(T, n).get_v("Identity/Icon"); own = set()
+    for n in sorted(x for x in names if x.startswith("structures/dac/")):
+        others = {icon(n.replace("/dac/", f"/{c}/")) for c in ("gaul", "rome", "athen", "pers") if n.replace("/dac/", f"/{c}/") in names}
+        if others: assert {icon(n)} == others, n
+        else: own.add(n.split("/")[-1]); assert icon(n).startswith("structures/dac/")
+    assert own == {"woodland_hamlet", "rite_victory", "rite_harvest"} == {p.stem for p in (ROOT / "mods/dacians/art/textures/ui/session/portraits/structures/dac").glob("*.png")}
+
+
+def test_draco_bearer_needs_the_town_and_not_the_champion_technology(game):
+    v, T = game; assert words(ent(T, "units/dac/champion_infantry_trumpeter"), "Identity/Requirements/Techs") == ["phase_town"]
+    assert all("units/{civ}/champion_infantry_trumpeter" in words(ent(T, "structures/dac/" + b), "Trainer/Entities") for b in ("barracks", "fortress"))
+    assert all(words(ent(T, "units/dac/champion_infantry_" + u), "Identity/Requirements/Techs") == ["unlock_champion_infantry"] for u in ("swordsman", "spearman"))
+
+
 def test_a_unit_that_turns_into_a_building_counts_as_its_builder():
     from zeroad.validate import validate
     r = validate(ROOT / "mods/dacians"); assert not [w for w in r.get("warnings", r.get("warn", [])) if "rite_" in w]

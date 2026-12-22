@@ -10,7 +10,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>Arrian writes that the people along the Danube had many boats made from single trunks, for fishing, for visiting each other and for piracy. The landing stage and boathouse are an interpretation.</History>
-    <Icon>structures/dac/dock.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="10.0" depth="22.0"/>

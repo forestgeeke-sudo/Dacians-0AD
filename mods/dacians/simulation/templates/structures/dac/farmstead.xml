@@ -10,7 +10,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>Round clay-walled house with a circular porch and a shingle roof, after the round house on terrace V of Sarmizegetusa Regia. The raised granary and the wattle yard are an interpretation.</History>
-    <Icon>structures/dac/farmstead.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="15.0" depth="13.0"/>

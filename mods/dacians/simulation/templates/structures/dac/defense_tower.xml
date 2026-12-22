@@ -16,7 +16,6 @@
     <Civ>dac</Civ>
     <GenericName>Tower House</GenericName>
     <History>The dwelling towers of Costesti-Cetatuie had thick limestone bases, walls of lightly fired brick and tiled roofs; an outside stair led to the upper door. At Blidaru only the stone bases survived.</History>
-    <Icon>structures/dac/defense_tower.png</Icon>
     <Classes datatype="tokens">CivSpecific DropsiteWood</Classes>
     <Tooltip>+3 population space and a dropsite for wood, but costs 50 more wood than other Stone Towers. Garrison Infantry for additional arrows.</Tooltip>
   </Identity>

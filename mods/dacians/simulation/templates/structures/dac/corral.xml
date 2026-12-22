@@ -10,7 +10,6 @@
   <Identity>
     <Civ>dac</Civ>
     <History>A wattle pen with a lean-to shelter, the simplest enclosure for a mountain farm. It follows no particular find.</History>
-    <Icon>structures/dac/corral.png</Icon>
   </Identity>
   <Obstruction>
     <Static width="10.0" depth="18.0"/>

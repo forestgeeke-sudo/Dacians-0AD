@@ -36,7 +36,7 @@ def test_dacian_mod_has_no_errors(): r = validate(MOD); assert r["errors"] == []
 def mini(tmp_path):
     """Smallest mod that has a building: the Dacian house, small enough to break and validate again quickly."""
     m = tmp_path / "mini"
-    for f in ("mod.json", "simulation/data/civs/dac.json", "simulation/templates/structures/dac/house.xml", "art/actors/structures/dacians/house.xml", "art/textures/ui/session/portraits/structures/dac/house.png", *(f"art/textures/skins/structural/dac/dac_trim{s}.png" for s in ("", "_norm", "_spec")), *(f"art/meshes/structural/dac/house_{x}.dae" for x in "ab"), *(f"art/textures/skins/structural/dac/ao/house_{x}.png" for x in "ab")):
+    for f in ("mod.json", "simulation/data/civs/dac.json", "simulation/templates/structures/dac/house.xml", "art/actors/structures/dacians/house.xml", *(f"art/textures/skins/structural/dac/dac_trim{s}.png" for s in ("", "_norm", "_spec")), *(f"art/meshes/structural/dac/house_{x}.dae" for x in "ab"), *(f"art/textures/skins/structural/dac/ao/house_{x}.png" for x in "ab")):
         (m / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(MOD / f, m / f)
     shutil.copytree(MOD / "audio", m / "audio"); return m
 
@@ -87,9 +87,8 @@ def manifest(tmp_path, **change):
 @blender
 def test_batch_rebuilds_the_house_exactly(vfs, tmp_path):
     r = B.batch(vfs, manifest(tmp_path), ["house"], blender_work=tmp_path / "wk"); assert list(r) == ["house"] and max(r["house"]["engine_error"]) < 1e-4; new = tmp_path / "m"
-    made = {p.relative_to(new).as_posix() for p in new.rglob("*") if p.is_file()} - {"mod.json"}; assert len(made) == 10                  # 2 meshes, 2 + 3 textures, actor, template, icon
-    for f in made:
-        if not f.endswith("house.png"): assert (new / f).read_bytes() == (MOD / f).read_bytes(), f              # the icon is a render and may differ slightly between Blender versions
+    made = {p.relative_to(new).as_posix() for p in new.rglob("*") if p.is_file()} - {"mod.json"}; assert len(made) == 9                  # 2 meshes, 2 + 3 textures, actor, template; no icon, it uses the shared one
+    for f in made: assert (new / f).read_bytes() == (MOD / f).read_bytes(), f
 
 
 @blender
