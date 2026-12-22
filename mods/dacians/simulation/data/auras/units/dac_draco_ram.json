@@ -1,0 +1,15 @@
+{
+	"type": "garrison",
+	"requiredTechnology": "dac_foreign_engineers",
+	"affects": [
+		"DacianRam"
+	],
+	"modifications": [
+		{
+			"value": "Attack/Melee/Damage/Crush",
+			"multiply": 1.4
+		}
+	],
+	"auraName": "At the Battering Beam",
+	"auraDescription": "Garrisoned in a Battering Ram: +40% crush damage. More Draco Bearers in one ram add nothing."
+}

@@ -107,6 +107,7 @@ Compared with `assets/dacian_set/buildings.py`.
 
 | Building | Matches | Mismatch |
 |---|---|---|
+| **woodland_hamlet** | log hut on a stone footing, open shed with split logs, raised clay store, drying rack | Smaller and rougher than the House. The grouping, the crossed gable boards and the rack: nothing in these pages |
 | **farmstead** | round house: clay walls on a frame, circular porch, shingle roof, stone footing | Room 6.5 m across and porch 1.7 m deep instead of 6 m and 2 m. Raised granary, hayrick and yard: nothing in these pages |
 | **house_a, house_b** | two rooms, stone base, notched beams, one plastered room, shingle, plain gable | The small porch is not reported for this house. Rooms 6.4 and 3.9 m long instead of 7 and 5 |
 | **defense_tower** | stone base, brick above, tiles, outside stair, ground-floor door | Base 3.5 m high (evidence 1.8-2 m). Brick shows for 0.9 m, then plaster. Top at 17 m, while the brick stood about 5-6 m. 7.8 m wide, the size of a corner tower, not of a dwelling tower. |

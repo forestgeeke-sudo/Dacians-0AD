@@ -19,7 +19,7 @@
     <History>Sarmizegetusa Regia was one of the most important metalworking centres of temperate Europe in the first century AD; a forge workshop stood on its terrace VIII. The furnaces, charcoal and roof louver here are an interpretation.</History>
     <Icon>structures/dac/forge.png</Icon>
     <Classes datatype="tokens">CivSpecific</Classes>
-    <Tooltip>Research attack and resistance technologies for 10% less metal and recruit Foreign Engineers, but costs 100 stone more than other Forges.</Tooltip>
+    <Tooltip>Research attack and resistance technologies for 10% less metal, but costs 100 stone more than other Forges.</Tooltip>
   </Identity>
   <Obstruction>
     <Static width="12.0" depth="7.5"/>

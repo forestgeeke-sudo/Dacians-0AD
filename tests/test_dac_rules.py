@@ -31,9 +31,29 @@ def allowed(r):
 
 def test_where_things_are_researched(game):
     T = game[1]; at = {n: words(ent(T, "structures/dac/" + n), "Researcher/Technologies") for n in ("storehouse", "civil_centre", "forge", "arsenal", "dock")}
-    assert "dac_terraces" in at["storehouse"] and "dac_terraces" not in at["civil_centre"] and {"dac_curved_iron", "dac_foreign_engineers"} <= set(at["forge"]) and "dac_foreign_engineers" not in at["arsenal"]
+    assert {"dac_curved_iron", "dac_foreign_engineers"} <= set(at["forge"]) and "dac_foreign_engineers" not in at["arsenal"]
     assert "gather_lumbering_ironaxes" in at["storehouse"] and "siege_attack" in at["arsenal"] and "warship_arrow_attack" in at["dock"]                                        # the shared ones are still there
-    assert {"phase_city", "dac_foreign_engineers"} <= set(words(ent(T, "units/dac/siege_oxybeles_packed"), "Identity/Requirements/Techs"))
+    assert set(words(ent(T, "units/dac/siege_oxybeles_packed"), "Identity/Requirements/Techs")) == {"phase_city"}
+
+
+def test_woodland_hamlet(game):
+    """extra building: housing and dropsite in one, also in neutral land; only civilians build it, it holds nobody and claims no land"""
+    T = game[1]; h = ent(T, "structures/dac/woodland_hamlet"); g = h.get_v
+    assert words(h, "BuildRestrictions/Territory") == ["own", "neutral"] and (g("BuildRestrictions/Distance/FromClass"), g("BuildRestrictions/Distance/MinDistance"), g("TerritoryDecay/Territory")) == ("Hamlet", "50", "enemy")
+    assert (g("Population/Bonus"), g("ResourceDropsite/Types"), g("ResourceDropsite/Sharable"), words(h, "Identity/Requirements/Techs")) == ("5", "food wood", "false", ["phase_village"]) and {"Village", "Hamlet", "DropsiteWood"} <= classes(h)
+    assert all(h.at(k) is None for k in ("GarrisonHolder", "TerritoryInfluence", "RallyPoint", "BuildingAI")); b = "structures/{civ}/woodland_hamlet"
+    assert b in words(ent(T, "units/dac/support_civilian"), "Builder/Entities") and not any(b in words(ent(T, f"units/dac/infantry_{n}_b"), "Builder/Entities") for n in ("spearman", "swordsman", "javelineer", "archer"))
+
+
+def test_draco_bearer_in_town_phase_and_at_the_ram(game):
+    """trained from the town phase at the barracks; inside our own ram, after Foreign Engineers, +40% crush damage, once"""
+    v, T = game; d, r = ent(T, "units/dac/champion_infantry_trumpeter"), ent(T, "units/dac/siege_ram"); a = json.loads(v.read("simulation/data/auras/units/dac_draco_ram.json"))
+    assert words(d, "Identity/Requirements/Techs") == ["phase_town"] and "units/{civ}/champion_infantry_trumpeter" in words(ent(T, "structures/dac/barracks"), "Trainer/Entities")
+    assert {"units/ram_garrison", "units/dac_draco", "units/dac_draco_ram"} <= set(words(d, "Auras")) and (a["type"], a["requiredTechnology"], a.get("stackable", False)) == ("garrison", "dac_foreign_engineers", False) and a["modifications"] == [{"value": "Attack/Melee/Damage/Crush", "multiply": 1.4}]
+    assert any(_match(x, classes(r)) for x in a["affects"]) and not any(_match(x, classes(ent(T, "units/rome/siege_ram"))) for x in a["affects"]) and set(words(r, "GarrisonHolder/List")) & classes(d) and float(r.get_v("Attack/Melee/Damage/Crush")) > 0
+
+
+def test_decebalus_only_attacks(game): assert [x for x in words(ent(game[1], "units/dac/hero_decebalus"), "Auras") if "decebalus" in x] == ["units/heroes/dac_hero_decebalus_1"]
 
 
 def test_tower_house_takes_wood_and_nothing_else(game):

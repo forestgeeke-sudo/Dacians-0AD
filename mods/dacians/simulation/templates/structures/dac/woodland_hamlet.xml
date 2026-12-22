@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_structure_economic">
+  <BuildRestrictions>
+    <Territory>own neutral</Territory>
+    <Distance>
+      <FromClass>Hamlet</FromClass>
+      <MinDistance>50</MinDistance>
+    </Distance>
+  </BuildRestrictions>
+  <Capturable>
+    <CapturePoints>200</CapturePoints>
+  </Capturable>
+  <Cost>
+    <BuildTime>45</BuildTime>
+    <Resources>
+      <wood>100</wood>
+    </Resources>
+  </Cost>
+  <Footprint>
+    <Square width="15.0" depth="11.0"/>
+    <Height>4.2</Height>
+  </Footprint>
+  <Health>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_3x3</SpawnEntityOnDeath>
+    <Max>400</Max>
+  </Health>
+  <Identity>
+    <Civ>dac</Civ>
+    <GenericName>Woodland Hamlet</GenericName>
+    <History>Timber dwellings stood on terraces all around the forts of the Orastie Mountains. A hamlet that gathers wood and food beyond the border is an interpretation.</History>
+    <Icon>structures/dac/woodland_hamlet.png</Icon>
+    <Classes datatype="tokens">CivSpecific DropsiteFood DropsiteWood Hamlet</Classes>
+    <VisibleClasses datatype="tokens">Village</VisibleClasses>
+    <Requirements>
+      <Techs datatype="tokens">phase_village</Techs>
+    </Requirements>
+    <Tooltip>+5 population space and a dropsite for food and wood. Build in own or neutral territory, at least 50 meters from other Hamlets. Cannot be garrisoned.</Tooltip>
+  </Identity>
+  <Loot>
+    <wood>20</wood>
+  </Loot>
+  <Obstruction>
+    <Static width="13.0" depth="9.0"/>
+  </Obstruction>
+  <Population>
+    <Bonus>5</Bonus>
+  </Population>
+  <RallyPoint disable=""/>
+  <ResourceDropsite>
+    <Types>food wood</Types>
+    <Sharable>false</Sharable>
+  </ResourceDropsite>
+  <Sound>
+    <SoundGroups>
+      <constructed>interface/dacian/complete_timber.xml</constructed>
+      <select>interface/dacian/select_house.xml</select>
+    </SoundGroups>
+  </Sound>
+  <StatusBars>
+    <HeightOffset>8.4</HeightOffset>
+  </StatusBars>
+  <TerritoryDecay>
+    <Territory>enemy</Territory>
+  </TerritoryDecay>
+  <Vision>
+    <Range>20</Range>
+  </Vision>
+  <VisualActor>
+    <Actor>structures/dacians/woodland_hamlet.xml</Actor>
+    <FoundationActor>structures/fndn_4x2.xml</FoundationActor>
+  </VisualActor>
+</Entity>

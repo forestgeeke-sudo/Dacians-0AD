@@ -93,6 +93,29 @@ def storehouse(K):
     K.logpile(-4.9, -3.9, 2.6, (3, 2), .27, "x"); K.shield((x1, y0 - .24, 2.6), .8, 1.25); K.cloth((mx - .85, y0 - .12, 4.42), (mx + .85, y0 - .12, 4.42), .95); K.weather()
 
 
+def woodland_hamlet(K):
+    """Outlying homestead that gathers wood and food: low log hut, open shed full of split logs, small raised store, rack of drying hides. The house and the stores have evidence; the hamlet as a collecting place is a game idea."""
+    x0, x1, y0, y1 = -6.0, -1.9, -1.3, 4.1; plinth(K, x0 - .25, x1 + .25, y0 - .25, y1 + .25, .4); q = rect(x0, x1, y0, y1); mx = (x0 + x1) / 2; zw = 2.75
+    K.logwall(q[0], q[1], .4, zw, 5, (0, -1), [(1.4, 2.7, 2.35)]); [K.logwall(q[i], q[(i + 1) % 4], .4, zw, 5, o, shift=.5 * (i % 2)) for i, o in ((1, (1, 0)), (2, (0, 1)), (3, (-1, 0)))]
+    K.gable(x0, x1, y0, y1, zw - .12, 5.9, "shingle", "y", .8, "plank", 2.4, sag=.14, wall=zw); K.door((mx, y0 - .04, .4), 1.15, 1.85); K.box((mx, y0 - .6, .18), (1.7, .7, .3), "ashlar", 2, 0, "d"); K.window((x0 - .14, 1.6, 1.75), .7, .65, (-1, 0))
+    for s in (-1, 1): K.beam((mx - s * .55, y0 - .84, 5.5), (mx + s * .62, y0 - .84, 6.9), .14)      # crossed gable boards
+    K.shield((x1 - .45, y0 - .27, 1.9), .7, 1.1)
+    a, b, c, d = -1.0, 6.2, 1.5, 4.5; zf, zb = 3.35, 2.25                    # open shed, high side to the front
+    for x in (a, (a + b) / 2, b): K.post((x, c), -.3, zf, .28, 0); K.post((x, d), -.3, zb, .26, 0)
+    K.beam((a - .4, c, zf + .05), (b + .4, c, zf + .05), .26); K.beam((a - .4, d, zb + .05), (b + .4, d, zb + .05), .24); K.slope((b + .5, d + .6, zb - .02), (a - .5, d + .6, zb - .02), (b + .5, c - .75, zf + .48), (a - .5, c - .75, zf + .48), "shingle", 4, 2.4)
+    K.masonry((b, d), (a, d), 0, zb, "plank", (0, 1, 0)); K.masonry((a, d - .06), (b, d - .06), 0, zb, "plank", (0, -1, 0))
+    K.logpile(.75, 3.35, 3.0, (6, 5, 4, 3), .24, "x"); K.logpile(4.4, 3.35, 3.0, (6, 5, 4, 3, 2), .24, "x"); [K.beam((x, 2.0, -.2), (x, 2.0, 1.75), .13) for x in (-.6, 2.15, 3.0, 5.85)]
+    X, Y, h = 4.7, -2.3, 1.15; [K.log((X + i, Y + j, -.4), (X + i, Y + j, 1.2), .17, .14, 6, (0, 0)) for i in (-h, h) for j in (-h, h)]; [K.lathe((X + i, Y + j, 1.17), [(.36, 0), (.36, .12)], 7, "clayfloor", top="clayfloor") for i in (-h, h) for j in (-h, h)]      # raised store on capped posts
+    K.box((X, Y, 1.4), (2 * h + .5, 2 * h + .5, .2), "plank", 0); g = rect(X - h, X + h, Y - h, Y + h)
+    for i in range(4): j = (i + 1) % 4; K.masonry(g[i], g[j], 1.5, 3.0, "daub", (V((*g[i], 0)) + V((*g[j], 0))) / 2 - V((X, Y, 0)), single=True); K.post(g[i], 1.5, 3.05, .2, 0)
+    K.hip(X - h - .5, X + h + .5, Y - h - .5, Y + h + .5, 2.95, 4.5, 0, "shingle", 2.5); K.door((X, Y - h - .06, 1.5), .75, 1.15); ladder(K, (X, Y - h - 1.25, 0), (X, Y - h - .15, 1.5), .55)
+    for x in (-1.3, 2.3): K.post((x, -3.4), -.3, 2.05, .16, 0)               # drying rack
+    K.beam((-1.6, -3.4, 2.0), (2.6, -3.4, 2.0), .13); [K.cquad([(x, -3.4 + o * .05, .75 + dz), (x + .85, -3.4 + o * .05, .7), (x + .8, -3.4 + o * .02, 1.95), (x + .05, -3.4 + o * .02, 1.95)], "wattle", (0, 0, .5, .8), out=(0, o, 0)) for x, dz in ((-1.05, .1), (1.2, .05)) for o in (-1, 1)]; K.cloth((-.05, -3.4, 1.95), (1.05, -3.4, 1.95), 1.1, seg=2)
+    K.logpile(-4.7, -3.7, 3.0, (4, 3, 2), .27, "x"); K.lathe((-2.35, -3.3, 0), [(.42, 0), (.38, .55)], 8, band=("log", 1), top="clayfloor"); [K.log((x, y, .1), (x + .5, y + e, .12), .1, .1, 5) for x, y, e in ((-2.9, -2.55, .2), (-2.1, -2.6, -.15), (-2.6, -4.2, .1))]
+    [K.lathe((x, y, 0), [(.36, 0), (.45, .3), (.4, .55)], 8, "wattle", top="clayfloor") for x, y in ((2.7, -1.9), (2.5, -.9), (3.1, -.2))]; [K.jar(*p) for p in ((-.7, .4, 0, 1.15), (.15, .1, 0, .9), (6.1, .3, 0, 1.0))]
+    K.prop("smoke", (mx, 1.2, 5.8)); K.weather()
+
+
 def farmstead(K):
     """Round house with a circular porch and shingle roof (terrace V, Sarmizegetusa Regia); the raised granary, hayrick and wattle yard are ours."""
     c = (-3.2, 2.2); n = 14; P = lambda r, i: (c[0] + r * math.cos(2 * math.pi * (i + .5) / n), c[1] + r * math.sin(2 * math.pi * (i + .5) / n)); R = 3.25; Q = 4.95; ring = [P(R, i) for i in range(n)]
@@ -472,7 +495,7 @@ def dock(K):
     K.shield((-1.6, y0 - .24, zd + 2.0), .8, 1.25); K.shield((1.6, y0 - .24, zd + 2.0), .8, 1.25); K.cloth((-1.3, y0 - .24, zw - .05), (1.3, y0 - .24, zw - .05), .75, sub=(0, 0, 1, .6)); K.standard(-2.7, -11.0, zd, 5.6, 1.35); K.weather(.015)
 
 
-BUILD = dict(dock=(53, dock), market=(83, market), stable=(97, stable), arsenal=(71, arsenal), corral=(29, corral), outpost=(19, outpost), sentry_tower=(37, sentry_tower), house_a=(87, house), house_b=(41, lambda K: house(K, -1, .35)), civil_centre=(12, civil_centre), storehouse=(23, storehouse), farmstead=(31, farmstead), barracks=(47, barracks), defense_tower=(58, tower), wall_long=(61, wall_long), wall_medium=(62, wall_medium), wall_short=(63, wall_short), wall_tower=(64, wall_tower), wall_gate=(65, wall_gate), wall_gate_leaf=(66, gate_leaf), temple=(71, temple), wonder=(72, wonder), forge=(73, forge), fortress=(74, fortress))
+BUILD = dict(dock=(53, dock), market=(83, market), stable=(97, stable), arsenal=(71, arsenal), corral=(29, corral), outpost=(19, outpost), sentry_tower=(37, sentry_tower), house_a=(87, house), house_b=(41, lambda K: house(K, -1, .35)), civil_centre=(12, civil_centre), storehouse=(23, storehouse), farmstead=(31, farmstead), woodland_hamlet=(43, woodland_hamlet), barracks=(47, barracks), defense_tower=(58, tower), wall_long=(61, wall_long), wall_medium=(62, wall_medium), wall_short=(63, wall_short), wall_tower=(64, wall_tower), wall_gate=(65, wall_gate), wall_gate_leaf=(66, gate_leaf), temple=(71, temple), wonder=(72, wonder), forge=(73, forge), fortress=(74, fortress))
 
 
 def export(name, K, out):

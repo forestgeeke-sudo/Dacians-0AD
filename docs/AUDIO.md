@@ -21,7 +21,7 @@ Approved by the owner by ear; rejected and undecided candidates are not used. Re
 |---|---|
 | Smithy | Royal Ironworks selected |
 | Wooden door | house selected |
-| Timber placed | house, storehouse, farmstead, barracks, ironworks or sanctuary finished |
+| Timber placed | house, woodland hamlet, storehouse, farmstead, barracks, ironworks or sanctuary finished |
 | War horn | a hero arrives; the civic centre raises the alarm |
 | Group battle cry | a draco trumpeter arrives; Draco Standards researched |
 | Male grunts and effort, one female effort | unit answers to orders |

@@ -26,15 +26,28 @@ The evidence points at strong walls and towers, forests, curved blades, and alli
 | Curved Iron (ironworks, city phase, 400 food 400 metal, 360 after the discount) | swordsmen +15% melee damage | Iberian/Mauryan sword technology, +20% |
 | Deathless (temple, town phase, 400 food 200 metal) | infantry +5% health | Spartan and Athenian hoplite technology, +10% for hoplites |
 | Tower House | also accepts wood, so a defended settlement can follow the forest | no shipped tower takes resources |
-| Foreign Engineers (ironworks, town phase, 200 food 200 metal, 180 after the ironworks discount) | unlocks bolt shooters, trained from the city phase | Athens, Carthage, Rome and Sparta have them in the city phase and Macedon in the town phase, all without a technology |
-| Five more technologies, four special buildings | see [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | listed there |
-| Draco Bearer (champion, 300 resources) | soldiers within 20 m +10% damage | Gallic trumpeter, enemy soldiers within 20 m −10% damage |
-| Decebalus | soldiers within 60 m +10% damage and speed; towers, fortresses, walls +15% health | Alexander, +10% damage +15% speed |
+| Foreign Engineers (ironworks, city phase, 100 food 100 metal, 90 after the discount) | one Draco Bearer inside a battering ram: +40% crush damage | garrisoned infantry speeds up every civilization's rams; no other bonus on the blow |
+| Woodland Hamlet (village phase, 100 wood) | +5 population and a dropsite for wood and food, also in neutral territory; weak and cannot be garrisoned | house 75 wood, storehouse or farmstead 100 wood each, all bound to own territory |
+| Four more technologies, five special buildings | see [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | listed there |
+| Draco Bearer (champion, 300 resources, from the town phase at the barracks) | soldiers within 20 m +10% damage | Gallic trumpeter, city phase, enemy soldiers within 20 m −10% damage |
+| Decebalus | soldiers within 60 m +10% damage and speed | Alexander, +10% damage +15% speed |
 | Burebista | soldiers −10% cost, −20% training time and promotion experience | Indibil, −15% cost −20% time |
 | Dromichaetes | soldiers within 60 m +1 resistance; structures +10% territory and capture points | Caros of Iberia, +1 resistance within 50 m |
 | Deceneus | healing within 35 m, workers +10% gathering | Viridomarus, +15% gathering |
 
-**Weaknesses, on purpose:** no slingers, no elephants, no champion archers; citizen archers and sword cavalry only from the town phase; Roxolani lancers are slow; siege beyond the ram needs a technology; the falx warrior has no shield.
+**Weaknesses, on purpose:** no slingers, no elephants, no champion archers; citizen archers and sword cavalry only from the town phase; Roxolani lancers are slow; no stone throwers and no siege ships; the falx warrior has no shield.
+
+## Strong and weak, in one look
+
+Judged on paper beside the 15 shipped civilizations, after the changes of 21 December 2026.
+
+| | Before city phase | City phase |
+|---|---|---|
+| Economy | good: civilians on wood, hamlets at the forest | average to good |
+| Open battle | average, better with a Draco Bearer | strong: falx, lancers, heroes |
+| Siege | weak | average: rams led by a Draco Bearer, bolt shooters; no catapults |
+| Defence | strong | strong |
+| Sea | weak | weak |
 
 ## The falx warrior
 
@@ -68,6 +81,8 @@ An earlier version (20 hack + 6 crush) lost to the standard swordsman, because c
 
 1. Do archers and slingers stop falx warriors easily enough, or too easily?
 2. Is a Tower House at the forest worth it beside a storehouse, or is it always the right choice? Can wounded workers still enter it easily (garrison key), now that a right click delivers wood?
-3. Do walls and towers make the Dacians dull to attack? Reduce Decebalus' second effect first.
+3. Do walls and towers make the Dacians dull to attack? Reduce the healing of the cisterns first.
 4. Is a falx attack with Decebalus, a draco bearer and Curved Iron (1.39 times the damage) stoppable at equal cost?
 5. Is Curved Iron always bought? If so, raise the cost before lowering the effect.
+6. Do you still build houses and storehouses, or only hamlets? Can an enemy punish a hamlet outside the border?
+7. Is a Draco Bearer worth 300 resources in the town phase, and is it worth taking him out of the army to lead the ram?

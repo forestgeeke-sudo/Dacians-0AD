@@ -11,6 +11,7 @@
     <Civ>dac</Civ>
     <History>Timber quarters stood beside the dwelling towers of Costesti-Cetatuie; their exact form is unknown. This hall, wing and yard are an interpretation.</History>
     <Icon>structures/dac/barracks.png</Icon>
+    <Tooltip>Train Infantry, including Draco Bearers from Town Phase. Research Infantry technologies.</Tooltip>
   </Identity>
   <Obstruction>
     <Static width="19.0" depth="18.0"/>
@@ -23,6 +24,9 @@
   <StatusBars>
     <HeightOffset>12.1</HeightOffset>
   </StatusBars>
+  <Trainer>
+    <Entities datatype="tokens">units/{civ}/champion_infantry_trumpeter</Entities>
+  </Trainer>
   <VisualActor>
     <Actor>structures/dacians/barracks.xml</Actor>
     <FoundationActor>structures/fndn_5x5.xml</FoundationActor>

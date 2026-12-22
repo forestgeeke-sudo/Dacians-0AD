@@ -31,7 +31,7 @@
     <Static width="29.0" depth="30.0"/>
   </Obstruction>
   <Researcher>
-    <Technologies datatype="tokens">dac_cap_wearers dac_draco_standards dac_mountain_cisterns</Technologies>
+    <Technologies datatype="tokens">dac_draco_standards dac_mountain_cisterns</Technologies>
   </Researcher>
   <StatusBars>
     <HeightOffset>20.5</HeightOffset>

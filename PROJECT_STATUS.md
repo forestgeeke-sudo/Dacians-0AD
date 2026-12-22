@@ -6,9 +6,9 @@ Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 |---|---|
 | Selectable civilization `dac` | **Done.** Seen in the civilization list, overview and structure tree of the real game |
 | Art direction and research | **Done** for buildings and people. No specialist review |
-| Core buildings | **Done:** 24 original models; every building except the field. Five boats besides |
+| Core buildings | **Done:** 25 original models; every building except the field. Five boats besides |
 | Original infantry | **Done, and more:** 4 citizen foot soldiers in 3 ranks, falx warrior, noble guard, draco bearer, 2 riders, Roxolani lancer, villagers, priest, 4 heroes |
-| Bonuses and balance | **Done on paper:** 3 bonuses (one with a drawback), 8 technologies, 4 specific buildings (`docs/BALANCE.md`, `docs/DESIGN_DECISIONS.md`). Unproven in play |
+| Bonuses and balance | **Done on paper:** 3 bonuses (one with a drawback), 6 technologies, 5 specific buildings (one of them extra: the Woodland Hamlet) (`docs/BALANCE.md`, `docs/DESIGN_DECISIONS.md`). Unproven in play |
 | Atlas demonstration map | **Done:** `dacians_showcase` |
 | Sound and music | **Done, not yet judged in play:** 7 pieces (26 minutes), 13 sounds, wordless unit replies (`docs/AUDIO.md`) |
 | Graphics-card rendering | **Done** without touching drivers (`docs/GPU_RENDERING.md`) |
@@ -17,10 +17,10 @@ Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 | Match test | **Not done, by design.** Only the owner may play: `docs/PLAYTEST.md` |
 
 ## Checks
-`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 83 pass. Every original building and unit was looked at in Atlas on the graphics card.
+`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 86 pass. Every original building and unit was looked at in Atlas on the graphics card.
 
 ## Look-over of 2026-12-21
-Every building, boat, unit, portrait, icon and the emblem was compared with the shipped civilizations. Changed: own battering ram, 11 technology and bonus icons, wolf-headed emblem, larger wolf standards (also on tower roofs), riveted helmet for the Roxolani, sun-disc saddle cloth, browner roof tiles. No balance number changed then; the rules review of the same day did change some ([list](docs/DESIGN_DECISIONS.md#review-of-21-december-2026)).
+Every building, boat, unit, portrait, icon and the emblem was compared with the shipped civilizations. Changed: own battering ram, 11 technology and bonus icons, wolf-headed emblem, larger wolf standards (also on tower roofs), riveted helmet for the Roxolani, sun-disc saddle cloth, browner roof tiles. No balance number changed then; the two rules reviews of the same day did change some ([list](docs/DESIGN_DECISIONS.md#review-of-21-december-2026)).
 Not looked at: construction and damage stages.
 
 ## Still borrowed

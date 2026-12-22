@@ -3,6 +3,7 @@
   <Auras datatype="tokens">
     units/dac_draco
     units/dac_draco_2
+    units/dac_draco_ram
   </Auras>
   <Identity>
     <Civ>dac</Civ>
@@ -11,6 +12,10 @@
     <SpecificName>Draco</SpecificName>
     <History>The draco was a hollow wolf's head of metal with a cloth serpent's body that writhed in the wind. Dacians carry it in many scenes of Trajan's Column. Ammianus describes dragon standards of this kind in the later Roman army hissing as the wind caught their open mouths.</History>
     <Icon>units/dac/champion_infantry_trumpeter.png</Icon>
+    <Requirements>
+      <Techs datatype="tokens">-phase_city phase_town</Techs>
+    </Requirements>
+    <Tooltip>Soldiers within 20 meters +10% attack damage. Garrisoned in a Battering Ram, after Foreign Engineers: +40% crush damage.</Tooltip>
   </Identity>
   <Sound>
     <SoundGroups>

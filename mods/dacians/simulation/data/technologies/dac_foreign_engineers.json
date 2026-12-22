@@ -2,22 +2,22 @@
 	"genericName": "Foreign Engineers",
 	"description": "Decebalus obtained craftsmen for peace and war from Domitian and recruited deserters from the Roman army.",
 	"cost": {
-		"food": 200,
-		"metal": 200
+		"food": 100,
+		"metal": 100
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_town"
+				"tech": "phase_city"
 			},
 			{
 				"civ": "dac"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in Town Phase.",
+	"requirementsTooltip": "Unlocked in City Phase.",
 	"icon": "dac_foreign_engineers.png",
-	"researchTime": 40,
-	"tooltip": "Unlock Bolt Shooters at the Arsenal in City Phase.",
+	"researchTime": 30,
+	"tooltip": "A Draco Bearer garrisoned in a Battering Ram gives it +40% crush damage.",
 	"soundComplete": "interface/alarm/alarm_upgradearmory.xml"
 }

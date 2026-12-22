@@ -2,7 +2,6 @@
 <Entity parent="template_unit_hero_infantry_swordsman">
   <Auras datatype="tokens">
     units/heroes/dac_hero_decebalus_1
-    units/heroes/dac_hero_decebalus_2
   </Auras>
   <Identity>
     <Civ>dac</Civ>
@@ -11,7 +10,7 @@
     <SpecificName>Decebalus</SpecificName>
     <History>King of the Dacians from about AD 87 to 106. Dio describes a commander who judged well when to attack and when to retreat, an expert in ambuscades and a master in pitched battles. He beat Domitian's generals, won a subsidy and Roman engineers, and held Trajan off through two wars. When his mountain capital fell he took his own life rather than be captured.</History>
     <Icon>units/dac/hero_decebalus.png</Icon>
-    <Tooltip>Soldiers within 60 meters +10% attack damage and movement speed. Towers, Fortresses and City Walls +15% health and capture points.</Tooltip>
+    <Tooltip>Soldiers within 60 meters +10% attack damage and movement speed.</Tooltip>
   </Identity>
   <Sound>
     <SoundGroups>

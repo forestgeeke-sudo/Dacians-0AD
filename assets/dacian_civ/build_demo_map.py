@@ -32,7 +32,7 @@ path((C, 90), (C, Z + 45), 6); path((C - 42, Z + 30), (C + 42, Z + 30), 5); near
 add(D + "civil_centre", C, Z + 62); add(D + "barracks", C - 42, Z + 28, 1.0 * pi); add(D + "storehouse", C + 40, Z + 24, pi); add(D + "defense_tower", C + 34, Z + 62, pi)
 add(D + "forge", C + 45, Z + 44, pi); add(D + "wonder", C, Z + 132, pi); add(D + "temple", C - 96, Z + 34, pi); add(D + "fortress", C - 98, Z + 86, pi); near(C, Z + 132, 26, 3); near(C - 98, Z + 60, 34, 3)      # outside the walls
 for x, z, a in ((-42, 58, .8), (-40, 78, .85), (44, 84, 1.1), (18, 92, 1.0), (-14, 94, .95)): add(D + "house", C + x, Z + z, a * pi)
-add(D + "farmstead", C + 104, Z + 20, 1.15 * pi); add(D + "field", C + 104, Z + 50, pi); add(D + "house", C + 100, Z - 14, 1.2 * pi)
+add(D + "farmstead", C + 104, Z + 20, 1.15 * pi); add(D + "field", C + 104, Z + 50, pi); add(D + "house", C + 100, Z - 14, 1.2 * pi); add(D + "woodland_hamlet", C - 92, Z - 4, pi); near(C - 92, Z - 4, 13, 2)
 for i, k in enumerate(("swordsman", "spearman", "javelineer", "archer")):  # parade in front of the gate: columns = type, rows = rank
     for j, q in enumerate("bae"):
         for m in (0, 1): add(f"units/dac/infantry_{k}_{q}", C - 25 + i * 14 + m * 4, Z - 22 - j * 6, pi)

@@ -62,12 +62,14 @@ A second match as another civilization against a Dacian bot shows whether the co
 - [ ] Common, advanced and elite ranks are easy to tell apart (nothing, cloak, cloak and cap)
 - [ ] Falx warrior: swings the two-handed blade properly, is deadly in melee and falls quickly to arrows
 - [ ] Noble guard, draco bearer, Roxolani lancer and the four heroes can be trained (barracks, fortress, stable)
-- [ ] The eight Dacian technologies can be researched and do what they say: storehouse 1, ironworks 2, sanctuary 2, stronghold 3 ([list](DESIGN_DECISIONS.md))
+- [ ] The six Dacian technologies can be researched and do what they say: ironworks 2, sanctuary 2, stronghold 2 ([list](DESIGN_DECISIONS.md))
+- [ ] Woodland Hamlet: civilians (not soldiers) can build it from the start, also outside the border; it adds 5 population, takes wood and food, and keeps its owner in neutral land
+- [ ] The barracks trains Draco Bearers from the town phase; after Foreign Engineers, a ram with one inside shows more crush damage and loses it again when he leaves
 - [ ] A Tower House adds 3 population and workers bring wood to it, also without being told; after Draco Standards, soldiers near a draco bearer walk faster
 
 **Feel**
 - [ ] At normal distance you can tell the buildings apart, and Dacians from Gauls
-- [ ] Nothing seems far too strong, weak, cheap or slow (the five questions at the end of [BALANCE.md](BALANCE.md) are the ones that matter)
+- [ ] Nothing seems far too strong, weak, cheap or slow (the seven questions at the end of [BALANCE.md](BALANCE.md) are the ones that matter)
 - [ ] The game stays smooth with many Dacian buildings on screen
 
 ## 6. Report

@@ -23,7 +23,7 @@ blend() { HOME="$BH" "$BL" -b --factory-startup --python-exit-code 1 -P "$@"; }
 if [ "${1:-}" != --convert-only ]; then
   echo "Textures"; start building-textures "$PY" $S/build_textures.py; start infantry-textures "$PY" $I/build_textures.py; finish
   echo "Models"
-  start models-1 blend $S/buildings.py -- civil_centre storehouse farmstead house_a house_b
+  start models-1 blend $S/buildings.py -- civil_centre storehouse farmstead woodland_hamlet house_a house_b
   start models-2 blend $S/buildings.py -- barracks defense_tower wall_tower wall_gate_leaf
   start models-3 blend $S/buildings.py -- wall_gate wall_long wall_medium wall_short
   start models-4 blend $S/buildings.py -- temple wonder forge fortress

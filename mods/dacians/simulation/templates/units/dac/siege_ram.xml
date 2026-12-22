@@ -5,6 +5,8 @@
     <Lang>dacian</Lang>
     <History>Trajan's Column shows Dacians swinging a ram against a Roman fort. The trunk slung in a wheeled shelter, its wattle sides and shingle roof and the wolf's head are an interpretation.</History>
     <Icon>units/dac/siege_ram.png</Icon>
+    <Classes datatype="tokens">DacianRam</Classes>
+    <Tooltip>Cannot attack Fields or Organic Units. After Foreign Engineers, a garrisoned Draco Bearer gives +40% crush damage.</Tooltip>
   </Identity>
   <VisualActor>
     <Actor>units/dacians/siege_ram.xml</Actor>

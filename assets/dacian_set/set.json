@@ -110,6 +110,11 @@
    "cite": "Arrian, Anabasis 1.3",
    "says": "great numbers of boats made from single trunks on the Danube, used for fishing, visits and piracy",
    "ours": "only the fishing boat follows this. Pier, boathouse, plank boats, sails, shields and the draco at the bow are invented; no Dacian vessel is known"
+  },
+  "hamlet": {
+   "cite": "Catalogue p. 167-173, 223",
+   "says": "Timber dwellings on artificial terraces, plentiful wood, debated seasonal sites in the uplands, and settlement all around the mountain forts.",
+   "ours": "The hamlet as an outlying collecting place, its open wood shed, raised store and drying rack."
   }
  },
  "assets": [
@@ -199,11 +204,6 @@
      "SoundGroups": {
       "constructed": "interface/dacian/complete_timber.xml"
      }
-    },
-    "Researcher": {
-     "Technologies": [
-      "dac_terraces"
-     ]
     }
    },
    "sources": [
@@ -248,6 +248,97 @@
    ]
   },
   {
+   "name": "woodland_hamlet",
+   "meshes": [
+    "woodland_hamlet"
+   ],
+   "template": "structures/dac/woodland_hamlet",
+   "parent": "template_structure_economic",
+   "generic_name": "Woodland Hamlet",
+   "history": "Timber dwellings stood on terraces all around the forts of the Orastie Mountains. A hamlet that gathers wood and food beyond the border is an interpretation.",
+   "props": [
+    [
+     "smoke",
+     "particle/smoke_small_light.xml"
+    ]
+   ],
+   "no_center": true,
+   "obstruction": [
+    13,
+    9
+   ],
+   "footprint": [
+    15,
+    11
+   ],
+   "extra": {
+    "BuildRestrictions": {
+     "Territory": "own neutral",
+     "Distance": {
+      "FromClass": "Hamlet",
+      "MinDistance": 50
+     }
+    },
+    "Capturable": {
+     "CapturePoints": 200
+    },
+    "Cost": {
+     "BuildTime": 45,
+     "Resources": {
+      "wood": 100
+     }
+    },
+    "Health": {
+     "Max": 400
+    },
+    "Identity": {
+     "Classes": [
+      "CivSpecific",
+      "DropsiteFood",
+      "DropsiteWood",
+      "Hamlet"
+     ],
+     "VisibleClasses": [
+      "Village"
+     ],
+     "Requirements": {
+      "Techs": [
+       "phase_village"
+      ]
+     },
+     "Tooltip": "+5 population space and a dropsite for food and wood. Build in own or neutral territory, at least 50 meters from other Hamlets. Cannot be garrisoned."
+    },
+    "Loot": {
+     "wood": 20
+    },
+    "Population": {
+     "Bonus": 5
+    },
+    "RallyPoint": null,
+    "ResourceDropsite": {
+     "Types": "food wood",
+     "Sharable": "false"
+    },
+    "Sound": {
+     "SoundGroups": {
+      "constructed": "interface/dacian/complete_timber.xml",
+      "select": "interface/dacian/select_house.xml"
+     }
+    },
+    "TerritoryDecay": {
+     "Territory": "enemy"
+    },
+    "Vision": {
+     "Range": 20
+    }
+   },
+   "sources": [
+    "hamlet",
+    "timber",
+    "cloth_and_emblems"
+   ]
+  },
+  {
    "name": "barracks",
    "meshes": [
     "barracks"
@@ -264,6 +355,14 @@
     ]
    ],
    "extra": {
+    "Identity": {
+     "Tooltip": "Train Infantry, including Draco Bearers from Town Phase. Research Infantry technologies."
+    },
+    "Trainer": {
+     "Entities": [
+      "units/{civ}/champion_infantry_trumpeter"
+     ]
+    },
     "Sound": {
      "SoundGroups": {
       "constructed": "interface/dacian/complete_timber.xml"
@@ -656,7 +755,7 @@
      "Classes": [
       "CivSpecific"
      ],
-     "Tooltip": "Research attack and resistance technologies for 10% less metal and recruit Foreign Engineers, but costs 100 stone more than other Forges."
+     "Tooltip": "Research attack and resistance technologies for 10% less metal, but costs 100 stone more than other Forges."
     },
     "Researcher": {
      "TechCostMultiplier": {
@@ -723,7 +822,6 @@
     },
     "Researcher": {
      "Technologies": [
-      "dac_cap_wearers",
       "dac_draco_standards",
       "dac_mountain_cisterns"
      ]
@@ -851,7 +949,7 @@
      }
     },
     "Identity": {
-     "Tooltip": "Construct Battering Rams and, after Foreign Engineers (Royal Ironworks), Bolt Shooters. Research siege engine technologies."
+     "Tooltip": "Construct Battering Rams and Bolt Shooters. Research siege engine technologies."
     }
    },
    "obstruction": [
