@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in City Phase.",
-	"icon": "standard.png",
+	"icon": "dac_draco_standards.png",
 	"researchTime": 40,
 	"tooltip": "Draco Bearers gain a second aura: Soldiers within 30 meters +8% movement speed.",
 	"soundComplete": "interface/dacian/battle_cry.xml"

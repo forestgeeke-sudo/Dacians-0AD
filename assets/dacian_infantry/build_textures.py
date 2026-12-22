@@ -48,10 +48,16 @@ rgb[ys, xs], alpha[ys, xs], hgt[ys, xs], spec[ys, xs] = base, a, np.where(rim, .
 def cell(i, j): return area(768 + 128 * i, 512 + 128 * j, 896 + 128 * i, 640 + 128 * j)
 def fill(i, j, col, n=.4, sp=.03, sx=1, sy=1, beta=1.5):
     ys, xs, h, w, y, x = cell(i, j); q = noise(h, w, beta, sx, sy); rgb[ys, xs] = np.array(col, float) * (1 + n * 2 * (q - .5))[..., None]; hgt[ys, xs] = .5 + (q - .5) * .5; spec[ys, xs] = sp; return ys, xs, h, w, y, x, q
+def bronze():
+    """Dark cast bronze: tufts of fur or scales in the upper part, an engraved band with triangles, plain metal with a worn edge below."""
+    ys, xs, h, w, y, x, q = fill(1, 3, (132, 96, 54), .30, .55, beta=2.0); rh, sw = 13, 16; r = y // rh; fx = ((x + (r % 2) * sw / 2) % sw) / sw - .5; fy = (y % rh) / rh; tuft = y < 78; e = fy - .95 + 1.5 * np.abs(fx)
+    k = np.where(e > 0, .30, .72 + .5 * fy) * np.where(np.abs(fx) < .06, .8, 1); t = np.where(tuft, k, 1.0); hh = np.where(tuft, np.where(e > 0, .2, .45 + .4 * fy), .6)
+    band = (y >= 80) & (y < 98); z = zig(y, x, 16, 83, 95); t = np.where(band, np.where(z, .50, 1.22), t); hh = np.where(band, np.where(z, .3, .75), hh); ln = np.isin(y, (79, 80, 97, 98)); t = np.where(ln, .38, t); t = np.where(y > 121, 1.35, t)
+    c = rgb[ys, xs] * t[..., None]; low = np.clip(.62 - t, 0, 1)[..., None] * 1.3; rgb[ys, xs] = c * (1 - low) + np.array([58, 74, 60]) * low; hgt[ys, xs] = hh; spec[ys, xs] = np.where(t < .6, .15, .6)
 fill(0, 0, (188, 138, 104), .16, .06, beta=2.2); ys, xs, h, w, y, x, q = fill(1, 0, (92, 62, 40), .5, .07); rgb[ys, xs] *= np.where((np.abs(x - 64) < 3) | ((y % 22) < 3), .55, 1)[..., None]                       # skin, shoe
 fill(0, 1, (150, 130, 102), .22, .02, beta=2.6); ys, xs, h, w, y, x, q = fill(1, 1, (118, 88, 58), .5, .04, 1, 12); rgb[ys, xs] *= np.where((x % 32) < 2, .5, 1)[..., None]                                   # felt cap, shield back
 ys, xs, h, w, y, x, q = fill(0, 2, (150, 150, 152), .3, .75, 1, 9); rgb[ys, xs] = np.where((x < 34)[..., None], rgb[ys, xs] * 1.28, np.where((np.abs(x - 84) < 5)[..., None], rgb[ys, xs] * .72, rgb[ys, xs])); fill(1, 2, (104, 70, 42), .5, .06, 1, 10)      # blade (edge at low u), grip wood
-fill(0, 3, (112, 106, 100), .5, .55, beta=1.7); fill(1, 3, (168, 120, 60), .14, .7, beta=2.6)                                                                                                                      # iron boss, bronze
+fill(0, 3, (112, 106, 100), .5, .55, beta=1.7); bronze()                                                                                                                      # iron boss, bronze
 rgb = np.clip(rgb, 0, 255); gy, gx = np.gradient(hgt * 5); n = np.dstack([-gx, gy, np.ones_like(hgt)]); n /= np.linalg.norm(n, axis=2, keepdims=True); out = H / "textures"; out.mkdir(exist_ok=True)
 Image.fromarray(np.dstack([rgb, alpha * 255]).astype("u1")).save(out / "dac_infantry.png", optimize=True)
 Image.fromarray(np.dstack([n * 127.5 + 127.5, hgt * 255]).clip(0, 255).astype("u1")).resize((512, 512), Image.LANCZOS).save(out / "dac_infantry_norm.png", optimize=True)
@@ -106,3 +112,10 @@ for name, col, clo in (("dac_robe", (204, 192, 164), (222, 214, 196)), ("dac_dre
     if clo: c, k = cloth(h, w, clo, y, x, 1.1, .8, 9); a = np.ones((h, w)); border(c, a, y, x, 440, 484, (112, 62, 42), (206, 180, 130), 34); a[(y > 418) & (y < 434)] = 0; c0[ys, xs], a0[ys, xs], k0[ys, xs] = c, a, k
     else: c, k = cloth(h, w, (214, 204, 184), y, x, .7, .8, 6); a = np.ones((h, w)); m = np.abs((y % 128) - 96) < 7; a[m] = 0; c0[ys, xs], a0[ys, xs], k0[ys, xs] = c, a, k
     save(name, c0, a0, k0, s0)
+# saddle cloth of the king's horse, for the blanket mesh of the game: its middle column lies on the back, the left and right edge hang down
+h = w = 512; y, x = np.mgrid[0:h, 0:w]; c, k = cloth(h, w, (126, 52, 40), y, x, .5, 3, 3); a = np.ones((h, w)); e = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)); side = np.minimum(x, w - 1 - x); weave = .85 + .3 * noise(h, w, 1.1)
+m = (e > 14) & (e < 62); a[m] = 0; c[m] = (np.array([206, 198, 184]) * weave[..., None])[m]; t = np.where(side < np.minimum(y, h - 1 - y), y, x); z = m & (np.abs((t % 36) / 18. - 1) * 34 > e - 20) & (e > 20) & (e < 54); a[z] = 1; c[z] = (np.array([222, 206, 170]) * weave[..., None])[z]
+for lo, hi, col in ((62, 68, (200, 158, 84)), (10, 14, (200, 158, 84)), (0, 10, (74, 44, 32))): m = (e >= lo) & (e < hi); c[m] = np.array(col) * weave[m][:, None]
+for cx in (128, 384):                                                      # sun discs of the painted pottery on both flanks
+    for cy in (150, 256, 362): d = np.hypot(x - cx, y - cy); an = np.arctan2(y - cy, x - cx); m = (np.abs(d - 38) < 4) | (d < 8) | ((d < 33) & (d > 13) & (np.abs(((an / (2 * np.pi) * 6) % 1) - .5) < .16)); c[m] = (np.array([222, 206, 170]) * weave[..., None])[m]
+Image.fromarray(np.dstack([c, a * 255]).clip(0, 255).astype("u1")).save(out / "dac_saddle_cloth.png", optimize=True)

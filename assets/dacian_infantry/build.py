@@ -167,6 +167,16 @@ def helmet():
     q = [[(-.20, .13, .33), (0, .235, .33), (.20, .13, .33)], [(-.225, .19, .16), (0, .30, .15), (.225, .19, .16)]]; m.sheet(q, "bronze", [.1, .5, .9], [.1, .9], lambda p, t: {}); return m
 
 
+def helmet_cone():
+    """Tall riveted iron helmet of the Sarmatian lancers: curved plates between bronze ribs, brow band, cheek plates and a neck guard, after the riders in scale armour on Trajan's Column."""
+    m = M(); none = lambda i, p: {}; R = [(.315, .240, .288), (.46, .236, .284), (.62, .200, .240), (.78, .135, .162), (.92, .062, .075), (1.0, .022, .026)]; cy = -.05
+    m.tube([((0, cy, z), (rx, 0, 0), (0, ry, 0)) for z, rx, ry in R], 12, "iron", [1, .8, .6, .4, .2, 0], none, cap1=True); m.tube([((0, cy, .30), (.252, 0, 0), (0, .302, 0)), ((0, cy, .39), (.254, 0, 0), (0, .304, 0))], 12, "bronze", [.78, .64], none); m.tube([((0, cy, .97), (.045, 0, 0), (0, .05, 0)), ((0, cy, 1.03), (.05, 0, 0), (0, .055, 0)), ((0, cy, 1.16), (.012, 0, 0), (0, .014, 0))], 6, "bronze", [.9, .95, 1], none, cap1=True)
+    for k in range(4):                                                     # ribs over the joints of the plates
+        a = math.pi / 4 + k * math.pi / 2; c, s = math.cos(a), math.sin(a); rows = [[((rx + .012) * math.cos(a + d), cy + (ry + .012) * math.sin(a + d), z) for d in (-w, w)] for z, rx, ry, w in ((.39, .243, .292, .10), (.62, .200, .240, .11), (.78, .135, .162, .13), (.95, .045, .054, .25))]; m.sheet(rows, "bronze", [.45, .55], [.8, .86, .92, .99], lambda p, t: {})
+    for s in (-1, 1): q = [[(s * .232, -.02, .33), (s * .215, -.17, .33)], [(s * .235, -.04, .16), (s * .208, -.20, .18)], [(s * .20, -.09, .02), (s * .170, -.195, .05)]]; m.sheet(q if s > 0 else [r[::-1] for r in q], "iron", [.1, .9], [.1, .5, .9], lambda p, t: {})
+    q = [[(-.20, .13, .34), (0, .235, .34), (.20, .13, .34)], [(-.235, .17, .16), (0, .29, .15), (.235, .17, .16)], [(-.25, .20, .02), (0, .33, .0), (.25, .20, .02)]]; m.sheet(q, "bronze", [.05, .5, .95], [.02, .28, .55], lambda p, t: {}); return m
+
+
 def headscarf():
     """Kerchief drawn back over the hair and knotted at the nape, as worn by the Dacian women of Trajan's Column."""
     m = M(); none = lambda i, p: {}; R = [(.30, .055, .215, .185, .10), (.44, .01, .225, .25, .05), (.56, -.02, .195, .225, .02), (.65, -.02, .12, .14, 0), (.675, -.02, .04, .05, 0)]
@@ -179,16 +189,17 @@ def draco():
     carried by Dacians on Trajan's Column; the colours are free invention (player colour with a pale belly stripe)."""
     m = M(); none = lambda i, p: {}; e = lambda y, z, a, b: ((0, y, z), (a, 0, 0), (0, b, 0))
     m.tube([e(0, -1.55, .030, .030), e(0, 1.0, .030, .030), e(0, 3.02, .026, .026)], 6, "wood", [0, .5, 1], none, cap0=True, cap1=True)
-    Y = lambda y, z, a, b, k=0: ((0, y, z), (a, 0, 0), (0, k, b)); z0 = 3.12
-    m.tube([Y(.10, z0, .17, .17), Y(-.04, z0 + .02, .185, .19), Y(-.18, z0 + .035, .15, .145), Y(-.34, z0 + .055, .095, .075), Y(-.52, z0 + .05, .075, .055), Y(-.56, z0 + .045, .04, .03)], 8, "bronze", [0, .2, .45, .65, .9, 1], none, cap1=True)      # skull, brow, muzzle
-    m.tube([Y(-.10, z0 - .11, .11, .05), Y(-.30, z0 - .14, .075, .035), Y(-.47, z0 - .125, .05, .025)], 6, "bronze", [0, .5, 1], none, cap1=True)                                                                                               # lower jaw
+    q = 1.34; z0 = 3.16; Y = lambda y, z, a, b, k=0: ((0, y * q, z0 + z * q), (a * q, 0, 0), (0, k, b * q))
+    m.tube([Y(.12, 0, .185, .185), Y(.02, .01, .175, .175), Y(-.06, .03, .195, .20), Y(-.17, .045, .165, .165), Y(-.27, .035, .115, .10), Y(-.42, .05, .088, .072), Y(-.56, .055, .080, .062), Y(-.60, .05, .045, .035)], 10, "bronze", [.02, .18, .32, .50, .60, .74, .9, 1], none, cap1=True)      # collar, skull, brow, muzzle
+    m.tube([Y(-.10, -.12, .11, .05), Y(-.30, -.165, .078, .035), Y(-.50, -.165, .052, .025)], 6, "bronze", [.8, .9, 1], none, cap1=True); m.tube([Y(-.12, -.075, .06, .014), Y(-.40, -.105, .045, .012), Y(-.60, -.085, .02, .008)], 6, "shoe", [.2, .3, .4], none, cap1=True)      # lower jaw, tongue
+    B3 = lambda x, y, z, rx, ry: ((x * q, y * q, z0 + z * q), (rx * q, 0, 0), (0, ry * q, 0))
     for s in (-1, 1):
-        m.tube([((s * .10, -.02, z0 + .15), (.045, 0, 0), (0, .06, 0)), ((s * .125, .05, z0 + .34), (.008, 0, 0), (0, .012, 0))], 4, "bronze", [0, 1], none, cap1=True)                                                                          # ears
-        for y, d, zz in ((-.50, -.07, z0 + .01), (-.40, -.055, z0 - .005), (-.44, .06, z0 - .115)): m.tube([((s * .045, y, zz), (.014, 0, 0), (0, .016, 0)), ((s * .045, y, zz + d), (.002, 0, 0), (0, .002, 0))], 4, "felt", [0, 1], none, cap1=True)       # fangs
-    n = 9; T = []
-    for i in range(n + 1): t = i / n; T.append(Y(.08 + 2.15 * t, z0 + .10 * math.sin(t * 7.5) * t - .42 * t * t, .165 * (1 - .82 * t) + .01, .165 * (1 - .82 * t) + .01, .04 * math.cos(t * 7.5) * t))
-    m.tube(T, 8, "cloak", [.12 + .72 * i / n for i in range(n + 1)], none, cap1=True)
-    for s in (-1, 0, 1): m.sheet([[(s * .02 - .035, 2.18, z0 - .40), (s * .02 + .035, 2.18, z0 - .40)], [(s * .13 - .02, 2.62, z0 - .62 - .05 * s), (s * .13 + .02, 2.62, z0 - .62 - .05 * s)]], "cloak", [.3, .4], [.86, .99], lambda p, t: {})
+        m.tube([B3(s * .105, .0, .15, .05, .065), B3(s * .135, .07, .28, .035, .04), B3(s * .15, .14, .40, .006, .01)], 5, "bronze", [.1, .3, .55], none, cap1=True); m.tube([((s * .112 * q, -.225 * q, z0 + .115 * q), (0, .034 * q, 0), (0, 0, .034 * q)), ((s * .150 * q, -.235 * q, z0 + .115 * q), (0, .014 * q, 0), (0, 0, .014 * q))][::1], 6, "iron", [0, 1], none, cap1=True)      # ears, eyes
+        for y, d, zz in ((-.55, -.085, -.005), (-.44, -.06, -.015), (-.35, -.05, -.02), (-.48, .07, -.145)): m.tube([B3(s * .05, y, zz, .015, .018), B3(s * .05, y, zz + d, .002, .002)], 4, "felt", [0, 1], none, cap1=True)       # fangs
+    n = 12; T = []; tail = lambda t: (.10 + 2.75 * t, .16 * math.sin(t * 9) * t - .40 * t * t)
+    for i in range(n + 1): t = i / n; y, z = tail(t); r = .24 * (1 - .72 * t ** 1.2); T.append(((0, y, z0 + z), (r, 0, 0), (0, .06 * math.cos(t * 9) * t, r)))
+    m.tube(T, 8, "cloak", [.08 + .84 * i / n for i in range(n + 1)], none, cap1=True); ye, ze = tail(1)
+    for s in (-2, -1, 0, 1, 2): m.sheet([[(s * .02 - .035, ye - .06, z0 + ze + .03 * s), (s * .02 + .035, ye - .06, z0 + ze + .03 * s)], [(s * .09 - .035, ye + .35, z0 + ze - .10 - .04 * s), (s * .09 + .035, ye + .35, z0 + ze - .10 - .04 * s)], [(s * .15 - .012, ye + .78, z0 + ze - .30 - .05 * s), (s * .15 + .012, ye + .78, z0 + ze - .30 - .05 * s)]], "cloak", [.3, .4], [.80, .9, .99], lambda p, t: {})
     return m
 
 
@@ -227,6 +238,6 @@ def emit(name, m):
     new = staging(OUT); bpy.ops.wm.save_as_mainfile(filepath=str(new / f"{name}.blend"), relative_remap=True); now = describe(); bpy.ops.export_scene.gltf(filepath=str(new / f"{name}.glb"), export_format="GLB", export_image_format="JPEG"); me.calc_loop_triangles(); print("BUILT", name, len(me.loop_triangles), "tris"); commit(new, OUT, name, now)
 
 
-ALL = dict(dac_body=lambda: body(False), dac_body_cloak=lambda: body(True), dac_robe=lambda: body(True, "robe"), dac_dress=lambda: body(False, "dress"), dac_sica=sica, dac_falx=falx, dac_shield_oval=shield, dac_pileus=pileus, dac_helmet=helmet, dac_headscarf=headscarf, dac_draco=draco)
+ALL = dict(dac_body=lambda: body(False), dac_body_cloak=lambda: body(True), dac_robe=lambda: body(True, "robe"), dac_dress=lambda: body(False, "dress"), dac_sica=sica, dac_falx=falx, dac_shield_oval=shield, dac_pileus=pileus, dac_helmet=helmet, dac_helmet_cone=helmet_cone, dac_headscarf=headscarf, dac_draco=draco)
 only = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ALL
 for n in only: emit(n, ALL[n]())

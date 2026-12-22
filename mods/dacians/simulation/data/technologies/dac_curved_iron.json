@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in City Phase.",
-	"icon": "sword_03.png",
+	"icon": "dac_curved_iron.png",
 	"researchTime": 50,
 	"tooltip": "Swordsmen +15% melee attack damage.",
 	"modifications": [

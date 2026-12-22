@@ -14,9 +14,7 @@ M = R / "mods/dacians"; H = pathlib.Path(__file__).resolve().parent; W = Q.CACHE
 vfs = VFS(["mod", "public", str(M)]); T = Templates(vfs); UI = "art/textures/ui/session/portraits/"
 
 if "--no-draw" not in sys.argv:
-    plain = PP.shot
-    def aimed(q, x, out): r = plain(q, x, out); r.update(dict(at=q["at"], span=q["tall"]) if q.get("at") else {}); return r
-    PP.shot = aimed; PP.pictures(vfs, manifest=H / "pictures.json", root=W, seen=W / "seen_gallery.json", workers=3)
+    PP.pictures(vfs, manifest=H / "pictures.json", root=W, seen=W / "seen_gallery.json", workers=3)
 shutil.rmtree(OUT, ignore_errors=True); [(OUT / d).mkdir(parents=True) for d in ("img", "audio")]; used = set()
 
 

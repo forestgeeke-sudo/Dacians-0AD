@@ -12,7 +12,7 @@ def load(monkeypatch, change=lambda s: s):
 
 
 def test_no_part_is_inside_out(monkeypatch):
-    g = load(monkeypatch); assert len(g["ALL"]) == 11
+    g = load(monkeypatch); assert len(g["ALL"]) == 12
     assert {n: b for n, f in g["ALL"].items() if (b := g["inside_out"](f()))} == {}
 
 

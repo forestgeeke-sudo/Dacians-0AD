@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="units/gaul/siege_ram">
-  <!-- TEMPORARY stand-in for units/gaul/siege_ram: replace with original content. -->
+<Entity parent="template_unit_siege_ram">
   <Identity>
     <Civ>dac</Civ>
-    <SpecificName disable=""/>
-    <History>Temporary stand-in: look and statistics are borrowed from another civilization until original work replaces them.</History>
     <Lang>dacian</Lang>
+    <History>Trajan's Column shows Dacians swinging a ram against a Roman fort. The trunk slung in a wheeled shelter, its wattle sides and shingle roof and the wolf's head are an interpretation.</History>
+    <Icon>units/dac/siege_ram.png</Icon>
   </Identity>
+  <VisualActor>
+    <Actor>units/dacians/siege_ram.xml</Actor>
+  </VisualActor>
 </Entity>

@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Civilization emblem and rally banner, drawn procedurally (images: CC BY-SA 3.0).
-The emblem follows the round iron ornaments with raised bosses and rosettes found nailed to timber doors at the Orastie sites; the exact pattern is ours."""
+The emblem is the wolf-headed draco of Trajan's Column in bronze on a dark green disc; the ring of bosses follows the round ornaments found nailed to
+timber doors at the Orastie sites. The composition is ours."""
 import pathlib
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 M = pathlib.Path(__file__).resolve().parents[2] / "mods/dacians/art/textures"; rng = np.random.default_rng(3)
 
 
@@ -15,11 +16,17 @@ def light(h, col, spec=.5, k=9.0):
 
 def emblem(S=1024):
     y, x = np.mgrid[0:S, 0:S]; X, Y = (x - S / 2 + .5) / (S * .485), (y - S / 2 + .5) / (S * .485); r = np.hypot(X, Y); a = np.arctan2(X, -Y); dome = lambda d, w: np.sqrt(np.clip(1 - (d / w) ** 2, 0, 1)); W = S / 1024 * 60
-    h = .25 * np.sqrt(np.clip(1 - (r * .8) ** 2, 0, 1)) + .16 * dome(r - .93, .07) + .07 * dome(r - .60, .028) + .07 * dome(r - .245, .025) + .30 * dome(r, .19)
+    h = .25 * np.sqrt(np.clip(1 - (r * .8) ** 2, 0, 1)) + .16 * dome(r - .93, .07) + .05 * dome(r - .675, .014)
     for i in range(16): t = 2 * np.pi * i / 16; h = np.maximum(h, .20 + .15 * dome(np.hypot(X - .765 * np.sin(t), Y + .765 * np.cos(t)), .062))
-    pet = 6; q = (a / (2 * np.pi) * pet) % 1 - .5; u = (r - .275) / .30; wid = .46 * np.sin(np.clip(u, 0, 1) * np.pi) ** .7; leaf = np.clip(1 - np.abs(q) / np.maximum(wid, 1e-3), 0, 1) * (u > 0) * (u < 1); h += .11 * np.sqrt(leaf)
+    # the draco: a serpent's body along three quarters of a circle, growing into a wolf's neck; the head in profile with open jaws
+    A = np.degrees(np.arctan2(Y - .05, X)) % 360; t = np.clip((A - 28) / 236, 0, 1); wid = .022 + .145 * t ** .9; d = np.abs(np.hypot(X, Y - .05) - (.44 - .03 * t)) / wid; body = (d < 1) & (A > 26) & (A < 292)
+    def mask(*P): m = Image.new("L", (S, S)); [ImageDraw.Draw(m).polygon([(S / 2 + u * S * .485, S / 2 + v * S * .485) for u, v in p], fill=255) for p in P]; return m
+    head = mask([(-.20, -.50), (-.30, -.70), (-.10, -.60), (-.04, -.55), (.10, -.545), (.19, -.51), (.27, -.43), (.45, -.415), (.545, -.385), (.555, -.32), (.48, -.295), (.34, -.285), (.20, -.255), (.31, -.17), (.44, -.115), (.46, -.07), (.37, -.035), (.20, -.06), (.05, -.12), (-.08, -.20), (-.16, -.26)],
+        *[[(u - .028, -.30), (u + .028, -.30), (u + .008, -.21)] for u in (.49, .40, .32)], *[[(u - .025, -.115 - k), (u + .025, -.105 - k), (u + .012, -.195 - k)] for u, k in ((.415, .0), (.34, .025))], [(.0, -.56), (-.12, -.72), (.09, -.54)])
+    f = np.asarray(head, float) / 255; H = sum(np.asarray(head.filter(ImageFilter.GaussianBlur(S * q)), float) / 255 for q in (.004, .012, .024)) / 3 * f; eye = np.hypot((X - .155) / .045, (Y + .425 - .25 * (X - .155)) / .024) < 1
+    rib = .84 + .16 * np.cos(A * np.pi / 6 + 2.2 * d) * (t < .93); h = np.maximum(h, np.where(body, .17 + .15 * np.sqrt(np.clip(1 - d ** 2, 0, 1)) * rib, 0)); h = np.where(f > .5, np.maximum(h, .20 + .15 * H), h); h = np.where(eye, .16, h)
     g = rng.standard_normal((S, S)); g = np.asarray(Image.fromarray(((g - g.min()) / np.ptp(g) * 255).astype("u1")).filter(ImageFilter.GaussianBlur(5)), float); g = (g - g.mean()) / g.std()
-    raised = (leaf > .04) | ((r > .86) & (r < 1)) | (r < .19); base = np.where(raised[..., None], np.array([196, 138, 66.]), np.array([92, 88, 86.])) * (1 + .07 * g)[..., None]; boss = np.zeros((S, S), bool)
+    raised = (body | (f > .5) | ((r > .86) & (r < 1))) & ~eye; base = np.where(raised[..., None], np.array([204, 148, 74.]), np.array([44, 74, 58.])) * (1 + .07 * g)[..., None]; boss = np.zeros((S, S), bool)
     for i in range(16): t = 2 * np.pi * i / 16; boss |= np.hypot(X - .765 * np.sin(t), Y + .765 * np.cos(t)) < .062
     base[boss] = np.array([206, 160, 92]) * (1 + .05 * g[boss])[:, None]; c = light(h + .0018 * g, base, .55, W); al = np.clip((1 - r) * S * .3, 0, 1) * 255
     im = Image.fromarray(np.dstack([c, al]).astype("u1")).resize((128, 128), Image.LANCZOS); p = M / "ui/session/portraits/emblems/emblem_dacians.png"; p.parent.mkdir(parents=True, exist_ok=True); im.save(p); return im

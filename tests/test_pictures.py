@@ -10,7 +10,8 @@ from zeroad.actor import Actors
 
 
 def test_the_manifest_covers_every_unit_and_its_names_exist(dac_vfs):
-    J = P.jobs(json.loads(P.MANIFEST.read_text(encoding="utf8"))); A = Actors(dac_vfs); have = {j["out"].rsplit("/", 1)[-1] for j in J if j["kind"] == "portrait"}
+    J = P.jobs(json.loads(P.MANIFEST.read_text(encoding="utf8"))); A = Actors(dac_vfs); drawn = {j["out"].split("portraits/")[-1] for j in J if j["kind"] == "portrait"}; have = {o.rsplit("/", 1)[-1] for o in drawn if o.startswith("units/")}; TEC = R / "mods/dacians/simulation/data/technologies"
+    assert {o.rsplit("/", 1)[-1] for o in drawn if o.startswith("technologies/")} == {json.loads(f.read_text(encoding="utf8"))["icon"] for f in TEC.rglob("*.json")}           # every technology of ours has its own picture
     boats = {a["portrait"].rsplit("/", 1)[-1] for a in json.loads((R / "assets/dacian_set/set.json").read_text(encoding="utf8"))["assets"] if a.get("portrait")}; assert not have & boats                    # `zeroad batch` draws these
     assert have | boats == {f.name for f in (R / "mods/dacians/art/textures/ui/session/portraits/units/dac").glob("*.png")} and len({j["out"] for j in J}) == len(J)
     for j in J:

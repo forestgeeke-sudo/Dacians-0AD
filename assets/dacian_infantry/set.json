@@ -51,6 +51,14 @@
    "no_center": true
   },
   {
+   "name": "dac_helmet_cone",
+   "meshes": [
+    "dac_helmet_cone"
+   ],
+   "actor": "props/units/helmets/dac_helmet_cone.xml",
+   "no_center": true
+  },
+  {
    "name": "dac_headscarf",
    "meshes": [
     "dac_headscarf"

@@ -13,7 +13,7 @@ def test_the_table_gives_the_actors_in_the_mod_byte_for_byte(tmp_path):
     subprocess.run([sys.executable, str(TABLE.with_name("build_actors.py")), str(tmp_path)], check=True); made = [p.relative_to(tmp_path) for p in tmp_path.rglob("*.xml")]
     assert [str(p) for p in made if (tmp_path / p).read_bytes() != (MOD / p).read_bytes()] == []
     have = {p.name for p in (MOD / "art/actors/units/dacians").glob("*.xml")}; table = {r["name"] + ".xml" for r in T["people"] + T["mounts"]}; hand = {r["name"] + ".xml" for r in T["by_hand"]}; boats = {a["actor"].rsplit("/", 1)[-1] for a in json.loads((R / "assets/dacian_set/set.json").read_text(encoding="utf8"))["assets"] if a.get("actor", "").startswith("units/dacians/")}
-    assert have == table | hand | boats and len(have) == len(table) + len(hand) + len(boats) and len(made) == len(table) + len(T["heads"]) + 1                  # each actor has exactly one place where it is made
+    assert have == table | hand | boats and len(have) == len(table) + len(hand) + len(boats) and len(made) == len(table) + len(T["heads"]) + 2                  # each actor has exactly one place where it is made
 
 
 def test_every_name_in_a_row_is_defined():

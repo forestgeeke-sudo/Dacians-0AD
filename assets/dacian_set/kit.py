@@ -269,11 +269,18 @@ class Kit:
         self.log((x, y, z0), (x, y, z0 + h), .085, .06, 5, (0, 0), 2, "plank"); a = V((x + side * .1, y, z0 + h - .75)); self.beam((x - side * .12, y, z0 + h - .72), (x + side * (w + .2), y, z0 + h - .72), .09, caps=False); self.cloth(a, a + V((side * w, 0, 0)), w * 1.05, "banner", (0, 0, 1, 1) if side > 0 else (1, 0, 0, 1), 3, .09, True, out); self.draco((x, y, z0 + h), side)
 
     def draco(self, p, side=1, s=1.0):
-        p = V(p); d = V((side, 0, 0)); prof = [(-.62, .03, 0), (-.3, .1, .06), (.05, .15, .1), (.3, .13, .1), (.42, .16, .12), (.66, .09, .08), (.82, .05, .05)]; n = 5; base = len(self.verts); u0, v0, u1, v1 = self.cell("iron")
-        for q, r, z in prof: self.verts += [p + d * -q * s * -1 + V((0, r * s * math.cos(2 * math.pi * i / n), (z + r * math.sin(2 * math.pi * i / n) + .06) * s)) for i in range(n)]
-        for j in range(len(prof) - 1):
-            for i in range(n): i2 = (i + 1) % n; m = 2 * math.pi * (i + .5) / n; self.face(None, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], V((0, math.cos(m), math.sin(m))), True, [base + j * n + i, base + j * n + i2, base + (j + 1) * n + i2, base + (j + 1) * n + i])
-        for y in (-.07, .07): e = p + d * .38 * s + V((0, y * s, .27 * s)); self.face([e, e + d * .14 * s, e + d * .02 * s + UP * .2 * s], [(u0, v0), (u1, v0), (u1, v1)], V((0, y, 0))); self.face([e, e + d * .14 * s, e + d * .02 * s + UP * .2 * s], [(u0, v0), (u1, v0), (u1, v1)], V((0, -y, 0)))
+        """Wolf-headed standard: iron head with open jaws looking to `side`, a cloth body in the player colour streaming behind. p = top of its pole."""
+        p = V(p) + UP * .14 * s; d = V((side, 0, 0)); n = 6
+        def tube(P, cell, tip=0.0):
+            base = len(self.verts); u0, v0, u1, v1 = self.cell(cell); C = (lambda j, i: (u0 + (u1 - u0) * (.04 + .92 * j / (len(P) - 1)), v0 + (v1 - v0) * (.12 + .5 * abs(1 - 2 * i / n)))) if cell == "cloth" else (lambda j, i: (u0 + (u1 - u0) * abs(1 - 2 * i / n), v0 + (v1 - v0) * j / (len(P) - 1)))
+            for q, z, a, b in P: self.verts += [p + d * q * s + V((0, a * s * math.cos(2 * math.pi * i / n), (z + b * math.sin(2 * math.pi * i / n)) * s)) for i in range(n)]
+            for j in range(len(P) - 1):
+                for i in range(n): k = (i + 1) % n; m = 2 * math.pi * (i + .5) / n; self.face(None, [C(j, i), C(j, i + 1), C(j + 1, i + 1), C(j + 1, i)], V((0, math.cos(m), math.sin(m))), True, [base + j * n + i, base + j * n + k, base + (j + 1) * n + k, base + (j + 1) * n + i])
+        tube([(-.10, 0, .15, .15), (.08, .02, .18, .18), (.24, .04, .13, .12), (.42, .05, .08, .065), (.62, .06, .07, .055), (.68, .05, .02, .02)], "iron"); tube([(.10, -.10, .10, .05), (.34, -.15, .065, .035), (.60, -.14, .03, .02)], "iron")
+        tube([(-.06 - 1.9 * t, .13 * math.sin(t * 8) * t - .25 * t * t, .15 * (1 - .8 * t), .15 * (1 - .8 * t)) for t in (0, .15, .3, .45, .6, .8, 1)], "cloth"); u0, v0, u1, v1 = self.cell("iron")
+        for y in (-1, 1):
+            a, b, c, t = (p + V((side * x * s, y * w * s, z * s)) for x, w, z in ((.14, .15, .12), (.12, .04, .18), (-.02, .11, .15), (-.10, .15, .42)))
+            for q, o in (((a, b, t), d), ((b, c, t), V((0, -y, .2))), ((c, a, t), V((0, y, .2)))): self.face(list(q), [(u0, v0), (u1, v0), (u1, v1)], o)
 
     def stairs(self, x0, x1, y0, y1, z, n, z0=0.0):
         """Steps rising towards +Y from z0 at y0 to z at y1."""

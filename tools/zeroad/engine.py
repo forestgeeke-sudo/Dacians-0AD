@@ -15,13 +15,10 @@ def native_collada():
         if p and os.path.exists(p): return p
 
 
+SPLIT = b"\n<!-- next file -->\n"
 def skeletons(vfs) -> bytes:
-    """All skeleton definitions of the game in one document, as the engine loads them."""
-    from lxml import etree
-    if getattr(vfs, "_skel", None) is None:
-        out = etree.Element("skeletons")
-        for n in vfs.list("art/skeletons/", ".xml"): out.extend(etree.fromstring(vfs.read(n), etree.XMLParser(remove_comments=True)))
-        vfs._skel = etree.tostring(out)
+    """All skeleton definitions, one document per file with SPLIT between them. The engine loads file by file, so one that it rejects harms no other."""
+    if getattr(vfs, "_skel", None) is None: vfs._skel = SPLIT.join(vfs.read(n) for n in vfs.list("art/skeletons/", ".xml"))
     return vfs._skel
 
 
@@ -37,7 +34,7 @@ def dae_to_pmd(pairs, skeletons: bytes = None):
         else: raise RuntimeError("libCollada not found; set ZEROAD_COLLADA")
         for k in range(4):                                                   # two sandboxes starting together can trip over each other
             r = subprocess.run(cmd + [sk] + args, capture_output=True, text=True)
-            if "merge-dirs" not in r.stderr or r.stdout: break
+            if r.stdout or not any(x in r.stderr for x in ("merge-dirs", "bwrap: Can't mkdir")): break
             time.sleep(1 + k)
         res = [json.loads(x) for x in r.stdout.splitlines() if x.startswith("{")]
         if len(res) != len(pairs): raise RuntimeError("converter crashed: " + r.stderr[-600:])

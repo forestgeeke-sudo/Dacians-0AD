@@ -14,7 +14,7 @@
     <Static width="8.0" depth="8.0"/>
   </Obstruction>
   <StatusBars>
-    <HeightOffset>17.6</HeightOffset>
+    <HeightOffset>19.7</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dacians/wall_tower.xml</Actor>

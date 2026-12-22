@@ -13,18 +13,18 @@ CACHE = pathlib.Path.home() / ".cache/dacians-0ad"; PLAYER = (38, 77, 178); INK,
 VIEWS = dict(rts=(-45, 35), front=(0, 4), three=(-35, 14), back=(145, 20), side=(-90, 6), right=(90, 6), top=(0, 89), close=(-25, 10))      # degrees around and above, as in render_glb.py
 
 
-def cached_pmds(vfs, refs):
-    """COLLADA meshes of a mod, compiled by the engine's converter; {path: PMD}. Each content is converted once."""
-    d = CACHE / "pmd"; d.mkdir(parents=True, exist_ok=True); sk = hashlib.sha1(engine.skeletons(vfs)).digest(); f = {r: d / (hashlib.sha1(sk + vfs.read(r)).hexdigest() + ".pmd") for r in refs}; todo = [r for r in f if not f[r].exists()]
+def cached_pmds(vfs, refs, ext="pmd"):
+    """COLLADA meshes (or, with "psa", animations) of a mod, compiled by the engine's converter; {path: PMD or PSA}. Each content is converted once."""
+    d = CACHE / "pmd"; d.mkdir(parents=True, exist_ok=True); sk = hashlib.sha1(engine.skeletons(vfs)).digest(); f = {r: d / (hashlib.sha1(sk + vfs.read(r)).hexdigest() + "." + ext) for r in refs}; todo = [r for r in f if not f[r].exists()]
     if todo:
         with tempfile.TemporaryDirectory(dir=CACHE) as t:
-            t = pathlib.Path(t); pairs = [(t / f"{i}.dae", t / f"{i}.pmd") for i in range(len(todo))]
+            t = pathlib.Path(t); pairs = [(t / f"{i}.dae", t / f"{i}.{ext}") for i in range(len(todo))]
             for r, (a, _) in zip(todo, pairs): a.write_bytes(vfs.read(r))
             res = engine.dae_to_pmd(pairs, engine.skeletons(vfs))
             for r, (_, b), q in zip(todo, pairs, res):
                 if b.exists(): b.replace(f[r])
-                else: raise SystemExit(f"{r}: the game's converter refuses this mesh: {q['messages'][-1:]}")
-    return {r: P.read_pmd(q.read_bytes()) for r, q in f.items()}
+                else: raise SystemExit(f"{r}: the game's converter refuses this file: {q['messages'][-1:]}")
+    return {r: (P.read_psa if ext == "psa" else P.read_pmd)(q.read_bytes()) for r, q in f.items()}
 
 
 class Posed(ActorExporter):
@@ -40,8 +40,8 @@ class Posed(ActorExporter):
         rest = np.stack([_mat(b[:3], b[3:]) for b in m.bones]); names = {k.lower(): v for k, v in r.anims.items()}; name, clip, at = self.pose; a = [x for x in names.get(name.lower()) or names.get("idle") or [] if x.get("file")]
         if name.lower() not in names and name.lower() != "idle" and a: self.warn.append(f"{r.path}: no animation {name}, idle shown (it has {', '.join(sorted(names))})")
         real = a and self.vfs.mesh(a[clip % len(a)]["file"], "psa", "art/animation/")
-        if not real or real.endswith(".dae"): return rest, rest
-        k = P.read_psa(self.vfs.read(real)).keys
+        if not real: return rest, rest
+        k = (cached_pmds(self.vfs, [real], "psa")[real] if real.endswith(".dae") else P.read_psa(self.vfs.read(real))).keys
         if k.shape[1] != len(m.bones): self.warn.append(f"{r.path}: {real} is for another skeleton"); return rest, rest
         k = k[min(int(at * len(k)), len(k) - 1)]; return rest, np.stack([_mat(b[:3], b[3:] / max(np.linalg.norm(b[3:]), 1e-9)) for b in k])
 

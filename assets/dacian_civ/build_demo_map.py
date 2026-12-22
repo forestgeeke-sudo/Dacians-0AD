@@ -41,7 +41,7 @@ for i, n in enumerate(("champion_infantry_swordsman", "champion_infantry_spearma
     for j in range(6): add("units/dac/" + n, C + 34 + (j % 3) * 4 + i * 15, Z - 22 - (j // 3) * 5, pi)
 add("units/dac/champion_infantry_trumpeter", C + 45, Z - 34, pi); [add("units/dac/hero_" + n, C + 31 + 7 * i, Z - 42, pi) for i, n in enumerate(("deceneus", "decebalus", "burebista", "dromichaetes"))]
 for i, n in enumerate(("cavalry_javelineer_b", "cavalry_swordsman_b", "cavalry_swordsman_e", "champion_cavalry", "champion_cavalry")): add("units/dac/" + n, C - 26 + i * 9, Z - 50, pi)
-[add("units/dac/support_healer_" + q, C + 6 + 4 * i, Z + 28, pi) for i, q in enumerate("bae")]; add("units/dac/siege_oxybeles_unpacked", C + 20, Z - 14, pi); add("units/dac/siege_oxybeles_packed", C + 128, Z + 68, 1.3 * pi)
+[add("units/dac/support_healer_" + q, C + 6 + 4 * i, Z + 28, pi) for i, q in enumerate("bae")]; add("units/dac/siege_oxybeles_unpacked", C + 20, Z - 14, pi); add("units/dac/siege_ram", C + 30, Z - 12, 1.15 * pi); add("units/dac/siege_oxybeles_packed", C + 128, Z + 68, 1.3 * pi)
 for i, n in enumerate(("house", "storehouse", "defense_tower")): add(D + n, C - 118 + i * 19, Z - 40, pi, 2)       # second owner, to compare player colours
 add("units/dac/infantry_swordsman_e", C - 108, Z - 56, pi, 2); add("units/dac/infantry_swordsman_b", C - 103, Z - 56, pi, 2); near(C - 100, Z - 42, 26, 2)
 for n, x, z in (("market", -58, -28), ("stable", 74, -28), ("arsenal", 104, 90), ("corral", 128, -24), ("outpost", 34, -64), ("sentry_tower", -34, -68)): add(D + n, C + x, Z + z); near(C + x, Z + z, 14 if n in ("market", "stable", "arsenal") else 7, 2)

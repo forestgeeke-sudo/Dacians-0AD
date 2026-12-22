@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Base">
+      <animations>
+        <animation file="mechanical/dac/siege_ram_idle.dae" name="Idle" speed="100"/>
+        <animation file="mechanical/dac/siege_ram_move.dae" name="Walk" speed="15"/>
+        <animation file="mechanical/dac/siege_ram_move.dae" name="Run" speed="30"/>
+        <animation event="0.5" file="mechanical/dac/siege_ram_attack.dae" name="attack_melee" speed="100"/>
+      </animations>
+      <mesh>structural/dac/siege_ram.dae</mesh>
+      <textures>
+        <texture file="structural/dac/dac_trim.png" name="baseTex"/>
+        <texture file="structural/dac/dac_trim_norm.png" name="normTex"/>
+        <texture file="structural/dac/dac_trim_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant frequency="1" name="alive"/>
+    <variant file="structures/destruction_small.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

@@ -68,7 +68,7 @@ def template(a, D, fp, act, icon, vfs):
 def batch(vfs, manifest, only=(), jobs=4, blender_work=None):
     mf = pathlib.Path(manifest).resolve(); D = json.loads(mf.read_text()); R = mf.parent; mod = ensure_mod(R / D["mod"], D.get("label")); work = pathlib.Path(blender_work or pathlib.Path.home() / f".cache/dacians-0ad/batch/{hashlib.sha1(str(mf).encode()).hexdigest()[:8]}"); skins = mod / "art/textures/skins"; tex = {}
     for k, suf in (("baseTex", ""), ("normTex", "_norm"), ("specTex", "_spec")): s, d = R / f"{D['textures']}{suf}.png", f"{D['group']}/{pathlib.Path(D['textures']).name}{suf}.png"; (skins / d).parent.mkdir(parents=True, exist_ok=True); shutil.copy(s, skins / d); tex[k] = d
-    A = [a for a in D["assets"] if not only or a["name"] in only]; meshes = [(a, m) for a in A for m in a["meshes"]]
+    A = [a for a in D["assets"] if not only or a["name"] in only]; meshes = list({m: (a, m) for a in reversed(A) for m in reversed(a["meshes"])}.values())[::-1]      # each model once, for the first asset that uses it: two at a time would share a work folder
     def one(am):
         a, m = am; o = argparse.Namespace(source=str(R / D["models"] / f"{m}.glb"), name=m, max_tris=a.get("max_tris", 8000), uv="keep", tex=256, ao=a.get("ao", D.get("ao", 512)) or 64, scale=1.0, rotate=0.0, fit=0.0, no_center=a.get("no_center", False), work=str(work), min_overlap=.95, no_engine_check=False); rep, z, wd = prepare(o); M, check = write_mesh(o, rep, z, wd, mod, D["group"]); 
         if a.get("ao", D.get("ao", 512)): ao = skins / D["group"] / "ao" / f"{m}.png"; ao.parent.mkdir(parents=True, exist_ok=True); shutil.copy(wd / f"{m}_ao.png", ao)

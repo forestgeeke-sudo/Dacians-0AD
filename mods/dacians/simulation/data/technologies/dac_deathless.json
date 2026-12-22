@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Town Phase.",
-	"icon": "sacrifice.png",
+	"icon": "dac_deathless.png",
 	"researchTime": 50,
 	"tooltip": "Infantry +5% health.",
 	"modifications": [

@@ -5,7 +5,7 @@
 	"requirements": {
 		"civ": "dac"
 	},
-	"icon": "crenelations.png",
+	"icon": "dac_mountain_kingdom.png",
 	"tooltip": "Structures +10% capture points, but Warships and Cavalry +15% training time.",
 	"modifications": [
 		{

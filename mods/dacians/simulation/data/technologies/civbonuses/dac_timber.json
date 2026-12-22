@@ -5,7 +5,7 @@
 	"requirements": {
 		"civ": "dac"
 	},
-	"icon": "wood_axe.png",
+	"icon": "dac_timber.png",
 	"tooltip": "Workers +10% wood gather rate.",
 	"modifications": [
 		{

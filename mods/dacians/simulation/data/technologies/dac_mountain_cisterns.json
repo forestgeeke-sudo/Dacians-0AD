@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in City Phase.",
-	"icon": "aqueducts.png",
+	"icon": "dac_mountain_cisterns.png",
 	"researchTime": 40,
 	"tooltip": "Fortresses, Stone Towers and Civic Centers +3 garrison heal rate and +25% capture points regeneration rate for garrisoned units.",
 	"modifications": [

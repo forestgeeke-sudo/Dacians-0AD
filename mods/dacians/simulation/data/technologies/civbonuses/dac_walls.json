@@ -5,7 +5,7 @@
 	"requirements": {
 		"civ": "dac"
 	},
-	"icon": "wall.png",
+	"icon": "dac_walls.png",
 	"tooltip": "City Walls and Stone Towers +20% health.",
 	"modifications": [
 		{

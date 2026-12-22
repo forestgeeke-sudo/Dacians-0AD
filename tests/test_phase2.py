@@ -145,3 +145,17 @@ def test_export_of_a_skinned_mod_unit(dac_vfs):
 def test_mod_carries_its_licences():
     m = R / "mods/dacians"
     for f in ["LICENSE.md", "CREDITS.md", *(f"LICENSES/{p.name}" for p in (R / "LICENSES").iterdir())]: assert (m / f).read_bytes() == (R / f).read_bytes(), f"{f}: run examples/build_dacian_set.sh"
+
+
+# ---------- machines with moving parts ----------
+def test_the_ram_moves_on_bones_of_its_own(dac_vfs):
+    from zeroad.render import cached_pmds
+    m = cached_pmds(dac_vfs, ["art/meshes/structural/dac/siege_ram.dae"])["art/meshes/structural/dac/siege_ram.dae"]; A = "art/animation/mechanical/dac/siege_ram_"; K = {n: cached_pmds(dac_vfs, [f"{A}{n}.dae"], "psa")[f"{A}{n}.dae"].keys for n in ("idle", "move", "attack")}
+    assert len(m.bones) == 6 and {p.name for p in m.props} == {"root", "garrisoned"} and [len(K[n]) for n in ("idle", "move", "attack")] == [90, 36, 45]
+    for k in K.values(): assert k.shape[1] == 6 and abs(k[0, :, :3] - m.bones[:, :3]).max() < .02                                    # every movement starts at rest
+    z = K["attack"][:, 5, 2]; assert z.argmax() in range(14, 20) and z.argmin() in range(21, 25) and z.max() - z.min() > 2.5           # drawn back, then struck home at half time (forward is -z)
+    turn = lambda a, b: 2 * np.degrees(np.arccos(np.clip(abs((a * b).sum()), 0, 1))); w = K["move"][:, 1, 3:]; steps = [turn(w[i], w[(i + 1) % 36]) for i in range(36)]; assert max(steps) < 10.5 and min(steps) > 9.5      # no jump where the loop closes
+
+
+def test_one_broken_skeleton_file_harms_no_other(dac_vfs, tmp_path):
+    (tmp_path / "a.dae").write_bytes(dac_vfs.read("art/meshes/structural/dac/siege_ram.dae")); r = engine.dae_to_pmd([(tmp_path / "a.dae", tmp_path / "a.pmd")], b"<skeletons><broken" + engine.SPLIT + engine.skeletons(dac_vfs))[0]; assert r["result"] == 0

@@ -55,11 +55,12 @@ def backdrop(n):
 
 
 def shot(q, e, out):
-    """camera for one shot; `focus` aims at an attach point (metres above it: lift), `span` is the height of the picture there"""
+    """camera for one shot; `focus` aims at an attach point (metres above it: lift), `span` is the height of the picture there; or a point `at` of the model (x, y, z up) and the height `tall`"""
     az, el = q["look"] if isinstance(q["look"], list) else Q.VIEWS[q["look"]]; r = dict(out=str(out), az=az, el=el, size=q["size"], zoom=q.get("zoom", 1))
     if q.get("focus"):
         if q["focus"] not in e.where: raise SystemExit(f"{q['actor']} has nothing at '{q['focus']}' (it has {', '.join(sorted(e.where))})")
         x, y, z = e.where[q["focus"]]; r.update(at=[x + q.get("right", 0), z, y + q.get("lift", 0)], span=q["span"])
+    if q.get("at"): r.update(at=q["at"], span=q["tall"])
     return r
 
 

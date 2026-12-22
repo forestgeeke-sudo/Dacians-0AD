@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in City Phase.",
-	"icon": "hero_face.png",
+	"icon": "dac_cap_wearers.png",
 	"researchTime": 50,
 	"tooltip": "Champion Infantry −20% training time, but Citizen Infantry +10% training time.",
 	"modifications": [

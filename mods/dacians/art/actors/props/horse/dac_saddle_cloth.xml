@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Base">
+      <mesh>props/horse/blanket_short.dae</mesh>
+      <textures>
+        <texture file="skeletal/dac/dac_saddle_cloth.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="quadraped/base_horse_javelin_fast.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_archer_fast.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_javelin.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_chariot.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_archer.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_trader.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_fauna.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_trot.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_pace.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_walk.xml" frequency="1"/>
+    <variant file="quadraped/base_horse_gather_meat.xml"/>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

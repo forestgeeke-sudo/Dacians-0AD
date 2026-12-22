@@ -25,7 +25,7 @@
     </SoundGroups>
   </Sound>
   <StatusBars>
-    <HeightOffset>17.1</HeightOffset>
+    <HeightOffset>17.2</HeightOffset>
   </StatusBars>
   <Trainer>
     <Entities datatype="tokens">units/{civ}/infantry_spearman_b units/{civ}/infantry_javelineer_b units/{civ}/cavalry_javelineer_b</Entities>

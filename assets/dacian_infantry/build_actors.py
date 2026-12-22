@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Dacians for 0 A.D. contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Writes the actors of all Dacian people from the table units.json.   build_actors.py [MOD]   (default: mods/dacians)
-Bodies, sica, falx, shields, cap, helmet, headscarf and draco are original; heads, spears, javelins, bow, horses and animations ship with the game.
+Bodies, sica, falx, shields, cap, helmets, headscarf, draco and the king's saddle cloth are original; heads, spears, javelins, bow, horses and animations ship with the game.
 Rank shows as in life: long-haired commoners (comati) go bareheaded and later wear a cloak; the felt cap belongs to the nobility (pileati), who also
 own the scale armour."""
 import json, pathlib, shutil, sys
@@ -43,3 +43,6 @@ for r in T["people"]: person(r)
 for r in T["mounts"]: mount(r)
 for r in T["heads"]: head(r)
 write(A / PART["noble_shield"][1], group(variant(mesh="skeletal/dac/dac_shield_oval.dae", tex=[("baseTex", "skeletal/dac/dac_noble.png"), ("normTex", "skeletal/dac/dac_noble_norm.png"), ("specTex", "skeletal/dac/dac_noble_spec.png")])))
+HORSE = ["javelin_fast", "archer_fast", "javelin", "chariot", "archer", "trader", "fauna", "trot", "pace", "walk"]      # the states in which the game shows a horse blanket
+write(A / PART["saddle_cloth"][1], group(variant(mesh="props/horse/blanket_short.dae", tex=[("baseTex", "skeletal/dac/dac_saddle_cloth.png"), ("normTex", "default_norm.png"), ("specTex", "null_black.dds")])),
+      group(*(f'    <variant file="quadraped/base_horse_{n}.xml" frequency="1"/>' for n in HORSE), '    <variant file="quadraped/base_horse_gather_meat.xml"/>'))

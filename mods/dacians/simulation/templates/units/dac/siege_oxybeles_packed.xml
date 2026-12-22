@@ -6,7 +6,7 @@
     <Lang>dacian</Lang>
     <GenericName>Bolt Shooter</GenericName>
     <History>Domitian's peace gave Decebalus craftsmen "of every imaginable profession, peaceful and warlike", and Trajan later demanded that he hand over his war engines and the men who built them. Trajan's Column shows Dacians working a bolt shooter on a rampart.</History>
-    <Icon>units/hele/siege_oxybeles_packed.png</Icon>
+    <Icon>units/dac/siege_oxybeles_packed.png</Icon>
     <Requirements>
       <Techs datatype="tokens">dac_foreign_engineers</Techs>
     </Requirements>

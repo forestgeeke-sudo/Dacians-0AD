@@ -142,7 +142,7 @@ def tower(K):
     G = rect(-g + .1, g - .1, -g + .1, g - .1); K.ring(rect(-g + .1, g - .1, -g + .1, g - .1), 10.6, 11.75, "log", single=False); K.curb(-g + .06, g - .06, -g + .06, g - .06, .22, 11.76, "plank", 1); inner = rect(-2.4, 2.4, -2.4, 2.4); K.ring(inner, 10.6, 13.2, "daub", single=True); K.flat(-g, g, -g, g, 10.7, "plank", 1, strip=1.4)
     for x, y in [(x, y) for x in (-g + .2, 0, g - .2) for y in (-g + .2, 0, g - .2) if x or y]: K.post((x, y), 10.6, 13.1, .26, 0)
     for s in (-1, 1): K.beam((-g, s * (g - .2), 13.1), (g, s * (g - .2), 13.1), .28); K.beam((s * (g - .2), -g, 13.12), (s * (g - .2), g, 13.12), .28); K.shield((s * 2.05, -g - .02, 11.15), .85, 1.3); K.shield((s * (g + .02), 0, 11.15), .85, 1.3, (s, 0, 0))
-    K.hip(-g - .75, g + .75, -g - .75, g + .75, 12.85, 16.7, .7, "tile", 2.6); K.eave(-g + .2, g - .2, -g + .2, g - .2, -g - .75, g + .75, -g - .75, g + .75, 12.8, 13.2)
+    K.hip(-g - .75, g + .75, -g - .75, g + .75, 12.85, 16.7, .7, "tile", 2.6); K.eave(-g + .2, g - .2, -g + .2, g - .2, -g - .75, g + .75, -g - .75, g + .75, 12.8, 13.2); finial(K, 0, 16.7)
     x0, x1 = w + .05, w + 1.35      # stone stair on the east side, timber landing at the first-floor door
     n = 8; y0, y1, top = -3.6, .7, 3.55; K.stairs(x0, x1, y0, y1, top, n); K.box(((x0 + x1) / 2, 1.55, top - .1), (x1 - x0, 1.75, .22), "plank", 1); [K.post((x, 2.25), 0, top - .1, .24, 0) for x in (x1 - .15,)]; K.beam((x1 - .06, y1, 4.5), (x1 - .06, 2.4, 4.5), .1); K.beam((x1 - .06, 2.35, top), (x1 - .06, 2.35, 4.6), .1); K.door((a + .02, 1.5, top), 1.05, 2.0, (1, 0))
     K.cloth((-.8, -g - .06, 11.7), (.8, -g - .06, 11.7), 2.3, "banner", seg=3); K.prop("garrisoned", (0, 0, 16.6)); K.prop("projectile", (0, 0, 12.2)); K.weather(.012)
@@ -169,6 +169,11 @@ def wall_medium(K): curtain(K, -12, 12); [K.shield((x, -2.36, WZ + .62), .85, 1.
 def wall_short(K): curtain(K, -6, 6); K.shield((0, -2.36, WZ + .62), .85, 1.3)
 
 
+def finial(K, x, z, side=1):
+    """Wolf-headed draco on the top of a tower roof."""
+    K.log((x, 0, z - .4), (x, 0, z + 1.3), .11, .08, 6, (0, 0), 2, "plank"); K.draco((x, 0, z + 1.2), side, 1.9)
+
+
 def bastion(K, cx, w, d, zs, zb, roof, band="tile", para=1.25, ridge=0.0, windows=True):
     """Quadrilateral tower: ashlar, plastered brick, roofed fighting platform. w, d = half sizes; returns the platform height."""
     r = lambda a, b: rect(cx - a, cx + a, -b, b); K.ring(r(w + .12, d + .12), DEEP, 0); K.ring(r(w, d), 0, zs, "ashlar", 3, .1); K.curb(cx - w + .08, cx + w - .08, -d + .08, d - .08, .4, zs); a, b = w - .35, d - .35; K.ring(r(a, b), zs, zs + .9, "brick"); zm = (zs + .9 + zb) / 2; K.ring(r(a, b), zs + .9, zm, "daub", single=True); K.ring(r(a, b), zm, zb, "daub", single=True)
@@ -180,7 +185,7 @@ def bastion(K, cx, w, d, zs, zb, roof, band="tile", para=1.25, ridge=0.0, window
         for t in (-.42, .42): K.box((cx + sx * gw, t * 2 * gd * .5, zb + para + .42), (.16, gd * .42, .84), "plank", 1, 0, "d")
         for t in (-.42, .42): K.box((cx + t * gw, sx * gd, zb + para + .42), (gw * .42, .16, .84), "plank", 0, 0, "d")
     [K.beam((cx - gw - .2, s * (gd - .14), P), (cx + gw + .2, s * (gd - .14), P), .28) for s in (-1, 1)]; [K.beam((cx + s * (gw - .14), -gd - .2, P + .02), (cx + s * (gw - .14), gd + .2, P + .02), .28) for s in (-1, 1)]
-    e = .75; K.hip(cx - gw - e, cx + gw + e, -gd - e, gd + e, P - .1, P + roof, ridge, band, 0); K.eave(cx - gw + .2, cx + gw - .2, -gd + .2, gd - .2, cx - gw - e, cx + gw + e, -gd - e, gd + e, P - .14, P + .2); return zb
+    e = .75; K.hip(cx - gw - e, cx + gw + e, -gd - e, gd + e, P - .1, P + roof, ridge, band, 0); K.eave(cx - gw + .2, cx + gw - .2, -gd + .2, gd - .2, cx - gw - e, cx + gw + e, -gd - e, gd + e, P - .14, P + .2); finial(K, cx, P + roof, 1 if cx >= 0 else -1); return zb
 
 
 def wall_tower(K):
@@ -477,6 +482,9 @@ def export(name, K, out):
     ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); m = bpy.data.materials.new("dac_trim"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]; bs.inputs["Roughness"].default_value = .88; bs.inputs["Metallic"].default_value = 0; m.use_backface_culling = True; me.materials.append(m)
     def tex(f, nc): i = nt.nodes.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(str(HERE / "textures" / f), check_existing=True); i.image.colorspace_settings.name = "Non-Color" if nc else "sRGB"; i.image.alpha_mode = "CHANNEL_PACKED"; return i
     b = tex("dac_trim.png", 0); nt.links.new(b.outputs["Color"], bs.inputs["Base Color"]); q = tex("dac_trim_norm.png", 1); nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(q.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bs.inputs["Normal"])
+    if getattr(K, "groups", None):                                                       # machines: every point belongs to one bone
+        for g in dict.fromkeys(K.groups): ob.vertex_groups.new(name=g).add([i for i, x in enumerate(K.groups) if x == g], 1.0, "REPLACE")
+        bpy.context.scene["rig"] = K.rig
     for k, (loc, rot) in K.props.items(): e = bpy.data.objects.new(k, None); e.empty_display_size = .4; e.location = loc; e.rotation_euler = (0, 0, rot); e.parent = ob; bpy.context.scene.collection.objects.link(e)
     bpy.context.scene["zeroad"] = "assets/dacian_set/buildings.py " + name; new = staging(out); bpy.context.view_layer.objects.active = ob; bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=str(new / f"{name}.blend"), relative_remap=True, compress=True); now = describe()
     nt.links.remove(bs.inputs["Normal"].links[0]); b.image.scale(1024, 1024)      # the GLB is self-contained with a half-size colour sheet; full textures stay shared

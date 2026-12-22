@@ -27,7 +27,7 @@
     <Bonus>3</Bonus>
   </Population>
   <StatusBars>
-    <HeightOffset>18.5</HeightOffset>
+    <HeightOffset>20.5</HeightOffset>
   </StatusBars>
   <VisualActor>
     <Actor>structures/dacians/defense_tower.xml</Actor>

@@ -29,6 +29,7 @@ if [ "${1:-}" != --convert-only ]; then
   start models-4 blend $S/buildings.py -- temple wonder forge fortress
   start models-5 blend $S/buildings.py -- market stable arsenal corral outpost sentry_tower dock
   start models-ships blend $S/ships.py
+  start models-machines blend $S/machines.py
   start infantry-models blend $I/build.py; finish
 fi
 echo "Game files"; start buildings ./zeroad batch $S/set.json; finish
@@ -37,6 +38,7 @@ skins() { local rig="$1" n f=(); shift; for n in "$@"; do [ -f "$I/models/$n.ble
   [ ${#f[@]} = 0 ] || start "bodies-$rig" ./zeroad skin "${f[@]}" --rig "$I/rig/$rig.dae" --mod mods/dacians --group skeletal/dac; }
 skins m_armor_pants_tunic_long dac_body dac_body_cloak dac_robe
 skins f_dress dac_dress
+start machines ./zeroad machine $S/models/siege_ram.blend --mod mods/dacians --group structural/dac
 start infantry-actors "$PY" $I/build_actors.py; finish
 cp $I/textures/*.png mods/dacians/art/textures/skins/skeletal/dac/          # all colour variants; batch copies only the first sheet
 mkdir -p mods/dacians/LICENSES; cp LICENSE.md CREDITS.md mods/dacians/; cp LICENSES/* mods/dacians/LICENSES/      # the mod must carry them when it is given out alone

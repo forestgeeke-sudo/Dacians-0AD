@@ -10,8 +10,9 @@ TECH = "simulation/data/technologies/civbonuses/dac_walls.json"
 
 @pytest.fixture
 def mini(tmp_path):
-    """the civilization's data without art, so that checking takes about a second"""
-    m = tmp_path / "dacians"; shutil.copytree(ROOT / "mods/dacians/simulation/data", m / "simulation/data"); shutil.copy(ROOT / "mods/dacians/mod.json", m); return m
+    """the civilization's data with only its icons, so that checking takes about a second"""
+    m = tmp_path / "dacians"; shutil.copytree(ROOT / "mods/dacians/simulation/data", m / "simulation/data"); shutil.copy(ROOT / "mods/dacians/mod.json", m)
+    I = "art/textures/ui/session/portraits/technologies"; shutil.copytree(ROOT / "mods/dacians" / I, m / I); return m
 
 
 def problems(m, change):

@@ -23,6 +23,7 @@ def main(argv=None):
     c.add_argument("--footprint", help="WxD override"); c.add_argument("--obstruction", help="WxD override"); c.add_argument("--work"); c.add_argument("--no-engine-check", action="store_true")
     c = s.add_parser("batch", help="convert a building set that shares one texture sheet (docs/PRODUCTION.md)"); c.add_argument("manifest"); c.add_argument("--only", nargs="*", default=[]); c.add_argument("--jobs", type=int, default=4)
     c = s.add_parser("skin", help="bind an original .blend mesh to a skeleton of the game (docs/PRODUCTION.md)"); c.add_argument("blend", nargs="+"); c.add_argument("--rig", required=True, help="COLLADA file that supplies the skeleton"); c.add_argument("--mod", required=True); c.add_argument("--group", required=True)
+    c = s.add_parser("machine", help="a .blend with moving parts and bones of its own -> mesh and animations (docs/PRODUCTION.md)"); c.add_argument("blend", nargs="+"); c.add_argument("--mod", required=True); c.add_argument("--group", required=True)
     c = s.add_parser("balance", help="compare a civilization with all shipped ones (docs/BALANCE.md)"); c.add_argument("civ"); c.add_argument("--out", help="write the comparison as Markdown")
     c = s.add_parser("scaffold-civ", help="labelled stand-in templates for everything a new civ still lacks"); c.add_argument("source"); c.add_argument("civ"); c.add_argument("mod"); c.add_argument("--config", help="JSON with exclude, names, actors, icons, add"); c.add_argument("--table", help="write a Markdown list of the stand-ins")
     c = s.add_parser("preview", help="draw an actor, model or template from several sides under the game's rules (docs/PRODUCTION.md)"); c.add_argument("subject", nargs="+", help="e.g. house, structures/dac/house, units/dacians/infantry_falxman_c.xml, model.glb"); c.add_argument("--views", default="rts,front,three,back", help="of rts, front, three, back, side, right, top, close"); c.add_argument("--select", nargs="*", default=[], help="variant names to choose, e.g. walnut-tunic helmet"); c.add_argument("--looks", type=int, default=0, metavar="N", help="N random looks from one side instead")
@@ -52,6 +53,9 @@ def main(argv=None):
     elif a.c == "skin":
         from .skin import skin; v = _vfs(a)
         for b in a.blend: print(json.dumps(skin(v, b, a.mod, a.group, a.rig)))
+    elif a.c == "machine":
+        from .machine import machine; v = _vfs(a)
+        for b in a.blend: print(json.dumps(machine(v, b, a.mod, a.group)))
     elif a.c == "balance":
         from .balance import report; t = report(_vfs(a), a.civ); pathlib.Path(a.out).write_text(t, encoding="utf8") if a.out else print(t)
     elif a.c == "scaffold-civ":

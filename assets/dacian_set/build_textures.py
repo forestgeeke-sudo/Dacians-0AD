@@ -60,9 +60,9 @@ y0, rh, n = band("tile"); co = rh // 3; c, h = np.zeros((rh, N, 3)), np.zeros((r
 for k in range(3):
     for i in range(N // tw):
         s = (slice(k * co, (k + 1) * co), slice(i * tw, (i + 1) * tw)); y, x = np.mgrid[0:co, 0:tw]; end = co - rng.integers(0, 4); cov = np.abs(x - 11) < 11; prof = np.where(cov, .55 + .45 * np.sqrt(np.clip(1 - ((x - 11) / 11.) ** 2, 0, 1)), .3 + .06 * np.clip((tw - 3 - x) / 4, 0, 1) + .1 * (x > tw - 5)); tone = rng.uniform(1.0, 1.18), rng.uniform(.66, .84)
-        col = ramp(big[s] * .6 + fine[s] * .4, (108, 68, 49), (147, 97, 70), (170, 119, 88), (188, 144, 112)); sh = np.where(cov, .62 + .38 * np.sqrt(np.clip(1 - ((x - 9) / 13.) ** 2, 0, 1)), .74 + .2 * np.clip((x - 22) / 12, 0, 1)); low = np.clip((end - y) / 2, 0, 1); top = .55 + .45 * np.clip(y / 10, 0, 1)
+        col = ramp(big[s] * .6 + fine[s] * .4, (86, 62, 47), (118, 87, 67), (140, 107, 83), (164, 133, 108)) * (1 if rng.random() > .14 else np.array([.92, 1.02, 1.08])); sh = np.where(cov, .62 + .38 * np.sqrt(np.clip(1 - ((x - 9) / 13.) ** 2, 0, 1)), .74 + .2 * np.clip((x - 22) / 12, 0, 1)); low = np.clip((end - y) / 2, 0, 1); top = .55 + .45 * np.clip(y / 10, 0, 1)
         c[s] = col * (np.where(cov, tone[0], tone[1]) * sh * low.clip(.35) * top)[..., None]; h[s] = prof * (.7 + .3 * y / co) * low
-m = np.clip((soot - .6) * 3, 0, 1)[..., None] * .45; put(y0, 0, c * (1 - m) + c.mean(-1, keepdims=True) * np.array([.9, .92, .7]) * m, h, .1)
+m = np.clip((soot - .52) * 3, 0, 1)[..., None] * .55; put(y0, 0, c * (1 - m) + c.mean(-1, keepdims=True) * np.array([.9, .92, .7]) * m, h, .1)
 # ---------- reed thatch: one deep layer, frayed lower edge ----------
 y0, rh, n = band("thatch"); s1, s2 = norm(iso(rh, N, .9, 1, 16)), norm(iso(rh, N, 1.3, 1, 9)); y = np.arange(rh)[:, None] / rh; fr = norm(noise(1, N, .6))[0]; g = s1 * .6 + s2 * .4
 c = ramp(g, (72, 58, 37), (128, 106, 68), (165, 141, 95), (194, 172, 124)); c = c * (.6 + .4 * np.clip(y / .15, 0, 1))[..., None] * (1 - .4 * norm(iso(rh, N, 2.2)) [..., None] * .8) * 1.12; e = np.clip((1 - .08 * fr - y) / .03, 0, 1); put(y0, 0, c * (.55 + .45 * e)[..., None], (.25 + .45 * y + .3 * g) * e, .03)

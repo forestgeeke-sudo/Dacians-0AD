@@ -16,7 +16,7 @@
 		]
 	},
 	"requirementsTooltip": "Unlocked in Village Phase.",
-	"icon": "stone_blocks.png",
+	"icon": "dac_terraces.png",
 	"researchTime": 40,
 	"tooltip": "Houses, Storehouses, Farmsteads and Fields −20% build time and +10% health.",
 	"modifications": [
