@@ -13,8 +13,11 @@ Blender and Python (README, "Install"). Execution mode: solo (chosen 2026-12-21)
 ## Next step
 The owner plays the first match (`docs/PLAYTEST.md`). Until there are results, continue with Phase 3 in `ROADMAP.md`. Read `docs/DESIGN_DECISIONS.md` before changing any technology, bonus or special building.
 
-## After every change: push
-Other computers follow the default branch on GitHub and update their installed mod by themselves within minutes. So: tests and validator clean, **commit, push**, then reinstall on the computer you work on (README, "Install"). What is not pushed reaches nobody, and what is pushed is played: do not push a broken `mods/dacians` to the default branch.
+## Two computers, one version
+GitHub's default branch is what the owner's computers install, by themselves, every 5 minutes, while the game is closed. So: tests and validator clean, **commit, push**. What is not pushed reaches nobody, and what is pushed is played: do not push a broken `mods/dacians` to the default branch.
+
+`dacians-sync --status` (in `~/bin` on both) tells which commit is installed. On the Nitro it also fetches files that were changed in the Mac's game folder and puts them in `~/.cache/dacians-0ad/from-mac/DATE/` with `CHANGES.txt`. **Look there at the start of a session.** Merge such a change where it is made (table below, usually not in `mods/dacians` itself), build, test, push; the Mac then sees its change on GitHub and the note disappears. Until then the Mac keeps its own version of those files, except where GitHub changed the same file: then GitHub's is installed and the Mac's is kept in `~/.local/share/dacians-sync/local-edits`.
+On another computer, reinstall by hand (README, "Install").
 
 ## Where things are made
 Never edit generated files in `mods/dacians` by hand; the next build overwrites them.
