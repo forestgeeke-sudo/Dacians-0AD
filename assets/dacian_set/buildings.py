@@ -8,6 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from kit import Kit, V, UP, DEEP, N, HERE
 sys.path.insert(0, str(HERE.parents[1] / "tools/blender"))
 from neutral_path import neutral
+from keep import commit, describe, staging
 rect = lambda x0, x1, y0, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
@@ -29,7 +30,7 @@ def house(K, mirror=1, tall=0.0, cloth=(0, 1), plaster="right"):
     for i in range(n):                                                    # ridge comb: weather-side shingles project past the ridge
         x = -hx - ov + i * w; h = K.R.uniform(.5, .72); a, b = V((x, ry + .1, RZ - .28)), V((x + w * .94, ry + .1, RZ - .28)); u = V((0, -.3, .95)) * h
         for o in (-1, 1): v0, v1 = K.row("shingle", i % 2); c = K.R.random(); K.face([a, b, b + u, a + u], [(c, v0), (c + .05, v0), (c + .05, v0 + .03), (c, v0 + .03)], (0, o, 0))
-    K.eave(X0, X1, Y0, Y1, -EX, EX, EY0, EY1, EZ - .02, ZW + .3)
+    K.eave(X0, X1, Y0, Y1, -EX, EX, EY0, EY1, EZ - .02, ZW + .3, ends=False)
     PZ0, PZ1 = 3.0, 4.1; K.slope((X0 - .75, -4.97, PZ0), (2.05, -4.97, PZ0), (X0 - .75, -3.0, PZ1), (2.05, -3.0, PZ1), "shingle", 2, 2.5)
     for x in (X0 - .75, 2.05): K.beam((x, -5.02, PZ0 + .04), (x, -3.05, PZ1 + .06), .07, .26, r=1)
     px = (X0 - .05, DX - 1.05, DX + 1.05, 1.45); yb = -4.05
@@ -392,9 +393,9 @@ def corral(K):
     """Hurdle pen with a lean-to shelter, manger and trough; the kind of enclosure any mountain farm needs."""
     x0, x1, y0, y1 = -4.6, 4.6, -8.8, 8.8; K.fence([(x1, y0 + .1), (x1, 4.4)], 1.3, 1.7); K.fence([(x0, 4.4), (x0, y0 + .1)], 1.3, 1.7); K.fence([(x0, y0), (-1.4, y0)], 1.3, 1.6); K.fence([(1.4, y0), (x1, y0)], 1.3, 1.6)
     [K.post((x, y0), -.3, 2.2, .26, 0) for x in (-1.3, 1.3)]; K.beam((-1.7, y0, 2.2), (1.7, y0, 2.2), .22); [K.beam((-1.15, y0 + .05, z), (1.15, y0 + .05, z), .1) for z in (.4, .8, 1.2)]; K.beam((-1.1, y0 + .05, .35), (1.1, y0 + .05, 1.25), .08)
-    a, b = 4.6, 8.8; K.ring(rect(x0, x1, a, b), DEEP, .35, "rubble"); K.flat(x0, x1, a, b, .35, "rubble", 0, strip=1.5); K.logwall((x0, b), (x1, b), .35, 3.3, 6, (0, 1)); K.logwall((x0, a), (x0, b), .35, 2.4, 4, (-1, 0), shift=.5, ends=(0, 1)); K.logwall((x1, a), (x1, b), .35, 2.4, 4, (1, 0), shift=.5, ends=(0, 1)); K.masonry((x0 + .16, b - .16), (x1 - .16, b - .16), .35, 3.3, "daub", (0, -1, 0))
+    a, b = 4.6, 8.8; K.ring(rect(x0, x1, a, b), DEEP, .35, "rubble"); K.flat(x0, x1, a, b, .35, "rubble", 0, strip=1.5); K.logwall((x0, b), (x1, b), .35, 3.9, 7, (0, 1)); K.logwall((x0, a), (x0, b), .35, 2.4, 4, (-1, 0), shift=.5, ends=(0, 1)); K.logwall((x1, a), (x1, b), .35, 2.4, 4, (1, 0), shift=.5, ends=(0, 1)); K.masonry((x0 + .16, b - .16), (x1 - .16, b - .16), .35, 3.9, "daub", (0, -1, 0)); [K.masonry((x - o * .16, a), (x - o * .16, b - .16), .35, 2.4, "daub", (-o, 0, 0)) for x, o in ((x0, -1), (x1, 1))]
     [K.post((x, a), .35, 2.4, .26, 0) for x in (x0, -1.5, 1.5, x1)]; K.beam((x0 - .5, a, 2.45), (x1 + .5, a, 2.45), .26); K.slope((x0 - .6, a - .8, 2.3), (x1 + .6, a - .8, 2.3), (x0 - .6, b + .5, 4.1), (x1 + .6, b + .5, 4.1), "shingle", 5, 2.4)
-    for x, s in ((x0, -1), (x1, 1)): K.face([(x, a, 2.4), (x, b, 2.4), (x, b, 3.75)], [(0, K.row("plank")[0]), (.35, K.row("plank")[0]), (.35, K.row("plank")[1])], (s, 0, 0))
+    for x, s in ((x0, -1), (x1, 1)): K.face([(x, a, 2.4), (x, b, 2.4), (x, b, 3.9)], [(0, K.row("plank")[0]), (.35, K.row("plank")[0]), (.35, K.row("plank")[1])], (s, 0, 0)); K.face([(x - s * .05, a, 2.4), (x - s * .05, b, 2.4), (x - s * .05, b, 3.9)], [(0, K.row("plank")[0]), (.35, K.row("plank")[0]), (.35, K.row("plank")[1])], (-s, 0, 0))
     K.box((0, b - .6, .95), (6.2, .55, .45), "plank", 1); K.box((0, b - .6, 1.2), (5.9, .4, .18), None, k="wattle"); K.log((-3.4, -2.8, .4), (-3.4, .4, .4), .42, .4, 8); K.cquad([(-3.65, -2.6, .81), (-3.15, -2.6, .81), (-3.15, .2, .8), (-3.65, .2, .8)], "dark", out=(0, 0, 1))
     K.lathe((3.0, 2.2, 0), [(1.0, 0), (1.2, .7), (1.05, 1.3), (.5, 2.1), (.1, 2.6)], 9, band=("thatch", 0), top=None); K.shield((0, y0 - .2, 2.1), .6, .85); K.weather()
 
@@ -477,9 +478,9 @@ def export(name, K, out):
     def tex(f, nc): i = nt.nodes.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(str(HERE / "textures" / f), check_existing=True); i.image.colorspace_settings.name = "Non-Color" if nc else "sRGB"; i.image.alpha_mode = "CHANNEL_PACKED"; return i
     b = tex("dac_trim.png", 0); nt.links.new(b.outputs["Color"], bs.inputs["Base Color"]); q = tex("dac_trim_norm.png", 1); nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(q.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bs.inputs["Normal"])
     for k, (loc, rot) in K.props.items(): e = bpy.data.objects.new(k, None); e.empty_display_size = .4; e.location = loc; e.rotation_euler = (0, 0, rot); e.parent = ob; bpy.context.scene.collection.objects.link(e)
-    bpy.context.scene["zeroad"] = "assets/dacian_set/buildings.py " + name; out.mkdir(parents=True, exist_ok=True); bpy.context.view_layer.objects.active = ob; bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=str(out / f"{name}.blend"), relative_remap=True, compress=True)
+    bpy.context.scene["zeroad"] = "assets/dacian_set/buildings.py " + name; new = staging(out); bpy.context.view_layer.objects.active = ob; bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=str(new / f"{name}.blend"), relative_remap=True, compress=True); now = describe()
     nt.links.remove(bs.inputs["Normal"].links[0]); b.image.scale(1024, 1024)      # the GLB is self-contained with a half-size colour sheet; full textures stay shared
-    bpy.ops.export_scene.gltf(filepath=str(out / f"{name}.glb"), export_format="GLB", export_yup=True, export_extras=True, export_image_format="AUTO"); return bad
+    bpy.ops.export_scene.gltf(filepath=str(new / f"{name}.glb"), export_format="GLB", export_yup=True, export_extras=True, export_image_format="AUTO"); commit(new, out, name, now); return bad
 
 
 def main(BUILD):

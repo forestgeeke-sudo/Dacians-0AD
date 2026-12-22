@@ -23,12 +23,15 @@ Never edit generated files in `mods/dacians` by hand; the next build overwrites 
 | Sounds and music | `assets/dacian_audio/audio.json` | `python3 assets/dacian_audio/build_audio.py`; read `docs/AUDIO.md` |
 | A building's text, size or numbers | `assets/dacian_set/set.json` | the same, with `--convert-only` |
 | Bodies, weapons, caps | `assets/dacian_infantry/build.py` | the same script |
-| Who wears what, faces, beards | `assets/dacian_infantry/build_actors.py` | the same, with `--convert-only` |
+| Who wears what, faces, beards | the table `assets/dacian_infantry/units.json` (`./zeroad actors list` prints it with chances) | the same, with `--convert-only` |
+| Bolt shooter, its crew, trader, fisherman | their actors in `mods/dacians/art/actors/units/dacians/` **directly**; list new ones under `by_hand` in `units.json` with their sources | `zeroad validate`, `./zeroad evidence --write` |
 | Borrowed templates | `assets/dacian_civ/standins.json` | `zeroad scaffold-civ` (line at the top of `docs/STANDINS.md`) |
 | Unit numbers, heroes, bonuses, technologies | the files in `mods/dacians/simulation/` **directly** (hand-written, except those marked "TEMPORARY stand-in" and the buildings) | `zeroad validate`, `zeroad balance` |
+| Portraits, unit boards, building sheet | `assets/pictures.json` | `./zeroad pictures` |
+| What an asset rests on | `evidence` and `sources` in `set.json` and `units.json` | `./zeroad evidence --write` |
 | Showcase map | `assets/dacian_civ/build_demo_map.py` | that script |
 
-Details: `docs/PRODUCTION.md`.
+Details: `docs/PRODUCTION.md`. To look at something: `./zeroad preview NAME` (`--watch`, `--engine`); everything on one page: `./zeroad studio`.
 
 ## Checking something in Atlas
 ```bash
@@ -51,7 +54,10 @@ Atlas has no "open this map" option, so the overlay replaces its start-up map. I
 | Atlas survives its wrapper process and may ignore SIGTERM after its display is gone | `atlas_session.py` stops it by profile path before closing the display |
 | A bonus that names a class no unit has does nothing and gives no message | `validate` now checks classes, statistics, icons and technologies |
 | Blender shows faces from both sides, the game does not: shields looked right in Blender and showed their back in the game | `inside_out` in `build.py` and `tests/test_people_models.py` |
+| Cloth and boards are two sheets a few centimetres apart; when one side is forgotten the game shows a hole, Blender does not | `./zeroad preview` reports holes |
+| The order of vertex groups in a rebuilt body changes from run to run | harmless; `keep.py` compares weights by bone name |
 | A variant without `frequency` is only chosen by name; if every variant of a group has one, any animation can become the resting pose | give a frequency to the default only |
+| A tube that bends more sharply than it is thick turns inside out at the fold (the felt cap did) | give each ring its own front and back point, so that rings never cross; `tests/test_preview.py` looks for the hole |
 | Several Flatpak starts at once sometimes fail ("invalid merge-dirs") | `engine.py` retries |
 | Blender writes the home folder into `.blend` files | build with `examples/build_dacian_set.sh` |
 | `Engine.PlayUISound` says nothing about a missing sound group | `validate` checks them; test clips by path |

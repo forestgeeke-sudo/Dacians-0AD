@@ -10,6 +10,108 @@
  "material": "player_trans_ao_norm_spec.xml",
  "ao": 512,
  "destruction": "small",
+ "evidence": {
+  "terrace_house": {
+   "cite": "Catalogue p. 169-170",
+   "says": "House on terrace IV of Sarmizegetusa Regia: two rooms (7 x 6 m and 5 x 6 m), stone base, beam walls, shingle roof; only the smaller room was plastered.",
+   "ours": "The small porch; rooms 6.4 and 3.9 m long."
+  },
+  "timber": {
+   "cite": "Catalogue p. 168",
+   "says": "Beams notched at the corners or slotted into upright posts, partly by analogy with traditional mountain houses; stone mostly at the foot; gable roofs on rectangular buildings.",
+   "ours": "Slightly steeper roofs and thicker posts than life, to read from the game camera."
+  },
+  "cloth_and_emblems": {
+   "cite": "Catalogue p. 146; Trajan's Column",
+   "says": "Rows of triangles, circles with a cross and volutes are painted on a pitcher from Fețele Albe; the wolf-headed draco is on the Column.",
+   "ours": "Putting these motifs on cloth, shields and banners; shields on house fronts; the draco on roofs and poles."
+  },
+  "polygonal_hall": {
+   "cite": "Catalogue p. 170-171, 179-181",
+   "says": "Building on terrace II: twenty sides of 2 m, porch 1.5 m wide, very possibly two storeys, two entrances, two annexes; a large home or a ceremonial building.",
+   "ours": "Sides of 1.85 m and one entrance; the walled terrace, the small tower and the granary."
+  },
+  "stores": {
+   "cite": "Catalogue p. 147, 226",
+   "says": "Large storage jars stood in towers and fortress rooms; the region was a leading metalworking centre.",
+   "ours": "The building itself: loading gable with hoist, lean-to, goods in front."
+  },
+  "round_house": {
+   "cite": "Catalogue p. 170",
+   "says": "Round house on terrace V: room 6 m across, circular porch about 2 m wide, posts 1 m apart, wattle and clay walls, shingle roof.",
+   "ours": "Room 6.5 m and porch 1.7 m; the raised granary, hayrick and wattle yard."
+  },
+  "barracks": {
+   "cite": "Catalogue p. 225",
+   "says": "Some timber buildings stood on the plateau of Costești-Cetățuie.",
+   "ours": "Everything else: hall, wing, stone ground floor, yard and palisade."
+  },
+  "dwelling_tower": {
+   "cite": "Catalogue p. 224-225",
+   "says": "Dwelling towers of Costești-Cetățuie: limestone 1.8-2 m high, then poorly fired brick to about 5-6 m, tiled roof, outside stair to an upper door.",
+   "ours": "Stone 3.5 m high, plaster above a band of brick, top at 17 m, 7.8 m wide."
+  },
+  "fortress_wall": {
+   "cite": "Catalogue p. 223, 228-229",
+   "says": "Two faces of limestone blocks with earth and rubble between and timber ties in sockets; stone preserved up to 2 m, whole wall estimated at 5-6 m; wood and clay above is the favoured but debated option; battlements by Greek analogy.",
+   "ours": "Stone 3 m high, walkway at 7.6 m, 4.6 m thick."
+  },
+  "corner_tower": {
+   "cite": "Catalogue p. 226-227",
+   "says": "Corner towers of Blidaru: three of 8 m, one of 7 m, walls 2.1 m thick. The towers around the fort had limestone courses and a timber frame filled with clay.",
+   "ours": "Stone 3.5 m high; the timber and clay storey is borrowed from the towers around Blidaru."
+  },
+  "fort_gate": {
+   "cite": "Catalogue p. 225-226",
+   "says": "Gates stood beside or in a tower; the gate of Blidaru made attackers turn.",
+   "ours": "Twin towers with a gallery and a straight passage 12 m wide, which the game needs."
+  },
+  "gate_discs": {
+   "cite": "Catalogue p. 147",
+   "says": "Small iron discs with circles or flowers were probably fixed to gates and movable wooden objects.",
+   "ours": "The form of the leaves."
+  },
+  "great_temple": {
+   "cite": "Catalogue p. 196, 198",
+   "says": "Temple on terrace XI: rows of round limestone plinths with thick timber columns, stair from the south between walls, limestone terrace; temple roofs were mostly shingled.",
+   "ours": "4 rows of 8 columns in place of 15; clay inner room, roof shape, gable disc, crossed boards, altar block and hanging cloths."
+  },
+  "ironworks": {
+   "cite": "Catalogue p. 147, 149",
+   "says": "A forge workshop stood on terrace VIII; the region was a leading metalworking centre.",
+   "ours": "The whole arrangement: open hall, louver, three shaft furnaces, charcoal heap."
+  },
+  "forts": {
+   "cite": "Catalogue p. 224-226",
+   "says": "Blidaru had four corner towers and an entrance by a tower; Costești-Cetățuie had dwelling towers inside.",
+   "ours": "Square and compact, about 30 m across; real forts were larger and followed the ground."
+  },
+  "round_sanctuary": {
+   "cite": "Catalogue p. 199-200",
+   "says": "Great round temple: 29.4 m across, estimated 10-15 m high, 104 andesite blocks, groups of six tall pillars and a low one, conical roof; andesite altar 6.98 m across; paved road.",
+   "ours": "Pillars stand clear of the roof and are left out before the entrance; pale limestone in place of grey andesite."
+  },
+  "yard_buildings": {
+   "cite": "",
+   "says": "",
+   "ours": "Market, stable and corral: no such building has been identified on the Dacian sites. Plans, stalls, fences and equipment are invented in the local way of building with timber"
+  },
+  "engines": {
+   "cite": "Dio 67.7, 68.9",
+   "says": "Domitian sent Decebalus craftsmen \"peaceful and warlike\"; captured engines and engine makers were to be surrendered",
+   "ours": "the workshop, the half-built bolt shooter and the lifting tripod"
+  },
+  "watchtowers": {
+   "cite": "Catalogue p. 227",
+   "says": "watchtowers round Blidaru: usually 4 courses of limestone, then a timber frame filled with clay",
+   "ours": "the outpost on trunks and the log tower on fieldstone are lighter, because they cost only wood in the game"
+  },
+  "danube_boats": {
+   "cite": "Arrian, Anabasis 1.3",
+   "says": "great numbers of boats made from single trunks on the Danube, used for fishing, visits and piracy",
+   "ours": "only the fishing boat follows this. Pier, boathouse, plank boats, sails, shields and the draco at the bow are invented; no Dacian vessel is known"
+  }
+ },
  "assets": [
   {
    "name": "house",
@@ -39,7 +141,12 @@
       "select": "interface/dacian/select_house.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "terrace_house",
+    "timber",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "civil_centre",
@@ -78,7 +185,11 @@
       "alert_raise": "interface/dacian/horn.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "polygonal_hall",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "storehouse",
@@ -94,7 +205,12 @@
       "constructed": "interface/dacian/complete_timber.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "stores",
+    "timber",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "farmstead",
@@ -125,7 +241,11 @@
       "constructed": "interface/dacian/complete_timber.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "round_house",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "barracks",
@@ -149,7 +269,12 @@
       "constructed": "interface/dacian/complete_timber.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "barracks",
+    "timber",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "defense_tower",
@@ -178,7 +303,11 @@
      ],
      "Tooltip": "+3 population space, but costs 50 more wood than other Stone Towers. Garrison Soldiers for additional arrows."
     }
-   }
+   },
+   "sources": [
+    "dwelling_tower",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "wall_gate_leaf",
@@ -188,7 +317,10 @@
    "actor": "props/structures/dacians/wall_gate_leaf.xml",
    "destruction": "",
    "no_center": true,
-   "ao": 256
+   "ao": 256,
+   "sources": [
+    "gate_discs"
+   ]
   },
   {
    "name": "wall_long",
@@ -228,7 +360,11 @@
      -1
     ]
    },
-   "scaffold": "props/structures/construction/scaf_9x3_wall.xml"
+   "scaffold": "props/structures/construction/scaf_9x3_wall.xml",
+   "sources": [
+    "fortress_wall",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "wall_medium",
@@ -263,7 +399,11 @@
      1,
      -1
     ]
-   }
+   },
+   "sources": [
+    "fortress_wall",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "wall_short",
@@ -285,7 +425,11 @@
     6
    ],
    "height": 7.6,
-   "destruction": "medium"
+   "destruction": "medium",
+   "sources": [
+    "fortress_wall",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "wall_tower",
@@ -313,7 +457,12 @@
     "WallPiece": {
      "Length": 8
     }
-   }
+   },
+   "sources": [
+    "corner_tower",
+    "fortress_wall",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "wall_gate",
@@ -410,7 +559,13 @@
       }
      }
     }
-   }
+   },
+   "sources": [
+    "fort_gate",
+    "fortress_wall",
+    "gate_discs",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "temple",
@@ -462,7 +617,11 @@
       "constructed": "interface/dacian/complete_timber.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "great_temple",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "forge",
@@ -508,7 +667,12 @@
       "select": "interface/dacian/select_forge.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "ironworks",
+    "timber",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "fortress",
@@ -567,7 +731,13 @@
       "units/{civ}/champion_infantry_trumpeter"
      ]
     }
-   }
+   },
+   "sources": [
+    "forts",
+    "fortress_wall",
+    "dwelling_tower",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "wonder",
@@ -588,7 +758,11 @@
    ],
    "no_center": true,
    "destruction": "medium",
-   "ao": 1024
+   "ao": 1024,
+   "sources": [
+    "round_sanctuary",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "market",
@@ -614,6 +788,11 @@
    "footprint": [
     22,
     23
+   ],
+   "sources": [
+    "yard_buildings",
+    "timber",
+    "cloth_and_emblems"
    ]
   },
   {
@@ -642,7 +821,12 @@
      "wood": 50,
      "stone": 0
     }
-   }
+   },
+   "sources": [
+    "yard_buildings",
+    "timber",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "arsenal",
@@ -673,6 +857,11 @@
    "footprint": [
     28,
     26.5
+   ],
+   "sources": [
+    "engines",
+    "timber",
+    "cloth_and_emblems"
    ]
   },
   {
@@ -689,7 +878,12 @@
       "constructed": "interface/dacian/complete_timber.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "yard_buildings",
+    "timber",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "outpost",
@@ -714,6 +908,11 @@
    "footprint": [
     7,
     7
+   ],
+   "sources": [
+    "watchtowers",
+    "timber",
+    "cloth_and_emblems"
    ]
   },
   {
@@ -732,7 +931,12 @@
       "constructed": "interface/dacian/complete_timber.xml"
      }
     }
-   }
+   },
+   "sources": [
+    "watchtowers",
+    "timber",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "dock",
@@ -765,7 +969,12 @@
     "VisualActor": {
      "FoundationActor": "structures/fndn_celt_dock.xml"
     }
-   }
+   },
+   "sources": [
+    "danube_boats",
+    "timber",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "ship_fishing",
@@ -841,7 +1050,11 @@
       "props/fauna/fish_captured.xml"
      ]
     ]
-   }
+   },
+   "sources": [
+    "danube_boats",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "ship_scout",
@@ -858,6 +1071,10 @@
      "projectile",
      "props/units/weapons/bolt_tower.xml"
     ]
+   ],
+   "sources": [
+    "danube_boats",
+    "cloth_and_emblems"
    ]
   },
   {
@@ -870,7 +1087,11 @@
    "no_center": true,
    "destruction": "",
    "portrait": "units/dac/ship_merchant.png",
-   "garrison_flag": "props/special/common/garrison_flag_celt.xml"
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml",
+   "sources": [
+    "danube_boats",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "ship_arrow",
@@ -888,7 +1109,11 @@
      "props/units/weapons/bolt_tower.xml"
     ]
    ],
-   "garrison_flag": "props/special/common/garrison_flag_celt.xml"
+   "garrison_flag": "props/special/common/garrison_flag_celt.xml",
+   "sources": [
+    "danube_boats",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "ship_fire",
@@ -899,7 +1124,11 @@
    "float": true,
    "no_center": true,
    "destruction": "",
-   "portrait": "units/dac/ship_fire.png"
+   "portrait": "units/dac/ship_fire.png",
+   "sources": [
+    "danube_boats",
+    "cloth_and_emblems"
+   ]
   },
   {
    "name": "ship_fire_fire",
@@ -935,6 +1164,10 @@
      "fire4",
      "particle/smoke.xml"
     ]
+   ],
+   "sources": [
+    "danube_boats",
+    "cloth_and_emblems"
    ]
   }
  ]

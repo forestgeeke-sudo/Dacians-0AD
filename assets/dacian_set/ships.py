@@ -5,29 +5,33 @@ blender -b --factory-startup -P ships.py -- [names...]      writes models/<name>
 import math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import buildings as B
-from kit import V, UP
+from kit import MPU, V, UP
 
 
 class Hull:
     """Lapped-plank hull with pointed ends: L long, W wide, sides fb above and dr below the water amidships, ends raised by rise."""
     def __init__(s, K, L, W, fb, dr, rise, n=14, strakes=6, deck=None, full=2.6, wall=.09):
-        s.K, s.L, s.W, s.fb, s.dr, s.rise, s.full = K, L, W, fb, dr, rise, full; T = [-1 + 2 * i / n for i in range(n + 1)]; T = [math.copysign(abs(t) ** .9, t) for t in T]; s.T = T; rows = [K.R.randrange(3) for _ in range(strakes)]; off = [K.R.random() for _ in range(strakes)]
+        s.K, s.L, s.W, s.fb, s.dr, s.rise, s.full = K, L, W, fb, dr, rise, full; T = [-1 + 2 * i / n for i in range(n + 1)]; T = [math.copysign(abs(t) ** .75, t) for t in T]; s.T = T; rows = [K.R.randrange(3) for _ in range(strakes)]; off = [K.R.random() for _ in range(strakes)]
         for i in range(n):
             t, u = T[i], T[i + 1]
             for j in range(strakes):
                 a, b = j / strakes, (j + 1) / strakes
                 for o in (-1, 1):
-                    p = [s.p(t, a, o, .045), s.p(u, a, o, .045), s.p(u, b, o), s.p(t, b, o)]; K.bquad(p, "plank", rows[j], 1, off[j] + s.y(t) / 12, (o, 0, -.2))
-                    if deck is None or max(p[2].z, p[3].z) > deck - .05: K.bquad([s.p(t, a, o, -wall), s.p(u, a, o, -wall), s.p(u, b, o, -wall), s.p(t, b, o, -wall)], "plank", rows[j], 1, off[j] + .4 + s.y(t) / 12, (-o, 0, .2))
+                    lap = lambda v: .045 * (1 - abs(v) ** 4) * (j > 0); p = [s.p(t, a, o, lap(t)), s.p(u, a, o, lap(u)), s.p(u, b, o), s.p(t, b, o)]; c = (p[0] + p[1] + p[2] + p[3]) / 4; out = V((c.x + o * .3, c.y * .3, c.z - s.sheer(t))); s.plank(p, rows[j], off[j] + s.y(t) / 12, out)      # outwards also at the ends, where planks turn towards stem and stern
+                    if deck is None or max(p[2].z, p[3].z) > deck - .05: th = lambda v: -wall * (1 - .4 * abs(v) ** 6); s.plank([s.p(t, a, o, th(t)), s.p(u, a, o, th(u)), s.p(u, b, o, th(u)), s.p(t, b, o, th(t))], rows[j], off[j] + .4 + s.y(t) / 12, -out)
             for o in (-1, 1): K.beam(s.p(t, 1, o), s.p(u, 1, o), .17, .13, caps=False, r=0)
             z = deck if deck is not None else None
             if z is not None:
                 m = 2 * abs(s.at(t, z)), 2 * abs(s.at(u, z))
                 if max(m) > .1: K.bquad([(-m[0] / 2, s.y(t), z), (-m[1] / 2, s.y(u), z), (m[1] / 2, s.y(u), z), (m[0] / 2, s.y(t), z)], "plank", i % 3, 1, out=UP)
-        for e in (-1, 1):                                                       # stem and stern posts
-            lo, hi = s.p(e * .93, 0, 1), s.p(e, 1, 1); lo.x = hi.x = 0; mid = V((0, s.y(e) * 1.0, (lo.z + hi.z) / 2 - .1)); K.beam(lo, mid, .24, .3, r=1, caps=False); K.beam(mid, hi + V((0, e * .16, .45)), .24, .3, r=1)
+        for e in (-1, 1):                                                       # keel, stem and stern post: one curved timber that covers the ends of the planks
+            P = [V((0, s.y(e * t), s.keel(t) + z)) for t, z in ((.45, -.02), (.7, -.02), (.85, 0), (.95, .02), (1, .05))]; P[-1].y += e * .06; P += [V((0, s.y(e) + e * .08, s.sheer(e))), V((0, s.y(e) + e * .16, s.sheer(e) + .45))]
+            for k, (a, b) in enumerate(zip(P, P[1:])): d = (b - a).normalized() * .07; K.beam(a - d, b + d, .27, .3, r=1, caps=k == len(P) - 2)
+    def plank(s, P, r, off, out):
+        """One piece of plank as two triangles, always cut along the same diagonal: otherwise the inner and the outer side of a twisted plank cross each other."""
+        v0, v1 = s.K.row("plank", r); u = lambda p: off + (p.y - P[0].y) / MPU; w = [(u(P[0]), v0), (u(P[1]), v0), (u(P[2]), v1), (u(P[3]), v1)]; [s.K.face([P[i] for i in I], [w[i] for i in I], out) for I in ((0, 1, 2), (0, 2, 3))]
     def y(s, t): return t * s.L / 2
-    def b(s, t): return s.W / 2 * max(0, 1 - abs(t) ** s.full) ** .7 + .05
+    def b(s, t): return s.W / 2 * max(0, 1 - abs(t) ** s.full) ** .7 + .11
     def sheer(s, t): return s.fb + s.rise * abs(t) ** 3 * (1.15 if t < 0 else 1)
     def keel(s, t): return -s.dr + (s.dr + s.fb * .4) * abs(t) ** 5
     def p(s, t, h, o=1, off=0.0): k = s.keel(t); w = s.b(t); return V((o * max(.02, w * math.sin(h * math.pi / 2) ** .62 + off), s.y(t), k + (s.sheer(t) - k) * h ** 1.2))
@@ -90,7 +94,7 @@ def ship_arrow(K):
 def ship_fire(K):
     """Old river boat stuffed with brushwood, straw and pitch jars, meant to be burnt."""
     H = Hull(K, 14.5, 3.8, 1.0, .5, .7, 14, 5, .25, 3.0); K.log((0, 0, .2), (0, .1, 5.2), .15, .1, 7); K.cloth((-1.5, -.42, 4.8), (1.5, -.42, 4.8), 2.0, "banner", (0, .35, 1, 1), 4, .25); K.beam((-1.8, -.3, 4.85), (1.8, -.3, 4.85), .12)
-    [K.lathe((x, y, .25), [(1.15, 0), (1.25, .45), (.9, 1.0), (.2, 1.5)], 8, band=("thatch", 0), top=None) for x, y in ((0, -3.3), (.1, 2.9), (0, 4.6))]; K.logpile(-.9, .8, 3.0, (3, 2, 1), .17, z=.25); K.logpile(.9, -1.3, 3.0, (3, 2, 1), .17, z=.25)
+    [K.lathe((x, y, .25), [(1.15, 0), (1.25, .45), (.9, 1.0), (.05, 1.55)], 8, band=("thatch", 0), top=None) for x, y in ((0, -3.3), (.1, 2.9), (0, 4.6))]; K.logpile(-.9, .8, 3.0, (3, 2, 1), .17, z=.25); K.logpile(.9, -1.3, 3.0, (3, 2, 1), .17, z=.25)
     for i in range(16): a = i * 2.4; x, y = .5 * math.cos(a), -4 + i * .55; K.beam((x, y, .5), (x + 1.1 * math.cos(a), y + .5, 1.7 + .5 * math.sin(i)), .06, caps=False)
     [K.jar(x, y, .25, .9) for x, y in ((-1.0, -2.0), (1.0, -3.4), (-.9, 3.6), (1.0, 1.9))]; [K.prop(f"fire{i + 1}", p) for i, p in enumerate(((0, -3.3, 1.7), (.5, -1.2, 1.2), (-.6, 1.0, 1.2), (0, 3.4, 1.7)))]; K.weather(.02)
 

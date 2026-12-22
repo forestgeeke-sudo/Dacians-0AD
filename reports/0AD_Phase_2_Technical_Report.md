@@ -79,7 +79,7 @@ They are in the usual range, so no special speed problem is expected. This is an
 
 ![Roxolani lancers in Atlas](../docs/images/units/roxolani_lancer.jpg)
 
-![Heroes in Atlas: Deceneus, Decebalus, Burebista, Dromichaetes](../docs/images/units/heroes.jpg)
+![Heroes: Burebista, Deceneus, Decebalus, Dromichaetes](../docs/images/units/heroes_board.jpg)
 
 ![Nine face and beard looks](../docs/images/units/faces.jpg)
 

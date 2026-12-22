@@ -192,9 +192,9 @@ class Kit:
         n = len(D)
         for i in range(n): j = (i + 1) % n; self.bquad([c + D[i] * r0 + UP * z0, c + D[j] * r0 + UP * z0, c + D[j] * r1 + UP * z1, c + D[i] * r1 + UP * z1], "plank", 0, out=-UP - D[i] * .3)
 
-    def eave(self, x0, x1, y0, y1, X0, X1, Y0, Y1, z, zw):
-        """Boarded underside between a wall top (lower-case box at zw) and the eaves (upper-case box at z)."""
-        for a, b in ((((X0, Y0), (X1, Y0)), ((x1, y0), (x0, y0))), (((X1, Y0), (X1, Y1)), ((x1, y1), (x1, y0))), (((X1, Y1), (X0, Y1)), ((x0, y1), (x1, y1))), (((X0, Y1), (X0, Y0)), ((x0, y0), (x0, y1)))): self.bquad([(*a[0], z), (*a[1], z), (*b[0], zw), (*b[1], zw)], "plank", 0, out=-UP)
+    def eave(self, x0, x1, y0, y1, X0, X1, Y0, Y1, z, zw, ends=True):
+        """Boarded underside between a wall top (lower-case box at zw) and the eaves (upper-case box at z). ends=False: not under the gable ends at x0 and x1."""
+        for a, b in ((((X0, Y0), (X1, Y0)), ((x1, y0), (x0, y0))), (((X1, Y0), (X1, Y1)), ((x1, y1), (x1, y0))), (((X1, Y1), (X0, Y1)), ((x0, y1), (x1, y1))), (((X0, Y1), (X0, Y0)), ((x0, y0), (x0, y1))))[::1 if ends else 2]: self.bquad([(*a[0], z), (*a[1], z), (*b[0], zw), (*b[1], zw)], "plank", 0, out=-UP)
 
     # ---- joinery and dressing
     def door(self, c, w, h, out=(0, -1), leaf=1, frame=.24, discs=False):
@@ -250,7 +250,9 @@ class Kit:
             a, b = v2(a), v2(b); ln = (b - a).length; m = max(1, round(ln / post)); d = (b - a).normalized(); s = UP.cross(d) * .05
             for i in range(m):
                 p, q = a.lerp(b, i / m), a.lerp(b, (i + 1) / m)
-                for o in (s, -s): self.cquad([p + o, q + o, q + o + UP * h * self.R.uniform(.92, 1.03), p + o + UP * h], "wattle", (0, 0, .75, .75), out=o)
+                hq = h * self.R.uniform(.92, 1.03); self.R.random()
+                for o in (s, -s): self.cquad([p + o, q + o, q + o + UP * hq, p + o + UP * h], "wattle", (0, 0, .75, .75), out=o)
+                self.bquad([p + s + UP * h, q + s + UP * hq, q - s + UP * hq, p - s + UP * h], "plank", 1, out=UP)
                 self.beam(p - UP * .3, p + UP * (h + self.R.uniform(.08, .25)), .12, caps=False)
             self.beam(b - UP * .3, b + UP * (h + .15), .12, caps=False)
 

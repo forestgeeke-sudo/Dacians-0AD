@@ -12,15 +12,18 @@ Updated 2026-12-21. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 | Atlas demonstration map | **Done:** `dacians_showcase` |
 | Sound and music | **Done, not yet judged in play:** 7 pieces (26 minutes), 13 sounds, wordless unit replies (`docs/AUDIO.md`) |
 | Graphics-card rendering | **Done** without touching drivers (`docs/GPU_RENDERING.md`) |
+| Production automations | **Done:** preview under the game's rules, pictures from one manifest, a table of who wears what, numbers beside the shipped civilizations, evidence for each asset, a first Asset Studio page (`docs/PRODUCTION.md`) |
 | Licences | **Applied.** Two questions open, see below |
 | Match test | **Not done, by design.** Only the owner may play: `docs/PLAYTEST.md` |
 
 ## Checks
-`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 47 pass. Every original building and unit was looked at in Atlas on the graphics card.
+`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 75 pass. Every original building and unit was looked at in Atlas on the graphics card.
 
 ## Still borrowed
 3 templates use Gallic models or numbers: battering ram, field, catafalque ([list](docs/STANDINS.md)).
 The bolt shooter's machine and cart are the game's Greek ones; its crew is Dacian. Heads, horses, spears, bows, animations and combat sounds are the game's own, used by reference. Music, unit replies, horn, battle cry, smithy, door and timber sounds are ours to ship (docs/AUDIO.md).
+
+No source is noted yet for spears and javelins, women's dress, traders, or the market, stable and corral ([evidence](docs/EVIDENCE.md)).
 
 ## Open, for the owner
 1. Play the first match and report.

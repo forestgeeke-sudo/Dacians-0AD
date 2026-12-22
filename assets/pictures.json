@@ -1,0 +1,110 @@
+{
+ "comment": "Every picture that `./zeroad pictures` draws. select: variants (names in units.json); anim, clip, moment (0 to 1): the pose; look: a view of `zeroad preview` or [around, above] in degrees; focus, span, lift, right: aim at an attach point, height of the picture there and shift, in metres. rules: false shows both sides of every face. Fields: docs/PRODUCTION.md",
+ "portraits": {
+  "folder": "mods/dacians/art/textures/ui/session/portraits",
+  "all": {"size": [512, 512], "pixels": 128, "look": [-35, 8], "focus": "head", "span": 2.4, "lift": -0.45, "rules": false},
+  "pictures": [
+   {"out": "units/dac/infantry_swordsman.png", "actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "full-beard", "dark-brown"], "span": 2.15, "lift": -0.42},
+   {"out": "units/dac/infantry_spearman.png", "actor": "units/dacians/infantry_spearman_b.xml", "select": ["undyed-tunic", "trimmed-beard", "brown"], "span": 2.55, "lift": -0.5},
+   {"out": "units/dac/infantry_javelineer.png", "actor": "units/dacians/infantry_javelineer_b.xml", "select": ["undyed-tunic", "moustache", "dark-brown"], "span": 2.4, "lift": -0.5},
+   {"out": "units/dac/infantry_archer.png", "actor": "units/dacians/infantry_archer_b.xml", "select": ["undyed-tunic", "cheek-beard", "dark-brown"], "span": 2.1, "lift": -0.38},
+   {"out": "units/dac/champion_infantry_swordsman.png", "actor": "units/dacians/infantry_falxman_c.xml", "select": ["walnut-tunic", "bareheaded", "trimmed-beard", "brown"], "span": 2.6, "lift": -0.1},
+   {"out": "units/dac/champion_infantry_spearman.png", "actor": "units/dacians/infantry_noble_c.xml", "select": ["iron-scales", "cap", "trimmed-beard", "dark-brown"], "span": 2.7, "lift": -0.5},
+   {"out": "units/dac/champion_infantry_trumpeter.png", "actor": "units/dacians/infantry_draco_c.xml", "select": ["iron-scales", "cap", "full-beard", "dark-brown"], "right": 0.3, "span": 3.1, "lift": 0.74},
+   {"out": "units/dac/champion_cavalry.png", "actor": "units/dacians/cavalry_roxolani_c_r.xml", "select": ["iron-scales", "trimmed-beard", "dark-brown"], "span": 2.2, "lift": -0.32},
+   {"out": "units/dac/cavalry_javelineer.png", "actor": "units/dacians/cavalry_javelineer_b_r.xml", "select": ["undyed-tunic", "moustache", "fair"], "span": 1.5, "lift": -0.2},
+   {"out": "units/dac/cavalry_swordsman.png", "actor": "units/dacians/cavalry_swordsman_b_r.xml", "select": ["undyed-tunic", "dark-beard", "dark-brown"], "span": 1.35, "lift": -0.12},
+   {"out": "units/dac/hero_burebista.png", "actor": "units/dacians/hero_burebista_r.xml", "select": [], "span": 1.6, "lift": 0.09},
+   {"out": "units/dac/hero_decebalus.png", "actor": "units/dacians/hero_decebalus.xml", "select": [], "span": 2.2, "lift": -0.4},
+   {"out": "units/dac/hero_deceneus.png", "actor": "units/dacians/hero_deceneus.xml", "select": [], "span": 2.35, "lift": -0.33},
+   {"out": "units/dac/hero_dromichaetes.png", "actor": "units/dacians/hero_dromichaetes.xml", "select": [], "span": 2.6, "lift": -0.45},
+   {"out": "units/dac/support_trader.png", "actor": "units/dacians/trader_r.xml", "select": ["undyed-tunic", "old-beard", "brown"], "span": 2.4, "lift": -0.45},
+   {"out": "units/dac/support_civilian.png", "actor": "units/dacians/citizen_female.xml", "select": ["madder-dress", "headscarf", "dark-brown"], "span": 2.2, "lift": -0.42},
+   {"out": "units/dac/support_healer.png", "actor": "units/dacians/healer_e.xml", "select": ["dark-brown", "full-beard"], "span": 2.35, "lift": -0.33}
+  ]
+ },
+ "boards": {
+  "all": {"size": [640, 632], "look": "three"},
+  "pictures": [
+   {"out": "docs/images/units/sica_swordsman.jpg", "title": "Sica Swordsman", "line": "citizen soldier · ranks: basic, advanced (cloak), elite (felt cap)", "poses": [
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "full-beard", "dark-brown"]},
+    {"actor": "units/dacians/infantry_swordsman_a.xml", "select": ["undyed-tunic", "moustache", "fair"], "anim": "attack_melee", "moment": 0.45},
+    {"actor": "units/dacians/infantry_swordsman_e.xml", "select": ["undyed-tunic", "trimmed-beard", "dark-brown"]}]},
+   {"out": "docs/images/units/spearman_javelineer.jpg", "title": "Spearman and Javelineer", "line": "citizen soldiers · basic, advanced and elite ranks", "poses": [
+    {"actor": "units/dacians/infantry_spearman_b.xml", "select": ["undyed-tunic", "trimmed-beard", "brown"]},
+    {"actor": "units/dacians/infantry_spearman_e.xml", "select": ["undyed-tunic", "full-beard", "dark-brown"], "anim": "attack_melee", "moment": 0.45},
+    {"actor": "units/dacians/infantry_javelineer_a.xml", "select": ["undyed-tunic", "moustache", "brown"]}]},
+   {"out": "docs/images/units/bowman.jpg", "title": "Bowman", "line": "citizen soldier · double-curved bow, as shown on Trajan's Column", "poses": [
+    {"actor": "units/dacians/infantry_archer_b.xml", "select": ["undyed-tunic", "youth", "dark-brown"], "clip": 3, "moment": 0.5},
+    {"actor": "units/dacians/infantry_archer_a.xml", "select": ["undyed-tunic", "trimmed-beard", "dark-brown"], "anim": "Idle", "clip": 1},
+    {"actor": "units/dacians/infantry_archer_e.xml", "select": ["undyed-tunic", "full-beard", "medium-brown"], "anim": "Run", "moment": 0.3}]},
+   {"out": "docs/images/units/falx_warrior.jpg", "title": "Falx Warrior", "line": "champion · two-handed falx after the Adamclisi reliefs · no shield", "poses": [
+    {"actor": "units/dacians/infantry_falxman_c.xml", "select": ["walnut-tunic", "bareheaded", "trimmed-beard", "brown"]},
+    {"actor": "units/dacians/infantry_falxman_c.xml", "select": ["walnut-tunic", "bareheaded", "full-beard", "dark-brown"], "anim": "attack_melee", "moment": 0.3},
+    {"actor": "units/dacians/infantry_falxman_c.xml", "select": ["walnut-tunic", "helmet", "moustache", "brown"], "anim": "attack_melee", "moment": 0.55}]},
+   {"out": "docs/images/units/noble_guard.jpg", "title": "Noble Guard", "line": "champion spearman · cap-wearing nobles in scale armour", "poses": [
+    {"actor": "units/dacians/infantry_noble_c.xml", "select": ["iron-scales", "cap", "trimmed-beard", "dark-brown"]},
+    {"actor": "units/dacians/infantry_noble_c.xml", "select": ["iron-scales", "cap", "full-beard", "dark-brown"], "anim": "attack_melee", "moment": 0.45},
+    {"actor": "units/dacians/infantry_noble_c.xml", "select": ["bronze-scales", "helmet", "full-beard", "dark-brown"], "anim": "Walk", "moment": 0.3}]},
+   {"out": "docs/images/units/draco_bearer.jpg", "title": "Draco Bearer", "line": "champion · wolf-headed standard of Trajan's Column", "poses": [
+    {"actor": "units/dacians/infantry_draco_c.xml", "select": ["iron-scales", "cap", "full-beard", "dark-brown"]},
+    {"actor": "units/dacians/infantry_draco_c.xml", "select": ["iron-scales", "helmet", "trimmed-beard", "dark-brown"], "anim": "attack_melee", "moment": 0.45},
+    {"actor": "units/dacians/infantry_draco_c.xml", "select": ["bronze-scales", "cap", "dark-beard", "dark-brown"], "anim": "Run", "moment": 0.3}]},
+   {"out": "docs/images/units/riders_board.jpg", "title": "Riders", "line": "Dacian javelin rider and swordsman, Roxolani lancer", "poses": [
+    {"actor": "units/dacians/cavalry_javelineer_a_m.xml", "select": ["undyed-tunic", "moustache", "fair", "beige"]},
+    {"actor": "units/dacians/cavalry_swordsman_e_m.xml", "select": ["iron-scales", "full-beard", "dark-brown", "cherrybay"]},
+    {"actor": "units/dacians/cavalry_roxolani_c_m.xml", "select": ["bronze-scales", "trimmed-beard", "dark-brown", "gray"]}]},
+   {"out": "docs/images/units/villagers_board.jpg", "title": "Villagers and Priest", "line": "the priest's dress is not known; the robe is our interpretation", "poses": [
+    {"actor": "units/dacians/citizen_female.xml", "select": ["madder-dress", "headscarf", "dark-brown"]},
+    {"actor": "units/dacians/citizen_male.xml", "select": ["undyed-tunic", "full-beard", "brown"]},
+    {"actor": "units/dacians/healer_e.xml", "select": ["full-beard", "dark-brown"]}]},
+   {"out": "docs/images/units/heroes_board.jpg", "title": "Heroes", "line": "arms and looks of all four are our interpretation", "cols": 4, "poses": [
+    {"actor": "units/dacians/hero_burebista_m.xml", "select": [], "caption": "Burebista"},
+    {"actor": "units/dacians/hero_deceneus.xml", "select": [], "caption": "Deceneus"},
+    {"actor": "units/dacians/hero_decebalus.xml", "select": [], "caption": "Decebalus"},
+    {"actor": "units/dacians/hero_dromichaetes.xml", "select": [], "caption": "Dromichaetes"}]},
+   {"out": "docs/images/units/faces.jpg", "cols": 5, "all": {"focus": "head", "span": 2.0, "lift": -0.3, "size": [380, 380]}, "poses": [
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "full-beard", "dark-brown"], "caption": "Full beard"},
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "old-beard", "dark-brown"], "caption": "Heavy beard"},
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "large-beard", "brown"], "caption": "Broad beard"},
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "wide-beard", "fair"], "caption": "Wide beard"},
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "trimmed-beard", "dark-brown"], "caption": "Trimmed beard"},
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "cheek-beard", "dark-brown"], "caption": "Beard, bare chin"},
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "dark-beard", "dark-brown"], "caption": "Dark close beard"},
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "moustache", "medium-brown"], "caption": "Moustache"},
+    {"actor": "units/dacians/infantry_swordsman_b.xml", "select": ["undyed-tunic", "youth", "dark-brown"], "caption": "Clean-shaven youth"}]}
+  ]
+ },
+ "sheets": {
+  "all": {"size": [1000, 760], "look": [-40, 20]},
+  "pictures": [
+   {"out": "docs/images/building_set.jpg", "each": "docs/images/buildings/NAME.jpg", "cols": 4, "models": [
+    {"name": "civil_centre", "actor": "structures/dacians/civil_centre.xml"},
+    {"name": "house_a", "actor": "structures/dacians/house.xml", "select": ["house_a"]},
+    {"name": "house_b", "actor": "structures/dacians/house.xml", "select": ["house_b"]},
+    {"name": "storehouse", "actor": "structures/dacians/storehouse.xml"},
+    {"name": "farmstead", "actor": "structures/dacians/farmstead.xml"},
+    {"name": "forge", "actor": "structures/dacians/forge.xml"},
+    {"name": "barracks", "actor": "structures/dacians/barracks.xml"},
+    {"name": "temple", "actor": "structures/dacians/temple.xml"},
+    {"name": "fortress", "actor": "structures/dacians/fortress.xml"},
+    {"name": "wonder", "actor": "structures/dacians/wonder.xml"},
+    {"name": "defense_tower", "actor": "structures/dacians/defense_tower.xml"},
+    {"name": "market", "actor": "structures/dacians/market.xml"},
+    {"name": "stable", "actor": "structures/dacians/stable.xml"},
+    {"name": "arsenal", "actor": "structures/dacians/arsenal.xml"},
+    {"name": "corral", "actor": "structures/dacians/corral.xml"},
+    {"name": "outpost", "actor": "structures/dacians/outpost.xml"},
+    {"name": "sentry_tower", "actor": "structures/dacians/sentry_tower.xml"},
+    {"name": "dock", "actor": "structures/dacians/dock.xml"},
+    {"name": "ship_fishing", "actor": "units/dacians/ship_fishing.xml"},
+    {"name": "ship_scout", "actor": "units/dacians/ship_scout.xml"},
+    {"name": "ship_merchant", "actor": "units/dacians/ship_merchant.xml"},
+    {"name": "ship_arrow", "actor": "units/dacians/ship_arrow.xml"},
+    {"name": "ship_fire", "actor": "units/dacians/ship_fire.xml"},
+    {"name": "wall_long", "actor": "structures/dacians/wall_long.xml"},
+    {"name": "wall_tower", "actor": "structures/dacians/wall_tower.xml"},
+    {"name": "wall_gate", "actor": "structures/dacians/wall_gate.xml"}]}
+  ]
+ }
+}

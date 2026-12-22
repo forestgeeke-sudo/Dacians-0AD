@@ -9,6 +9,7 @@ import math, pathlib, sys
 import bpy
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/blender"))
 from neutral_path import neutral
+from keep import commit, describe, staging
 H = neutral(pathlib.Path(__file__).parent); OUT = H / "models"; OUT.mkdir(exist_ok=True)
 C = lambda i, j: (768 + 128 * i + 6, 512 + 128 * j + 6, 116, 116)
 UV = dict(tunic=(0, 0, 512, 512), sleeve=(512, 0, 256, 512), trousers=(768, 0, 256, 512), cloak=(0, 512, 512, 512), shield=(512, 512, 256, 512), skin=C(0, 0), shoe=C(1, 0), felt=C(0, 1), back=C(1, 1), blade=C(0, 2), wood=C(1, 2), iron=C(0, 3), bronze=C(1, 3))
@@ -18,13 +19,14 @@ class M:
     def __init__(s): s.v, s.w, s.f, s.uv, s.sheets = [], [], [], [], set()
     def vert(s, p, w): s.v.append(p); s.w.append(w); return len(s.v) - 1
     def face(s, i, uv, area): x, y, w, h = UV[area]; s.f.append(i); s.uv.append([((x + u * w) / 1024, 1 - (y + v * h) / 1024) for u, v in uv])
-    def tube(s, rings, n, area, vs, weights, cap0=False, cap1=False, turn=0.0, urep=1.0):
-        """rings: (centre, (ux,uy,uz), (vx,vy,vz)) half-axes; angle 0 = +v axis. vs = texture v per ring; weights(i, p) -> {bone: w}"""
+    def tube(s, rings, n, area, vs, weights, cap0=False, cap1=False, turn=0.0, urep=1.0, lining=False):
+        """rings: (centre, (ux,uy,uz), (vx,vy,vz)) half-axes; angle 0 = +v axis. vs = texture v per ring; weights(i, p) -> {bone: w}; lining: faces inwards"""
         idx = [[s.vert(tuple(c[k] + math.sin(a) * u[k] + math.cos(a) * v[k] for k in range(3)), None) for a in (2 * math.pi * j / n + turn for j in range(n))] for c, u, v in rings]
         for i, r in enumerate(idx):
             for q in r: s.w[q] = weights(i, s.v[q])
         # winding: outward normals
-        c0, c1 = rings[0][0], rings[1][0]; u, v = rings[0][1], rings[0][2]; ax = [c1[k] - c0[k] for k in range(3)]; cr = [v[1] * u[2] - v[2] * u[1], v[2] * u[0] - v[0] * u[2], v[0] * u[1] - v[1] * u[0]]; fl = sum(a * b for a, b in zip(ax, cr)) < 0
+        c0, c1 = rings[0][0], rings[1][0]; u, v = rings[0][1], rings[0][2]; ax = [c1[k] - c0[k] for k in range(3)]; cr = [v[1] * u[2] - v[2] * u[1], v[2] * u[0] - v[0] * u[2], v[0] * u[1] - v[1] * u[0]]; fl = (sum(a * b for a, b in zip(ax, cr)) < 0) != lining
+        if lining: s.sheets.update(q for r in idx for q in r)
         for i in range(len(idx) - 1):
             for j in range(n):
                 k = (j + 1) % n; q = [idx[i][j], idx[i][k], idx[i + 1][k], idx[i + 1][j]]; t = [(j / n * urep, vs[i]), ((j + 1) / n * urep, vs[i]), ((j + 1) / n * urep, vs[i + 1]), (j / n * urep, vs[i + 1])]
@@ -68,6 +70,7 @@ def body(cloak, cut="tunic"):
         k = min(.94, max(.44, .44 + (2.22 - z) * 1.25)); l = .5 + .5 * max(-1, min(1, x / .3)); g = max(0, min(1, (1.55 - z) / .85)) * .92 if long else 0
         return {a: b for a, b in (("hip", 1 - k), ("thigh_L", k * l * (1 - g)), ("thigh_R", k * (1 - l) * (1 - g)), ("leg_L", k * l * g), ("leg_R", k * (1 - l) * g)) if b > .001}
     m.tube([((0, cy, z), (rx, 0, 0), (0, ry, 0)) for z, rx, ry, cy in R], 12, "tunic", [vz(z) for z, *_ in R], wt)
+    if not long: m.tube([((0, cy, z), (rx - .014, 0, 0), (0, ry - .014, 0)) for z, rx, ry, cy in R[-3:]], 12, "tunic", [vz(z) for z, *_ in R[-3:]], wt, lining=True)      # a wide stance shows the inside of the skirt
     m.tube([((0, .055, 3.50), (.115, 0, 0), (0, .12, 0)), ((0, .045, 3.86), (.105, 0, 0), (0, .115, 0))], 8, "skin", [.9, .1], lambda i, p: {"neck": 1} if i else {"neck": .5, "chest": .5})
     for s, S in ((1, "L"), (-1, "R")):
         X = lambda pts: [(s * a, b, c) for a, b, c in pts]
@@ -127,8 +130,10 @@ def shield():
 
 def pileus():
     """Soft felt cap of the nobility (pileati), its crown folding forward."""
-    m = M(); R = [(.325, -.055, .222, .268, 0), (.42, -.06, .226, .272, 0), (.55, -.07, .205, .24, 0), (.655, -.115, .160, .175, .035), (.715, -.20, .110, .112, .075), (.69, -.30, .070, .062, .085), (.625, -.355, .03, .03, .05)]
-    m.tube([((0, y, z), (rx, 0, 0), (0, ry, -t)) for z, y, rx, ry, t in R], 10, "felt", [1, .8, .6, .45, .3, .15, 0], lambda i, p: {}, cap1=True); m.tube([((0, -.055, .315), (.232, 0, 0), (0, .278, 0)), ((0, -.055, .37), (.236, 0, 0), (0, .282, 0))], 10, "felt", [.1, .5], lambda i, p: {}); return m
+    m = M(); R = [(-.323, .325, .213, .325, .222), (-.332, .42, .212, .42, .226), (-.315, .53, .165, .57, .205), (-.305, .60, .04, .70, .165), (-.315, .65, -.12, .765, .118), (-.338, .668, -.255, .778, .080), (-.366, .650, -.340, .745, .058), (-.392, .618, -.380, .672, .032)]
+    # front (y, z), back (y, z) and half width of each ring: the rings lean with the fold and never cross, or the tip would turn inside out
+    ring = lambda y0, z0, y1, z1, w: ((0, (y0 + y1) / 2, (z0 + z1) / 2), (w, 0, 0), (0, (y1 - y0) / 2, (z1 - z0) / 2)); m.tube([ring(*r) for r in R], 10, "felt", [1, .85, .7, .52, .36, .22, .1, 0], lambda i, p: {}, cap1=True)
+    m.tube([((0, -.055, .315), (.232, 0, 0), (0, .278, 0)), ((0, -.055, .37), (.236, 0, 0), (0, .282, 0)), ((0, -.058, .378), (.215, 0, 0), (0, .26, 0))], 10, "felt", [.1, .4, .5], lambda i, p: {}); return m
 
 
 def blade(m, path, width, thick, area="blade"):
@@ -219,8 +224,7 @@ def emit(name, m):
     for i, w in enumerate(m.w):
         for b, x in (w or {}).items(): (ob.vertex_groups.get(b) or ob.vertex_groups.new(name=b)).add([i], x, "REPLACE")
     mt = bpy.data.materials.new("dac_infantry"); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes["Principled BSDF"]; bs.inputs["Roughness"].default_value = .85; im = nt.nodes.new("ShaderNodeTexImage"); im.image = bpy.data.images.load(str(H / "textures/dac_infantry.png")); im.image.alpha_mode = "CHANNEL_PACKED"; nt.links.new(im.outputs["Color"], bs.inputs["Base Color"]); me.materials.append(mt); me.validate()
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT / f"{name}.blend"), relative_remap=True); bpy.ops.export_scene.gltf(filepath=str(OUT / f"{name}.glb"), export_format="GLB", export_image_format="JPEG"); me.calc_loop_triangles(); print("BUILT", name, len(me.loop_triangles), "tris")
-    b = OUT / f"{name}.blend1"; b.exists() and b.unlink()
+    new = staging(OUT); bpy.ops.wm.save_as_mainfile(filepath=str(new / f"{name}.blend"), relative_remap=True); now = describe(); bpy.ops.export_scene.gltf(filepath=str(new / f"{name}.glb"), export_format="GLB", export_image_format="JPEG"); me.calc_loop_triangles(); print("BUILT", name, len(me.loop_triangles), "tris"); commit(new, OUT, name, now)
 
 
 ALL = dict(dac_body=lambda: body(False), dac_body_cloak=lambda: body(True), dac_robe=lambda: body(True, "robe"), dac_dress=lambda: body(False, "dress"), dac_sica=sica, dac_falx=falx, dac_shield_oval=shield, dac_pileus=pileus, dac_helmet=helmet, dac_headscarf=headscarf, dac_draco=draco)
