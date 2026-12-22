@@ -3,7 +3,7 @@
 For a person with 0 A.D. **0.28.0** from Flatpak on Linux.
 
 > **Nobody has played this yet.** No match has been run, by people or by AI. The files pass our checks and the buildings and soldiers show correctly in the scenario editor, but
-> whether the civilization *plays* properly is unverified. That is what you are testing. Units, heroes, buildings, sounds and music are our own or licensed for the mod. The ram and the field still borrow a Gallic look ([list](STANDINS.md)); the bolt shooter borrows a Greek one.
+> whether the civilization *plays* properly is unverified. That is what you are testing. Units, heroes, buildings, sounds and music are our own or licensed for the mod. The field and the hero's catafalque use the game's shared look ([list](STANDINS.md)); the bolt shooter is the game's Greek machine with a Dacian crew.
 
 ## 1. Install
 

@@ -29,6 +29,9 @@ Approved by the owner by ear; rejected and undecided candidates are not used. Re
 Unit answers are wordless on purpose: Dacian is almost unrecorded, and modern Romanian would be false. Before this, units answered in Greek, the game's
 default when a template names no language. The female voice has a single approved clip, so it repeats; more short ones like it are wanted.
 
+**Loudness:** in a sound group, `RandGain` makes the engine ignore `Gain`. Our horn, battle cry and voices were therefore louder than set until
+2026-12-21; the build now writes a range around the wanted level instead.
+
 Everything else (weapons, footsteps, alarms, other buildings) stays the game's. No shared sound is replaced, so other civilizations sound as before.
 
 ## Checks

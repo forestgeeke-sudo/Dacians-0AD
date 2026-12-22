@@ -55,7 +55,7 @@ Average colours of the current shared sheet (`assets/dacian_set/textures/dac_tri
 | Clay plaster | `#c3ad8b` | uneven, warm; the round house had a thin finishing coat of clay (p. 170) |
 | Poorly fired brick | `#a78463` | dull orange, never bright red |
 | Shingle | `#615240` | weathered grey-brown, some moss |
-| Roof tile | `#734f3a` | towers and small accents only |
+| Roof tile | `#5b4737` | towers and small accents only; brown rather than red, so that towers do not look Roman |
 | Beams, planks | `#755f48`, `#735d45` | fir and spruce tones |
 | Iron | `#534942` | dark, matt |
 | Pottery | `#986543` | painted wares were mostly red, brown and black on whitish-yellow (p. 147, Evidence) |
@@ -75,7 +75,7 @@ The player's colour goes on cloth and shields only, never on stone, plaster or r
 | Embossed animal discs, long called shields (p. 163) | on a wall inside a probable cult building at Piatra Roșie (p. 148) | temple interior or wonder, not as shields | Evidence |
 | Water-bird heads in iron | purpose unknown (p. 148) | small detail at most | Evidence |
 | Shields and banners on house fronts | none in these pages | player colour | Interpretation |
-| Draco (wolf-headed standard) on roofs and poles | not in these pages; known from Trajan's Column | military and civic buildings only | Interpretation |
+| Draco (wolf-headed standard) on roofs and poles | not in these pages; known from Trajan's Column | on every tower roof, military and civic buildings only; also the civilization's emblem | Interpretation |
 
 The catalogue calls the region's stone architecture **sober, with no excessive decoration** (p. 144, Evidence). Keep ornament small and rare. How temple woodwork was decorated is lost: "impossible at present" to reconstruct (p. 196).
 

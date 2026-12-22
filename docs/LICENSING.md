@@ -12,7 +12,7 @@ what is original, what is not, and what is uncertain.
 
 ## What is what
 
-- **Original:** all tools and tests; every building model and texture; the soldiers' bodies, cloak, sica, shield and cap; the emblem and banner; the
+- **Original:** all tools and tests; every building model and texture; the battering ram with its movements; the soldiers' bodies, cloak, sica, shield, cap, riveted helmet and draco; the saddle cloth's picture; the emblem and banner; the
   building and swordsman templates; the showcase map. Textures are computed by scripts in this repository, with no photographs or third-party images.
 - **Derived from 0 A.D.:** the skinned bodies (its skeleton), unit portraits (its heads and weapons), stand-in templates, `dac.json`, the edited Miletus maps,
   the catalog sample, and pictures that show the game.

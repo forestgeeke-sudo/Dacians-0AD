@@ -19,6 +19,8 @@ it. The tools write the **game files** into `mods/dacians`. Never edit game file
 | `./zeroad preview --watch house` | the same on a local page that redraws when a source changes |
 | `./zeroad preview --engine house` | the same subject in Atlas, on a small flat map |
 | `./zeroad pictures` | portraits, unit boards and the building sheet; draws only what changed |
+| `./zeroad machine` | converts a siege machine with its own moving parts (below) |
+| `python tools/gallery/build_gallery.py` | one phone page with every piece, the music and the sounds, in `build/gallery` (not in git) |
 | `./zeroad actors list` | who wears what, with the chance of each combination |
 | `./zeroad compare-stats house` | our numbers beside the shared parent and the 15 shipped civilizations |
 | `./zeroad evidence falx` | what an asset rests on, and what is our interpretation |
@@ -44,6 +46,12 @@ Sheets go to `~/.cache/dacians-0ad/preview/`. `--watch` also remakes the game fi
 `assets/pictures.json` says what to draw: `portraits`, `boards`, `sheets`. A shot names an `actor`, the variants to `select`, a pose (`anim`, `clip`, `moment`) and a camera: `look` (a view, or degrees around and
 above), and for close-ups `focus` (attachment point), `span` (height of the picture there, in metres), `lift`, `right`. `rules: false` shows both sides of every face; the portraits use it.
 `./zeroad pictures heroes` draws only matching files. A picture is skipped when nothing it shows has changed, and its file is kept when the new one looks the same. `--force` draws anyway.
+
+Things that are not people (machines, helmets, tools for technology icons) use `"focus": null` with `at`, the point to look at, and `tall`, the height of the picture in metres.
+
+### machine
+The battering ram is `assets/dacian_set/machines.py`: a model, plus bones and movements in the scene property `rig`. It keeps the game's skeleton name `FourWheelRam` and its bone
+names, but has its own mesh and its own animations. `examples/build_dacian_set.sh` builds it. The converter drops the last two frames of a movement, so the exporter adds one key.
 
 ### compare-stats
 

@@ -20,6 +20,8 @@ Never edit generated files in `mods/dacians` by hand; the next build overwrites 
 |---|---|---|
 | A building's shape | `assets/dacian_set/buildings.py` | `examples/build_dacian_set.sh` |
 | A boat's shape | `assets/dacian_set/ships.py` (its numbers and text: the unit template) | the same |
+| The battering ram's shape and movements | `assets/dacian_set/machines.py` (its numbers and text: the unit template) | the same |
+| The phone gallery | `tools/gallery/` | `python tools/gallery/build_gallery.py` |
 | Sounds and music | `assets/dacian_audio/audio.json` | `python3 assets/dacian_audio/build_audio.py`; read `docs/AUDIO.md` |
 | A building's text, size or numbers | `assets/dacian_set/set.json` | the same, with `--convert-only` |
 | Bodies, weapons, caps | `assets/dacian_infantry/build.py` | the same script |
@@ -58,7 +60,9 @@ Atlas has no "open this map" option, so the overlay replaces its start-up map. I
 | The order of vertex groups in a rebuilt body changes from run to run | harmless; `keep.py` compares weights by bone name |
 | A variant without `frequency` is only chosen by name; if every variant of a group has one, any animation can become the resting pose | give a frequency to the default only |
 | A tube that bends more sharply than it is thick turns inside out at the fold (the felt cap did) | give each ring its own front and back point, so that rings never cross; `tests/test_preview.py` looks for the hole |
-| Several Flatpak starts at once sometimes fail ("invalid merge-dirs") | `engine.py` retries |
+| `RandGain` in a sound group makes the game ignore `Gain` | write the range around the wanted level |
+| One bad skeleton file stopped the conversion of all others | `engine.py` hands them over one by one, as the game does |
+| Several Flatpak starts at once sometimes fail ("invalid merge-dirs", "Can't mkdir") | `engine.py` retries |
 | Blender writes the home folder into `.blend` files | build with `examples/build_dacian_set.sh` |
 | `Engine.PlayUISound` says nothing about a missing sound group | `validate` checks them; test clips by path |
 | More than about 6 zoom steps in Atlas put the camera underground: black picture | `zoom:6` is the closest safe view |

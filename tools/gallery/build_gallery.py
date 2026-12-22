@@ -53,7 +53,7 @@ used |= {f"{a}_{r}" for a in ("infantry_swordsman", "infantry_spearman", "infant
 heroes = [card(u("hero_" + n), [(P(n), "")]) for n in ("burebista", "deceneus", "decebalus", "dromichaetes")]
 borrowed = [card(u("siege_ram"), [(P("ram"), "")], "b", BORROW := "Borrowed for now")] if "<!-- TEMPORARY" in (M / "simulation/templates/units/dac/siege_ram.xml").read_text() or "TEMPORARY" in (M / "simulation/templates/units/dac/siege_ram.xml").read_text() else []
 if not borrowed: people.append(card(u("siege_ram"), [(P("ram"), "")])); BORROW = "Borrowed for now"
-borrowed += [card(s("field"), [(P("field"), "")], "b", "Shared by all civilizations"), card(u("catafalque"), [(P("catafalque"), "")], "b", "Shared by all civilizations")]
+borrowed += [card(s("field"), [(P("field"), "")], "b", "Shared with six shipped civilizations"), card(u("catafalque"), [(P("catafalque"), "")], "b", "Shared by all civilizations")]
 missing = {p.stem for p in M.glob("simulation/templates/*/dac/*.xml")} - used; assert not missing, f"not in the gallery: {missing}"
 
 simple = lambda t, f, p, tag="": f'<article>{f}<div class="t"><h3>{e(t)}</h3>' + (f'<p class="tag">{e(tag)}</p>' if tag else "") + f"<p>{e(p)}</p></div></article>"
@@ -85,7 +85,7 @@ sounds = "".join(group(*g) for g in signs); answers = "".join(group(*g) for g in
 def length(f): import subprocess; x = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout); return f"{int(x // 60)}:{int(x % 60):02}"
 music = "".join(f'<li><h3>{e(t["title"])}</h3><p>{length(M / "audio/music" / t["file"])} · {e(t["why"])}</p>{player(t["file"], t["title"])}</li>' for t in J["music"]["tracks"])
 fs = "".join(f'<li>“{e(f["title"])}” by {e(f["by"])}, <a href="https://freesound.org/s/{f["id"]}/">freesound.org/s/{f["id"]}</a></li>' for f in J["freesound"].values()); mc = "; ".join(f'“{e(t["title"])}”' for t in J["music"]["tracks"])
-hero = img(W / "hero.png" if (W / "hero.png").exists() else R / "docs/images/settlement_atlas.jpg", "A Dacian town in the game: round royal hall, houses, barracks, walls and the round sanctuary", True, None if (W / "hero.png").exists() else (0, 60, 1310, 925))
+hero = img(W / "hero.png" if (W / "hero.png").exists() else R / "docs/images/settlement_atlas.jpg", "A Dacian town in the game: round royal hall, houses, walls, soldiers and the round sanctuary", True, None if (W / "hero.png").exists() else (0, 0, 1310, 924))
 sheet = Image.new("RGBA", (1024, 128 * -(-len(ICONS) // 8)))
 for n, p in enumerate(ICONS): sheet.paste(textures.load(vfs, vfs.texture(UI + p)).convert("RGBA").resize((128, 128), Image.LANCZOS), (128 * (n % 8), 128 * (n // 8)))
 sheet.save(OUT / "img/icons.webp", quality=88)
