@@ -17,7 +17,7 @@ Updated 2026-12-22. Branch `phase-2-civilization`. **Phase 2 is built and waitin
 | Match test | **Not done, by design.** Only the owner may play: `docs/PLAYTEST.md` |
 
 ## Checks
-`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 90 pass. Every original building and unit was looked at in Atlas on the graphics card.
+`./zeroad validate mods/dacians`: 0 errors, 0 warnings. `pytest -q tests`: 91 pass. Every original building and unit was looked at in Atlas on the graphics card.
 
 ## Look-over of 2026-12-21
 Every building, boat, unit, portrait, icon and the emblem was compared with the shipped civilizations. Changed: own battering ram, 11 technology and bonus icons, wolf-headed emblem, larger wolf standards (also on tower roofs), riveted helmet for the Roxolani, sun-disc saddle cloth, browner roof tiles. No balance number changed then; the two rules reviews of the same day did change some ([list](docs/DESIGN_DECISIONS.md#review-of-21-december-2026)).

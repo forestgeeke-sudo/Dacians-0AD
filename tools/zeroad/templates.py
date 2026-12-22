@@ -72,7 +72,7 @@ class Templates:
         return ROOT + name + ".xml"
 
     def _find(self, name):
-        for sub in ("", "special/filter/", "mixins/"):
+        for sub in ("special/filter/", "mixins/", ""):
             if self.vfs.exists(self.path(sub + name)): return sub + name
         raise FileNotFoundError(name)
 
@@ -83,12 +83,18 @@ class Templates:
             n = Node(); v = n.setdefault("Entity", Node()).setdefault("VisualActor", Node()).setdefault("Actor", Node()); v.v = name[6:]
             return n
         if "|" in name:
-            top, base = name.split("|", 1); base = copy.deepcopy(self.load(base))
-        else: top, base = name, None
-        root = etree.fromstring(self.vfs.read(self.path(self._find(top))), etree.XMLParser(remove_comments=True))
-        if base is None:
-            p = root.get("parent"); base = copy.deepcopy(self.load(p)) if p else Node()
-        root.attrib.pop("parent", None)
-        _apply(base, root)
+            top, base = name.split("|", 1); base = copy.deepcopy(self.load(base)); self._over(top, base)
+        else:
+            root = self._xml(name); p = root.attrib.pop("parent", None)
+            base = copy.deepcopy(self.load(p)) if p else Node(); _apply(base, root)
         self._c[name] = base
         return base
+
+    def _xml(self, name):
+        return etree.fromstring(self.vfs.read(self.path(self._find(name))), etree.XMLParser(remove_comments=True))
+
+    def _over(self, name, node):
+        """Lay filter or mixin `name` over `node`, its own parents first (mixin merc_inf builds on mercenary)."""
+        root = self._xml(name); p = root.attrib.pop("parent", None)
+        if p: self._over(p, node)
+        _apply(node, root)

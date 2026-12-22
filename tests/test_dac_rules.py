@@ -125,3 +125,10 @@ def test_no_technology_without_effect(game):
             d = tech(v, t); M = d.get("modifications") or []; seen += 1
             if M and allowed(d.get("requirements")) and not any(_match(g, c) for m in M for g in ([m["affects"]] if isinstance(m.get("affects"), str) else m.get("affects") or d.get("affects") or [""]) for c in all_): dead.append((b, t))
     assert seen > 40 and dead == []
+
+
+def test_mercenaries_are_read_as_the_engine_reads_them():
+    """units/cart/..._gaul_b is `merc_inf|template...`, and merc_inf itself has the parent `mercenary` (TemplateLoader.cpp)."""
+    e = Templates(VFS(["mod", "public", "mods/dacians"])).load("units/cart/infantry_swordsman_gaul_b")["Entity"]
+    assert "Mercenary" in (e.get_v("Identity/Classes") or "") + " " + (e.get_v("Identity/VisibleClasses") or "")
+    assert float(e.get_v("Cost/BuildTime")) == 7 and float(e.get_v("Cost/Resources/food") or 0) == 0 and float(e.get_v("Cost/Resources/metal")) == 60
