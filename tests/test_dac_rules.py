@@ -132,3 +132,19 @@ def test_mercenaries_are_read_as_the_engine_reads_them():
     e = Templates(VFS(["mod", "public", "mods/dacians"])).load("units/cart/infantry_swordsman_gaul_b")["Entity"]
     assert "Mercenary" in (e.get_v("Identity/Classes") or "") + " " + (e.get_v("Identity/VisibleClasses") or "")
     assert float(e.get_v("Cost/BuildTime")) == 7 and float(e.get_v("Cost/Resources/food") or 0) == 0 and float(e.get_v("Cost/Resources/metal")) == 60
+
+
+def test_the_special_things_arrive_in_the_town_phase_without_a_surcharge(game):
+    """Balance review of 2026-12-22: what makes the civilization special must be reachable before the first battle."""
+    v, T = game; tech = lambda n: json.loads(v.read(f"simulation/data/technologies/{n}.json"))
+    iron, melee = tech("dac_curved_iron"), tech("soldier_attack_melee_01")
+    assert iron["cost"] == melee["cost"] and {"tech": "phase_town"} in iron["requirements"]["all"]
+    ours, plain = ent(T, "structures/dac/forge"), ent(T, "template_structure_military_forge")
+    for k in ("Cost/BuildTime", "Cost/Resources/wood", "Cost/Resources/stone"): assert ours.get_v(k) == plain.get_v(k), k
+    assert all(m.get("multiply", 1) >= 1 and m["value"] != "Cost/BuildTime" for m in tech("civbonuses/dac_mountain_kingdom")["modifications"])
+
+
+def test_the_strongest_blow_of_a_falx_stays_within_bounds(game):
+    """Curved Iron, a draco and Decebalus together; Iberian swordsmen reach 1.44 beside their monument."""
+    v, _ = game; f = lambda p: next(m["multiply"] for m in json.loads(v.read(f"simulation/data/{p}.json"))["modifications"] if m["value"] == "Attack/Melee/Damage/Hack")
+    assert f("technologies/dac_curved_iron") * f("auras/units/dac_draco") * f("auras/units/heroes/dac_hero_decebalus_1") < 1.46

@@ -2,7 +2,7 @@
 
 Numbers come from the templates of 0 A.D. 0.28.0. The full tables are in [BALANCE_DATA.md](BALANCE_DATA.md), written by `./zeroad --mods mods/dacians balance dac --out docs/BALANCE_DATA.md`.
 
-**What this is not.** No match was played, by a person or by the computer. The figures compare units on paper: one against one, standing still, without technologies unless stated. They say nothing about micromanagement, economy timing, maps or numbers of troops. No current public ranking of the civilizations was found, so "among the best" is judged only against the units of the other civilizations. Personal play has to confirm it.
+**What this is not.** The duel tables compare units on paper: one against one, standing still, without technologies unless stated. "Group fights and economy" below adds simple models of armies and of the first 15 minutes. One match has been played so far (22 December 2026). No current public ranking of the civilizations was found, so "among the best" is judged only against the units of the other civilizations. Personal play has to confirm it.
 
 ## How the shipped civilizations are balanced
 
@@ -21,16 +21,16 @@ The evidence points at strong walls and towers, forests, curved blades, and alli
 |---|---|---|
 | Timber (civilization bonus) | civilians +10% wood gathering (0.77 a second; soldiers stay at 0.75) | Gallic harvester, +10% grain (paid technology) |
 | Mountain strongholds (civilization bonus) | city walls and stone towers +20% health | Han walls +50% health; Greek buildings +10% |
-| Mountain Kingdom (civilization bonus) | structures +10% capture points; warships and cavalry train 15% slower | Greek buildings +10% health and capture points, no drawback |
+| Mountain Kingdom (civilization bonus) | structures +10% capture points | Greek buildings +10% health and capture points, no drawback |
 | Team bonus | towers, fortresses, walls −15% stone | other team bonuses, 10–50% |
-| Curved Iron (ironworks, city phase, 400 food 400 metal, 360 after the discount) | swordsmen +15% melee damage | Iberian/Mauryan sword technology, +20% |
-| Messenger to Zalmoxis (temple, town phase, 300 food 200 metal; each messenger 150 food, 120 s, one at a time) | soldiers within 40 m +2 resistance (19% less damage) for 45 s, **or** workers within 40 m +25% gathering for 90 s | Iberian monument, +20% attack within 50 m, permanent but fixed; heroes +1 resistance |
+| Curved Iron (ironworks, town phase, 200 food 100 metal, 90 after the discount) | swordsmen +15% melee damage | the shared first melee technology: same price, +15% for all; Iberian/Mauryan sword technology, +20% |
+| Messenger to Zalmoxis (temple, town phase, 200 food 100 metal; each messenger 150 food, 90 s, one at a time) | soldiers within 40 m +2 resistance (19% less damage) for 45 s, **or** workers within 40 m +25% gathering for 90 s | Iberian monument, +20% attack within 50 m, permanent but fixed; heroes +1 resistance |
 | Tower House | also accepts wood, so a defended settlement can follow the forest | no shipped tower takes resources |
 | Foreign Engineers (ironworks, city phase, 100 food 100 metal, 90 after the discount) | one Draco Bearer inside a battering ram: +40% crush damage | garrisoned infantry speeds up every civilization's rams; no other bonus on the blow |
 | Woodland Hamlet (village phase, 100 wood) | +5 population and a dropsite for wood and food, also in neutral territory; weak and cannot be garrisoned | house 75 wood, storehouse or farmstead 100 wood each, all bound to own territory |
 | Four more technologies, five special buildings | see [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | listed there |
-| Draco Bearer (champion, 300 resources, from the town phase at the barracks) | soldiers within 20 m +10% damage | Gallic trumpeter, city phase, enemy soldiers within 20 m −10% damage |
-| Decebalus | soldiers within 60 m +10% damage and speed | Alexander, +10% damage +15% speed |
+| Draco Bearer (champion, 300 resources, from the town phase at the barracks) | soldiers within 30 m +10% damage | Roman centurion, the same within 30 m; Gallic trumpeter, city phase, enemy soldiers within 20 m −10% damage |
+| Decebalus | soldiers within 60 m +15% damage, +10% speed | Hannibal, +20% damage within 60 m; Alexander, +10% damage +15% speed |
 | Burebista | soldiers −10% cost, −20% training time and promotion experience | Indibil, −15% cost −20% time |
 | Dromichaetes | soldiers within 60 m +1 resistance; structures +10% territory and capture points | Caros of Iberia, +1 resistance within 50 m |
 | Deceneus | healing within 35 m, workers +10% gathering | Viridomarus, +15% gathering |
@@ -39,7 +39,7 @@ The evidence points at strong walls and towers, forests, curved blades, and alli
 
 ## Strong and weak, in one look
 
-Judged on paper beside the 15 shipped civilizations, after the changes of 21 December 2026.
+Judged on paper beside the 15 shipped civilizations, after the changes of 22 December 2026.
 
 | | Before city phase | City phase |
 |---|---|---|
@@ -48,6 +48,27 @@ Judged on paper beside the 15 shipped civilizations, after the changes of 21 Dec
 | Siege | weak | average: rams led by a Draco Bearer, bolt shooters; no catapults |
 | Defence | strong | strong |
 | Sea | weak | weak |
+
+## Group fights and economy (22 December 2026)
+
+After the first match (lost after 12 minutes against the Hard computer player) two further reviews compared whole armies and the first 15 minutes, not only duels. **The match says little about the civilization:** the computer gathers 25% faster on Hard (`petra/config.js`), the civic centre stood idle for long stretches (population 33 against 44 at 5:00 with 1010 food unspent), no attack technology was finished before the battle, and the battle itself was nearly even (48 lost, 43 killed, against a larger army). Medium has no bonus and is the fair test.
+
+Army size at which the fight is even, equal cost; 1.00 = equal, below = the Dacians are weaker. Differences under 0.02 are noise.
+
+| | Rome | Carthage | Seleucids | Ptolemies |
+|---|---|---|---|---|
+| Town phase, before | 0.97 | 0.91 | 0.84 | 0.82 |
+| Town phase, now, with a Plea for Victory | 1.07 | 1.00 | 0.91 | 0.88 |
+| City phase, before | 0.92 | 0.86 | 0.88 | 0.94 |
+| City phase, now | 1.01 | 0.93 | 0.95 | 1.02 |
+| City phase, now, with a plea | 1.14 | 1.04 | 1.04 | 1.12 |
+| Against many champion elephants, now | - | 0.74 | 0.70 | 0.83 |
+
+Rome does no better against elephants (0.71 to 0.81). In the model of the economy the Dacians gather 6 to 10% more than Rome by 10:00, a little more than Carthage and the Seleucids, less than the Ptolemies. The model knows no retreat, terrain, healing or skill, so slow units (pikes, elephants) probably look too good.
+
+What followed: the special things came late, cost extra or gave too little. Curved Iron moved to the town phase at the price of the shared technology (at 760 resources it made an army weaker for its price); the ironworks lost its surcharge (it saved 30 metal on the first three technologies for 100 stone); Mountain Kingdom lost its penalty (Greek buildings get more for nothing); Decebalus +15% instead of +10%; the Messenger is cheaper and quicker; the draco is heard at 30 m.
+
+**If the Dacians turn out too strong,** go back one step at a time: messenger technology to 300 food 200 metal, then Curved Iron to 300 food 200 metal, then Decebalus to +10%. Do not combine Decebalus +20% with a stronger draco.
 
 ## The falx warrior
 
@@ -82,7 +103,7 @@ An earlier version (20 hack + 6 crush) lost to the standard swordsman, because c
 1. Do archers and slingers stop falx warriors easily enough, or too easily?
 2. Is a Tower House at the forest worth it beside a storehouse, or is it always the right choice? Can wounded workers still enter it easily (garrison key), now that a right click delivers wood?
 3. Do walls and towers make the Dacians dull to attack? Reduce the healing of the cisterns first.
-4. Is a falx attack with Decebalus, a draco bearer and Curved Iron (1.39 times the damage) stoppable at equal cost?
+4. Is a falx attack with Decebalus, a draco bearer and Curved Iron (1.45 times the damage) stoppable at equal cost?
 5. Is Curved Iron always bought? If so, raise the cost before lowering the effect.
 6. Do you still build houses and storehouses, or only hamlets? Can an enemy punish a hamlet outside the border?
 7. Is a Draco Bearer worth 300 resources in the town phase, and is it worth taking him out of the army to lead the ram?

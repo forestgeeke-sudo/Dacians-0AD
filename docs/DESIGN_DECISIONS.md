@@ -6,10 +6,10 @@ The owner's list of gameplay ideas (21 December 2026) was a pool to choose from,
 
 | Technology | Where, when, cost | Effect | Evidence | Comparable to |
 |---|---|---|---|---|
-| **Messenger to Zalmoxis** | sanctuary, town, 300 food 200 metal, 40 s | unlocks the Messenger: 150 food, 120 s, one at a time. Where he stands he can become a fire: **Plea for Victory** (soldiers within 40 m +2 resistance, 45 s) or **Plea for Harvest** (workers within 40 m +25% gathering, 90 s) | Herodotus 4.94: a messenger chosen by lot, three spears, requests to the god | the Iberian monument is permanent and fixed; no shipped unit is used up for a blessing |
+| **Messenger to Zalmoxis** | sanctuary, town, 200 food 100 metal, 40 s | unlocks the Messenger: 150 food, 90 s, one at a time. Where he stands he can become a fire: **Plea for Victory** (soldiers within 40 m +2 resistance, 45 s) or **Plea for Harvest** (workers within 40 m +25% gathering, 90 s) | Herodotus 4.94: a messenger chosen by lot, three spears, requests to the god | the Iberian monument is permanent and fixed; no shipped unit is used up for a blessing |
 | Sacred Mountain *(new)* | sanctuary, town, 200 food 200 stone, 40 s | healers +20% base healing (the fixed gains from ranks are not multiplied), +10% speed | Strabo 7.3.5, Cogaeonum | shared healing technology, −20% time |
 | Foreign Engineers | ironworks, city, 100 food 100 metal, 30 s | a Draco Bearer garrisoned in a battering ram: +40% crush damage | Dio 67.7, 68.9 for the engineers; the standard bearer at the ram is ours | Romans and others speed up rams with garrisoned infantry, nobody strengthens the blow |
-| Curved Iron | ironworks, city, 400 food 400 metal | swordsmen +15% damage | curved blades (p. 131–135) | Iberian and Mauryan variant, a further +20% for swordsmen |
+| Curved Iron | ironworks, town, 200 food 100 metal, 40 s | swordsmen +15% damage | curved blades (p. 131–135) | Iberian and Mauryan variant, a further +20% for swordsmen |
 | Draco Standards *(new)* | stronghold, city, 200 wood 300 metal, 40 s | draco bearers gain a second aura: soldiers within 30 m +8% speed | Trajan's Column | unlocked aura, like the Germanic Grove of Fetters |
 | Mountain Cisterns *(new)* | stronghold, city, 200 wood 300 stone, 40 s | garrisons in fortresses, stone towers and civic centres heal 3 more per second and hold against capture 25% better | three cisterns, the most elaborate at Blidaru (p. 186) | shared garrison healing, +1 |
 
@@ -18,7 +18,7 @@ The owner's list of gameplay ideas (21 December 2026) was a pool to choose from,
 | Idea | Decision |
 |---|---|
 | Murus Dacicus | Already the civilization's wall bonus (+20% health). A second wall technology on top would make sieges dull |
-| Royal Foundries | Became the ironworks **building**: its technologies cost 10% less metal, the building 100 stone more |
+| Royal Foundries | Became the ironworks **building**: its technologies cost 10% less metal |
 | Iron Agricultural Implements | Left out. The same +10% grain is already the Gauls' own technology, and we want distance from them |
 | Mountain Aqueducts | House population is already a shared technology (+20%, twice). The evidence for water works went into Mountain Cisterns |
 | Warrior Aristocracy | Was in as Cap-Wearers (champions train faster, citizens slower); removed, a percentage nobody would notice |
@@ -28,15 +28,15 @@ The owner's list of gameplay ideas (21 December 2026) was a pool to choose from,
 | Oath of Zalmoxis | Left out. A second Zalmoxis technology, and Burebista already lowers required experience by 20% |
 | War-horn and battle-cry cue | Done with owner-approved recordings, but only at rare moments: a hero arrives, the settlement alarm, draco trumpeters arrive, Draco Standards researched. Not on every attack |
 
-## Trade-off built into the civilization
+## Mountain Kingdom
 
-**Mountain Kingdom:** structures +10% capture points, but warships and all cavalry except heroes train 15% slower. It states the intended weaknesses (few horsemen, weak at sea) in the overview instead of leaving them to be discovered. Celtic buildings work the other way: faster to build, weaker, easier to capture.
+Structures +10% capture points. Until 22 December 2026 warships and cavalry also trained 15% slower; that was dropped, because Greek civilizations get the same and 10% health without a price. The weaknesses on horseback and at sea remain in the unit list. Celtic buildings work the other way: faster to build, weaker, easier to capture.
 
 ## Buildings
 
 | Building | Replaces | What is special |
 |---|---|---|
-| Royal Ironworks | forge | technologies −10% metal; costs 100 stone more, 25% longer to build |
+| Royal Ironworks | forge | technologies −10% metal; costs and builds like every forge |
 | Great Sanctuary | temple | two religious technologies; 100 wood and 200 stone instead of 300 stone |
 | Mountain Stronghold | fortress | garrison 25 instead of 20, 12 arrows instead of 10; costs 50 stone more, builds slower; two technologies |
 | Tower House | stone tower | +3 population: these towers were homes; takes wood deliveries (a game idea, not evidence); costs 50 wood more |
@@ -72,7 +72,9 @@ A second AI model read all rules and numbers against the 15 shipped civilization
 
 ## Combinations to watch
 
-- **Falx warrior with everything:** Curved Iron 1.15 × draco bearer 1.10 × Decebalus 1.10 = **1.39 times** the damage, and 1.19 times the speed with Draco Standards. It takes two technologies, a champion and a hero in one place, but this is the first thing to weaken if attacks feel unstoppable.
+After the balance review of 22 December 2026 (`BALANCE.md`, "Group fights and economy").
+
+- **Falx warrior with everything:** Curved Iron 1.15 × draco bearer 1.10 × Decebalus 1.15 = **1.45 times** the damage, and 1.19 times the speed with Draco Standards. It takes two technologies, a champion and a hero in one place, but this is the first thing to weaken if attacks feel unstoppable.
 - **Defence:** wall bonus 1.20 plus cisterns. Siege engines should still settle it; if not, lower the healing of the cisterns first.
 - **Plea for Victory:** in a simple calculation 20 swordsmen then beat 22 equal ones three times out of four, and lose to 24. With Dromichaetes +3. If fights feel decided by it: first 30 instead of 45 seconds, then +1.
 - **Hamlet:** house (75 wood) and dropsite (100 wood) in one for 100. If players build only hamlets, first raise it to 125 wood and 65 m distance.

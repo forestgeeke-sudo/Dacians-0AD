@@ -2,22 +2,22 @@
 	"genericName": "Curved Iron",
 	"description": "A curved sword was found in a smithy at Grădiștea de Munte, and even the smiths' tools there were decorated. Dacian blades were sharpened along the inner edge of the curve.",
 	"cost": {
-		"food": 400,
-		"metal": 400
+		"food": 200,
+		"metal": 100
 	},
 	"requirements": {
 		"all": [
 			{
-				"tech": "phase_city"
+				"tech": "phase_town"
 			},
 			{
 				"civ": "dac"
 			}
 		]
 	},
-	"requirementsTooltip": "Unlocked in City Phase.",
+	"requirementsTooltip": "Unlocked in Town Phase.",
 	"icon": "dac_curved_iron.png",
-	"researchTime": 50,
+	"researchTime": 40,
 	"tooltip": "Swordsmen +15% melee attack damage.",
 	"modifications": [
 		{

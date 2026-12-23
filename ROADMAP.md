@@ -2,7 +2,7 @@
 
 **Phase 1: pipelines. Done.**
 
-**Phase 2: first playable Dacians. Built; needs the owner's playtest.** See `reports/0AD_Phase_2_Technical_Report.md`.
+**Phase 2: first playable Dacians. Built; first match played, balance adjusted, needs more matches.** See `reports/0AD_Phase_2_Technical_Report.md`.
 
 **Phase 3, in this order**
 1. Fix what the playtest finds. Tune numbers only from play, starting with the questions in `docs/BALANCE.md`. Then decide on the three changes waiting in `docs/DESIGN_DECISIONS.md` ("Review").

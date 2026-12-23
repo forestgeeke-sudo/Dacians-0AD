@@ -11,7 +11,7 @@ Blender and Python (README, "Install"). Execution mode: solo (chosen 2026-12-21)
 - "Valid files" is not proof. Look at a render or an Atlas screenshot before calling an asset done.
 
 ## Next step
-The owner plays the first match (`docs/PLAYTEST.md`). Until there are results, continue with Phase 3 in `ROADMAP.md`. Read `docs/DESIGN_DECISIONS.md` before changing any technology, bonus or special building.
+The first match was played on 22 December 2026; the balance was adjusted afterwards (`docs/BALANCE.md`, "Group fights and economy"). Recorded matches are evidence: `replays/0.28.0/*/metadata.json` holds population, resources and losses every 30 seconds (read it, never replay it). Until the next results, continue with Phase 3 in `ROADMAP.md`. Read `docs/DESIGN_DECISIONS.md` before changing any technology, bonus or special building.
 
 ## Two computers, one version
 GitHub's default branch is what the owner's computers install, by themselves, every 5 minutes, while the game is closed. So: tests and validator clean, **commit, push**. What is not pushed reaches nobody, and what is pushed is played: do not push a broken `mods/dacians` to the default branch.

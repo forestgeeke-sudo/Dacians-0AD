@@ -760,17 +760,11 @@
    "destruction": "medium",
    "ao": 1024,
    "extra": {
-    "Cost": {
-     "BuildTime": 150,
-     "Resources": {
-      "stone": 100
-     }
-    },
     "Identity": {
      "Classes": [
       "CivSpecific"
      ],
-     "Tooltip": "Research attack and resistance technologies for 10% less metal, but costs 100 stone more than other Forges."
+     "Tooltip": "Research attack and resistance technologies for 10% less metal."
     },
     "Researcher": {
      "TechCostMultiplier": {

@@ -2,8 +2,8 @@
 	"genericName": "Messenger to Zalmoxis",
 	"description": "Herodotus says the Getae believed they did not truly die but went to the god Zalmoxis, and that they sent him a messenger, chosen by lot, with their requests.",
 	"cost": {
-		"food": 300,
-		"metal": 200
+		"food": 200,
+		"metal": 100
 	},
 	"requirements": {
 		"all": [

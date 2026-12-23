@@ -7,27 +7,27 @@
 	"modifications": [
 		{
 			"value": "Attack/Melee/Damage/Hack",
-			"multiply": 1.1
+			"multiply": 1.15
 		},
 		{
 			"value": "Attack/Melee/Damage/Pierce",
-			"multiply": 1.1
+			"multiply": 1.15
 		},
 		{
 			"value": "Attack/Melee/Damage/Crush",
-			"multiply": 1.1
+			"multiply": 1.15
 		},
 		{
 			"value": "Attack/Ranged/Damage/Hack",
-			"multiply": 1.1
+			"multiply": 1.15
 		},
 		{
 			"value": "Attack/Ranged/Damage/Pierce",
-			"multiply": 1.1
+			"multiply": 1.15
 		},
 		{
 			"value": "Attack/Ranged/Damage/Crush",
-			"multiply": 1.1
+			"multiply": 1.15
 		},
 		{
 			"value": "UnitMotion/WalkSpeed",
@@ -35,6 +35,6 @@
 		}
 	],
 	"auraName": "Master of Ambush",
-	"auraDescription": "Soldiers +10% attack damage, +10% movement speed.",
+	"auraDescription": "Soldiers +15% attack damage, +10% movement speed.",
 	"overlayIcon": "art/textures/ui/session/auras/attack_bonus.png"
 }
