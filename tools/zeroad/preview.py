@@ -38,6 +38,7 @@ def looks(A, actor, n, seed=1):
 def sheet(vfs, sub, views=("rts", "front", "three", "back"), select=(), anim="Idle", clip=0, at=0.0, rolls=0, player=Q.PLAYER, size=640, samples=32, work=None):
     """(picture, faults) of one subject"""
     A = Actors(vfs); shots = []; caps, scenes, lines, bad = [], [], [], []
+    Q.CACHE.mkdir(parents=True, exist_ok=True)                              # absent until the first drawing on a new computer
     with tempfile.TemporaryDirectory(dir=Q.CACHE) as t:
         shot = lambda v: shots.append(dict(out=f"{t}/{len(shots)}.png", az=Q.VIEWS[v][0], el=Q.VIEWS[v][1], size=[size, size * 3 // 4 if "file" in sub or "structures/" in sub["actor"] else size])) or shots[-1]
         if "file" in sub: bad += Q.faults(Q.model_uv(sub["file"])) if sub["file"].endswith(".glb") else []; scenes = [dict(file=sub["file"], player=player, shots=[shot(v) for v in views])]; caps = list(views); lines = ["source model"]
@@ -55,6 +56,7 @@ def sheet(vfs, sub, views=("rts", "front", "three", "back"), select=(), anim="Id
 @contextlib.contextmanager
 def build_lock():
     """the lock of examples/build_dacian_set.sh: one build at a time on this computer"""
+    Q.CACHE.mkdir(parents=True, exist_ok=True)
     with open(Q.CACHE / "build.lock", "w") as f: fcntl.flock(f, fcntl.LOCK_EX); yield
 
 

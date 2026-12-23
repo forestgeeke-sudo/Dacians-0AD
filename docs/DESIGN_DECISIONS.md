@@ -67,7 +67,7 @@ A second AI model read all rules and numbers against the 15 shipped civilization
 
 ## Heroes
 
-**Dromichaetes was added.** Strabo (7.3.8, 7.3.14) tells how he captured Lysimachus, one of Alexander's successors, treated him as a guest and made peace. He is also the only one of the four who lived well inside the game's usual period (about 290 BC). Soldiers near him +1 resistance; structures +10% territory and capture points.
+**Dromichaetes was added.** Strabo (7.3.8, 7.3.14) tells how he captured Lysimachus, one of Alexander's successors, treated him as a guest and made peace. He is also the only one of the four who lived well inside the game's usual period (about 290 BC). Soldiers near him +1.5 capture attack, for the king he took alive and let go; structures +10% territory and capture points. Until 22 December 2026 his soldiers had +1 resistance, the same mechanic as shipped heroes.
 **Not added:** Cotiso, Scorilo and Comosicus. Too little is known to base abilities on, and four heroes is already one more than most civilizations have. They remain names of computer players.
 
 ## Combinations to watch
@@ -76,7 +76,7 @@ After the balance review of 22 December 2026 (`BALANCE.md`, "Group fights and ec
 
 - **Falx warrior with everything:** Curved Iron 1.15 × draco bearer 1.10 × Decebalus 1.15 = **1.45 times** the damage, and 1.19 times the speed with Draco Standards. It takes two technologies, a champion and a hero in one place, but this is the first thing to weaken if attacks feel unstoppable.
 - **Defence:** wall bonus 1.20 plus cisterns. Siege engines should still settle it; if not, lower the healing of the cisterns first.
-- **Plea for Victory:** in a simple calculation 20 swordsmen then beat 22 equal ones three times out of four, and lose to 24. With Dromichaetes +3. If fights feel decided by it: first 30 instead of 45 seconds, then +1.
+- **Plea for Victory:** in a simple calculation 20 swordsmen then beat 22 equal ones three times out of four, and lose to 24. Dromichaetes no longer adds to it. If fights feel decided by it: first 30 instead of 45 seconds, then +1.
 - **Hamlet:** house (75 wood) and dropsite (100 wood) in one for 100. If players build only hamlets, first raise it to 125 wood and 65 m distance.
 - **Ram with a Draco Bearer:** 150 → 210 crush damage a blow. If fortresses fall too fast, lower it to +25%.
 - **Tower houses as housing:** 3 population for 250 resources is a poor price beside a house (5 for 75), so it should not replace houses.

@@ -34,6 +34,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dacians/defense_tower.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>structures/dacians/defense_tower_site.xml</FoundationActor>
   </VisualActor>
 </Entity>

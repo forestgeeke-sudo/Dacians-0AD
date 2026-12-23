@@ -93,7 +93,18 @@ for sc in J["scenes"]:
     s.render.engine = "CYCLES"; s.cycles.device = gpu(); s.cycles.denoising_use_gpu = True; s.cycles.samples = J.get("samples", 32); s.cycles.use_denoising = True; s.cycles.seed = 0; s.view_settings.view_transform = "Standard"; s.render.film_transparent = not sc.get("ground", True); s.render.image_settings.file_format = "PNG"; s.render.image_settings.color_mode = "RGBA"
     for q in sc["shots"]:
         W, H = q["size"]; r, o, D, t = aim(q, pts, c, W / H); cam.rotation_euler = r.to_euler(); cam.location = o; cam.data.clip_end = D * 6 + 500; cam.data.clip_start = D * .01; s.render.resolution_x, s.render.resolution_y = W, H; s.render.filepath = q["out"]
-        N = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); F = (N * (np.array(o) - P[:, 0])).sum(1) > 0; k = 0; made = []; H = shadows(P, N, F, SUN) if rules else ~F      # as in the game: which side a triangle shows depends on its winding, not on its normals
-        for x in S: g = F[k:k + len(x[0])]; k += len(g); made += part("front", x, g if rules else g | True, True) + part("back", x, H[k - len(g):k], False) * rules
-        bpy.ops.render.render(write_still=True); R.append(dict(out=q["out"], behind=round(behind(P, F, r, o, t), 4), size=[round(x, 2) for x in hi - lo])); [bpy.data.meshes.remove(ob.data) for ob in made]
+        # The game decides which side a triangle shows from its winding.
+        normals = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+        front = (normals * (np.array(o) - P[:, 0])).sum(1) > 0
+        hidden = shadows(P, normals, front, SUN) if rules else None
+        start = 0
+        made = []
+        for mesh in S:
+            end = start + len(mesh[0])
+            visible = front[start:end] if rules else np.ones(end - start, dtype=bool)
+            made.extend(part("front", mesh, visible, True))
+            if hidden is not None:
+                made.extend(part("back", mesh, hidden[start:end], False))
+            start = end
+        bpy.ops.render.render(write_still=True); R.append(dict(out=q["out"], behind=round(behind(P, front, r, o, t), 4), size=[round(x, 2) for x in hi - lo])); [bpy.data.meshes.remove(ob.data) for ob in made]
 json.dump(R, open(J["report"], "w"))

@@ -37,3 +37,18 @@ def test_what_a_person_carries_is_accounted_for():
 
 
 def test_the_document_is_current(): assert V.DOC.read_text(encoding="utf8") == V.markdown()
+
+
+def test_two_manifests_cannot_silently_replace_each_others_evidence(tmp_path):
+    duplicate = tmp_path / "units.json"
+    duplicate.write_text(json.dumps({"evidence": {"messenger_rite": {"ours": "clobbered"}}}), encoding="utf8")
+    assert V.problems([V.SET, duplicate]) == ["duplicate evidence entry 'messenger_rite'"]
+
+
+def test_messenger_and_rites_keep_their_interpretations():
+    assets, evidence = V.load()
+    refs = {name: sources for _, name, _, sources in assets}
+    assert "messenger" in refs["messenger"]
+    assert all("messenger_rite" in refs[rite] for rite in ("rite_victory", "rite_harvest"))
+    assert refs["messenger"] != refs["rite_victory"]
+    assert evidence["messenger"]["ours"] != evidence["messenger_rite"]["ours"]

@@ -6,19 +6,11 @@
 	],
 	"modifications": [
 		{
-			"value": "Resistance/Entity/Damage/Hack",
-			"add": 1
-		},
-		{
-			"value": "Resistance/Entity/Damage/Pierce",
-			"add": 1
-		},
-		{
-			"value": "Resistance/Entity/Damage/Crush",
-			"add": 1
+			"value": "Attack/Capture/Capture",
+			"add": 1.5
 		}
 	],
-	"auraName": "Defender of the Plain",
-	"auraDescription": "Soldiers +1 crush, hack, pierce resistance.",
-	"overlayIcon": "art/textures/ui/session/auras/standground.png"
+	"auraName": "Captor of a King",
+	"auraDescription": "Soldiers +1.5 capture attack strength.",
+	"overlayIcon": "art/textures/ui/session/auras/laurel.png"
 }

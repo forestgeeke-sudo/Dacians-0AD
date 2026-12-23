@@ -23,7 +23,7 @@
   },
   "cloth_and_emblems": {
    "cite": "Catalogue p. 146; Trajan's Column",
-   "says": "Rows of triangles, circles with a cross and volutes are painted on a pitcher from Fețele Albe; the wolf-headed draco is on the Column.",
+   "says": "Rows of triangles, circles with a cross and volutes are painted on a pitcher from Fe\u021bele Albe; the wolf-headed draco is on the Column.",
    "ours": "Putting these motifs on cloth, shields and banners; shields on house fronts; the draco on roofs and poles."
   },
   "polygonal_hall": {
@@ -43,12 +43,12 @@
   },
   "barracks": {
    "cite": "Catalogue p. 225",
-   "says": "Some timber buildings stood on the plateau of Costești-Cetățuie.",
+   "says": "Some timber buildings stood on the plateau of Coste\u0219ti-Cet\u0103\u021buie.",
    "ours": "Everything else: hall, wing, stone ground floor, yard and palisade."
   },
   "dwelling_tower": {
    "cite": "Catalogue p. 224-225",
-   "says": "Dwelling towers of Costești-Cetățuie: limestone 1.8-2 m high, then poorly fired brick to about 5-6 m, tiled roof, outside stair to an upper door.",
+   "says": "Dwelling towers of Coste\u0219ti-Cet\u0103\u021buie: limestone 1.8-2 m high, then poorly fired brick to about 5-6 m, tiled roof, outside stair to an upper door.",
    "ours": "Stone 3.5 m high, plaster above a band of brick, top at 17 m, 7.8 m wide."
   },
   "fortress_wall": {
@@ -73,7 +73,7 @@
   },
   "great_temple": {
    "cite": "Catalogue p. 196, 198",
-   "says": "Temple on terrace XI: rows of round limestone plinths with thick timber columns, stair from the south between walls, limestone terrace; temple roofs were mostly shingled.",
+   "says": "Temple on terrace XI: rows of round limestone plinths with thick timber columns, stair from the south between walls, limestone terrace; temple roofs were mostly shingled. Usually read as a temple; at least one scholar argues for a granary.",
    "ours": "4 rows of 8 columns in place of 15; clay inner room, roof shape, gable disc, crossed boards, altar block and hanging cloths."
   },
   "ironworks": {
@@ -83,18 +83,18 @@
   },
   "forts": {
    "cite": "Catalogue p. 224-226",
-   "says": "Blidaru had four corner towers and an entrance by a tower; Costești-Cetățuie had dwelling towers inside.",
+   "says": "Blidaru had four corner towers and an entrance by a tower; Coste\u0219ti-Cet\u0103\u021buie had dwelling towers inside.",
    "ours": "Square and compact, about 30 m across; real forts were larger and followed the ground."
   },
   "round_sanctuary": {
    "cite": "Catalogue p. 199-200",
-   "says": "Great round temple: 29.4 m across, estimated 10-15 m high, 104 andesite blocks, groups of six tall pillars and a low one, conical roof; andesite altar 6.98 m across; paved road.",
+   "says": "Great round temple: 29.4 m across, estimated 10-15 m high, 104 andesite blocks, groups of six tall pillars and a low one, conical roof; andesite altar 6.98 m across; paved road. Height and roof are modern estimates, and we found no building date.",
    "ours": "Pillars stand clear of the roof and are left out before the entrance; pale limestone in place of grey andesite."
   },
   "yard_buildings": {
    "cite": "",
    "says": "",
-   "ours": "Market, stable and corral: no such building has been identified on the Dacian sites. Plans, stalls, fences and equipment are invented in the local way of building with timber"
+   "ours": "Market, stable and corral: the catalogue pages we used describe none of them. Plans, stalls, fences and equipment are invented in the local way of building with timber"
   },
   "engines": {
    "cite": "Dio 67.7, 68.9",
@@ -109,14 +109,14 @@
   "danube_boats": {
    "cite": "Arrian, Anabasis 1.3",
    "says": "great numbers of boats made from single trunks on the Danube, used for fishing, visits and piracy",
-   "ours": "only the fishing boat follows this. Pier, boathouse, plank boats, sails, shields and the draco at the bow are invented; no Dacian vessel is known"
+   "ours": "only the fishing boat follows this. Pier, boathouse, plank boats, sails, shields and the draco at the bow are invented; we know of no find or picture of a Dacian vessel"
   },
   "hamlet": {
    "cite": "Catalogue p. 167-173, 223",
    "says": "Timber dwellings on artificial terraces, plentiful wood, debated seasonal sites in the uplands, and settlement all around the mountain forts.",
    "ours": "The hamlet as an outlying collecting place, its open wood shed, raised store and drying rack."
   },
-  "messenger": {
+  "messenger_rite": {
    "cite": "Herodotus 4.94-95",
    "says": "The Getae send a messenger chosen by lot to Salmoxis every four years: men hold three javelins and others throw him upon the points, after telling him what they need.",
    "ours": "The fire, the two pleas and everything they do in the game. The rite itself is not shown."
@@ -155,8 +155,35 @@
       "constructed": "interface/dacian/complete_timber.xml",
       "select": "interface/dacian/select_house.xml"
      }
+    },
+    "VisualActor": {
+     "FoundationActor": "structures/dacians/house_site.xml"
     }
    },
+   "sources": [
+    "terrace_house",
+    "timber",
+    "cloth_and_emblems"
+   ]
+  },
+  {
+   "name": "house_site",
+   "meshes": [
+    "house_a_site",
+    "house_b_site"
+   ],
+   "no_center": true,
+   "destruction": "",
+   "props": [
+    [
+     "root",
+     "props/structures/decals/dirt_3x2.xml"
+    ],
+    [
+     "root",
+     "particle/construction_dust.xml"
+    ]
+   ],
    "sources": [
     "terrace_house",
     "timber",
@@ -340,8 +367,34 @@
     },
     "Vision": {
      "Range": 20
+    },
+    "VisualActor": {
+     "FoundationActor": "structures/dacians/woodland_hamlet_site.xml"
     }
    },
+   "sources": [
+    "hamlet",
+    "timber",
+    "cloth_and_emblems"
+   ]
+  },
+  {
+   "name": "woodland_hamlet_site",
+   "meshes": [
+    "woodland_hamlet_site"
+   ],
+   "no_center": true,
+   "destruction": "",
+   "props": [
+    [
+     "root",
+     "props/structures/decals/dirt_4x2.xml"
+    ],
+    [
+     "root",
+     "particle/construction_dust.xml"
+    ]
+   ],
    "sources": [
     "hamlet",
     "timber",
@@ -377,8 +430,34 @@
      "SoundGroups": {
       "constructed": "interface/dacian/complete_timber.xml"
      }
+    },
+    "VisualActor": {
+     "FoundationActor": "structures/dacians/barracks_site.xml"
     }
    },
+   "sources": [
+    "barracks",
+    "timber",
+    "cloth_and_emblems"
+   ]
+  },
+  {
+   "name": "barracks_site",
+   "meshes": [
+    "barracks_site"
+   ],
+   "no_center": true,
+   "destruction": "",
+   "props": [
+    [
+     "root",
+     "props/structures/decals/dirt_5x5.xml"
+    ],
+    [
+     "root",
+     "particle/construction_dust.xml"
+    ]
+   ],
    "sources": [
     "barracks",
     "timber",
@@ -416,8 +495,33 @@
     "ResourceDropsite": {
      "Types": "wood",
      "Sharable": "false"
+    },
+    "VisualActor": {
+     "FoundationActor": "structures/dacians/defense_tower_site.xml"
     }
    },
+   "sources": [
+    "dwelling_tower",
+    "cloth_and_emblems"
+   ]
+  },
+  {
+   "name": "defense_tower_site",
+   "meshes": [
+    "defense_tower_site"
+   ],
+   "no_center": true,
+   "destruction": "",
+   "props": [
+    [
+     "root",
+     "props/structures/decals/dirt_2x2.xml"
+    ],
+    [
+     "root",
+     "particle/construction_dust.xml"
+    ]
+   ],
    "sources": [
     "dwelling_tower",
     "cloth_and_emblems"
@@ -735,8 +839,33 @@
      "Entities": [
       "units/{civ}/messenger"
      ]
+    },
+    "VisualActor": {
+     "FoundationActor": "structures/dacians/temple_site.xml"
     }
    },
+   "sources": [
+    "great_temple",
+    "cloth_and_emblems"
+   ]
+  },
+  {
+   "name": "temple_site",
+   "meshes": [
+    "temple_site"
+   ],
+   "no_center": true,
+   "destruction": "",
+   "props": [
+    [
+     "root",
+     "props/structures/decals/dirt_5x8.xml"
+    ],
+    [
+     "root",
+     "particle/construction_dust.xml"
+    ]
+   ],
    "sources": [
     "great_temple",
     "cloth_and_emblems"
@@ -1041,8 +1170,34 @@
      "SoundGroups": {
       "constructed": "interface/dacian/complete_timber.xml"
      }
+    },
+    "VisualActor": {
+     "FoundationActor": "structures/dacians/sentry_tower_site.xml"
     }
    },
+   "sources": [
+    "watchtowers",
+    "timber",
+    "cloth_and_emblems"
+   ]
+  },
+  {
+   "name": "sentry_tower_site",
+   "meshes": [
+    "sentry_tower_site"
+   ],
+   "no_center": true,
+   "destruction": "",
+   "props": [
+    [
+     "root",
+     "props/structures/decals/dirt_2x2.xml"
+    ],
+    [
+     "root",
+     "particle/construction_dust.xml"
+    ]
+   ],
    "sources": [
     "watchtowers",
     "timber",
@@ -1369,7 +1524,7 @@
     }
    },
    "sources": [
-    "messenger",
+    "messenger_rite",
     "cloth_and_emblems"
    ]
   },
@@ -1455,7 +1610,7 @@
     }
    },
    "sources": [
-    "messenger",
+    "messenger_rite",
     "cloth_and_emblems"
    ]
   }

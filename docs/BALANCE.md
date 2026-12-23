@@ -32,7 +32,7 @@ The evidence points at strong walls and towers, forests, curved blades, and alli
 | Draco Bearer (champion, 300 resources, from the town phase at the barracks) | soldiers within 30 m +10% damage | Roman centurion, the same within 30 m; Gallic trumpeter, city phase, enemy soldiers within 20 m −10% damage |
 | Decebalus | soldiers within 60 m +15% damage, +10% speed | Hannibal, +20% damage within 60 m; Alexander, +10% damage +15% speed |
 | Burebista | soldiers −10% cost, −20% training time and promotion experience | Indibil, −15% cost −20% time |
-| Dromichaetes | soldiers within 60 m +1 resistance; structures +10% territory and capture points | Caros of Iberia, +1 resistance within 50 m |
+| Dromichaetes | soldiers within 60 m +1.5 capture attack (a citizen foot soldier has 2.5); structures +10% territory and capture points | Hannibal, +1 capture and +20% damage within 60 m; Scipio, +2 capture and +20% damage within 30 m |
 | Deceneus | healing within 35 m, workers +10% gathering | Viridomarus, +15% gathering |
 
 **Weaknesses, on purpose:** no slingers, no elephants, no champion archers; citizen archers and sword cavalry only from the town phase; Roxolani lancers are slow; no stone throwers and no siege ships; the falx warrior has no shield.

@@ -24,6 +24,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dacians/sentry_tower.xml</Actor>
-    <FoundationActor>structures/fndn_2x2.xml</FoundationActor>
+    <FoundationActor>structures/dacians/sentry_tower_site.xml</FoundationActor>
   </VisualActor>
 </Entity>

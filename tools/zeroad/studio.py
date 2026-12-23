@@ -35,7 +35,7 @@ def shipped(vfs, n): return [s["actor"] for s in subjects(vfs, n) if "/dacians/"
 
 def evidence(vfs, n):
     """[(asset, [entries])] for a template, by the buildings' manifest and by the actors it shows"""
-    D, T = (json.loads(f.read_text(encoding="utf8")) for f in (V.SET, V.TABLE)); E = {**D["evidence"], **T["evidence"]}; shown = {s["actor"] for s in subjects(vfs, n)}; rows = [a for a in D["assets"] if a.get("template") == n or a.get("actor") in shown]; mine = {a.rsplit("/", 1)[-1][:-4] for a in shown if a.startswith("units/dacians/")}
+    D, T = (json.loads(f.read_text(encoding="utf8")) for f in (V.SET, V.TABLE)); E = V.merge_evidence((D, T)); shown = {s["actor"] for s in subjects(vfs, n)}; rows = [a for a in D["assets"] if a.get("template") == n or a.get("actor") in shown]; mine = {a.rsplit("/", 1)[-1][:-4] for a in shown if a.startswith("units/dacians/")}
     for r in T["people"] + T["mounts"] + T["by_hand"]:
         if r["name"] in mine: rows += [q for q in T["people"] if q["name"] == r.get("rider")] + [r]
     return [(r["name"], [E[k] for k in r["sources"]]) for r in rows]
@@ -101,7 +101,11 @@ class Page(BaseHTTPRequestHandler):
         if u.path == "/": return self.send(index(v, q.get("show", ""), q.get("q", "")))
         if a == "picture" and n in {s["name"] for t in names(v) for s in subjects(v, t)} and (P.OUT / f"{n}.jpg").exists(): return self.send((P.OUT / f"{n}.jpg").read_bytes(), "image/jpeg")
         if a in ("asset", "icon") and n in names(v):
-            if a == "asset": return self.send(asset(v, n))
+            if a == "asset":
+                try:
+                    return self.send(asset(v, n))
+                except V.DuplicateEvidenceKey as problem:
+                    return self.fail(500, str(problem))
             i = Templates(v).load(n)["Entity"].get_v("Identity/Icon"); f = i and v.texture("art/textures/ui/session/portraits/" + i)
             if f:
                 b = v.read(f)

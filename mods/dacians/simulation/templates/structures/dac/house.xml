@@ -29,6 +29,6 @@
   </StatusBars>
   <VisualActor>
     <Actor>structures/dacians/house.xml</Actor>
-    <FoundationActor>structures/fndn_3x2.xml</FoundationActor>
+    <FoundationActor>structures/dacians/house_site.xml</FoundationActor>
   </VisualActor>
 </Entity>

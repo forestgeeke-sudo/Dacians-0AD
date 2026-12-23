@@ -67,6 +67,6 @@
   </Vision>
   <VisualActor>
     <Actor>structures/dacians/woodland_hamlet.xml</Actor>
-    <FoundationActor>structures/fndn_4x2.xml</FoundationActor>
+    <FoundationActor>structures/dacians/woodland_hamlet_site.xml</FoundationActor>
   </VisualActor>
 </Entity>

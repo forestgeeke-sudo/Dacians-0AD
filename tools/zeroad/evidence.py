@@ -7,18 +7,43 @@ from .people import TABLE
 R = pathlib.Path(__file__).resolve().parents[2]; SET = R / "assets/dacian_set/set.json"; DOC = R / "docs/EVIDENCE.md"; PAGE = "https://dacit.utcluj.ro/upload/rezultate/spread_html/files/basic-html/page%03d.html"
 
 
+class DuplicateEvidenceKey(ValueError):
+    """Two manifests define the same evidence key."""
+
+
+def merge_evidence(documents):
+    """Merge the shared evidence keys, rejecting collisions before any data is lost."""
+    entries = {}
+    for document in documents:
+        for key, entry in document.get("evidence", {}).items():
+            if key in entries:
+                raise DuplicateEvidenceKey(f"duplicate evidence entry '{key}'")
+            entries[key] = entry
+    return entries
+
+
 def load(files=None):
     """([(group, name, title, [keys])], {key: entry})"""
-    A, E = [], {}
-    for f in files or (SET, TABLE):
-        d = json.loads(pathlib.Path(f).read_text(encoding="utf8")); E |= d.get("evidence", {})
-        for group, k in (("Buildings and boats", "assets"), ("People", "people"), ("Horses", "mounts"), ("Crews, trader and fisherman", "by_hand")): A += [(group, a["name"], a.get("generic_name") or a["name"].removesuffix("_r").removesuffix("_m").replace("_", " "), a.get("sources") or []) for a in d.get(k, [])]
-    return A, E
+    documents = [json.loads(pathlib.Path(f).read_text(encoding="utf8")) for f in files or (SET, TABLE)]
+    assets = []
+    groups = (("Buildings and boats", "assets"), ("People", "people"),
+              ("Horses", "mounts"), ("Crews, trader and fisherman", "by_hand"))
+    for document in documents:
+        for group, key in groups:
+            for asset in document.get(key, []):
+                name = asset["name"]
+                title = asset.get("generic_name") or name.removesuffix("_r").removesuffix("_m").replace("_", " ")
+                assets.append((group, name, title, asset.get("sources") or []))
+    return assets, merge_evidence(documents)
 
 
 def problems(files=None):
     """what is missing; empty when every asset has its evidence"""
-    A, E = load(files); P = [f"{g}: {n} has no sources" for g, n, _, s in A if not s] + [f"{g}: {n}: no evidence entry '{k}'" for g, n, _, s in A for k in s if k not in E]
+    try:
+        A, E = load(files)
+    except DuplicateEvidenceKey as problem:
+        return [str(problem)]
+    P = [f"{g}: {n} has no sources" for g, n, _, s in A if not s] + [f"{g}: {n}: no evidence entry '{k}'" for g, n, _, s in A for k in s if k not in E]
     for k, e in E.items():
         if not (e.get("cite") and e.get("says")) and not e.get("ours"): P.append(f"evidence '{k}' has neither a source nor a note that it is our interpretation")
         if bool(e.get("cite")) != bool(e.get("says")): P.append(f"evidence '{k}': a citation needs what the source says, and the other way round")

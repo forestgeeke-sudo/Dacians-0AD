@@ -39,6 +39,6 @@
   </Trainer>
   <VisualActor>
     <Actor>structures/dacians/temple.xml</Actor>
-    <FoundationActor>structures/fndn_5x8.xml</FoundationActor>
+    <FoundationActor>structures/dacians/temple_site.xml</FoundationActor>
   </VisualActor>
 </Entity>

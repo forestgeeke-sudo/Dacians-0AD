@@ -6,6 +6,7 @@ import numpy as np
 R = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(R / "tools"))
 from zeroad import pmp                                                      # noqa: E402
 from zeroad.scenario import Scenario                                        # noqa: E402
+from zeroad.scenario_ids import EntityIds                                  # noqa: E402
 P, N = 8, 128; S = N * 4; rng = np.random.default_rng(106); C, Z = 256.0, 200.0; pi = math.pi; E = []
 
 
@@ -60,5 +61,8 @@ X = b"""<?xml version="1.0" encoding="UTF-8"?>
 <Camera><Position x="256" y="80" z="60"/><Rotation angle="0"/><Declination angle="0.6"/></Camera><ScriptSettings><![CDATA[{}]]></ScriptSettings><Entities></Entities><Paths/></Scenario>"""
 s = Scenario(X); cam = lambda x, z: dict(Position=dict(x=x, y=22, z=z), Rotation=dict(x=35, y=0, z=0))
 s.set_settings(dict(Name="Dacians Showcase", Description="A fortified Dacian settlement with every original building and soldier. For viewing in the Scenario Editor; not a balanced map.", VictoryConditions=["conquest"], PlayerData=[dict(Civ="dac", StartingCamera=cam(C, Z)), dict(Civ="dac", StartingCamera=cam(C - 100, Z - 40))]))
-for n, p, x, z, a in E: s.add(n, p, x, z, a)
+ids = EntityIds(pathlib.Path(__file__).with_name("showcase_ids.tsv"))
+for (name, player, x, z, angle), uid in zip(E, ids.assign(E), strict=True):
+    s.add(name, player, x, z, angle, uid=uid)
 o = R / "mods/dacians/maps/scenarios"; o.mkdir(parents=True, exist_ok=True); (o / "dacians_showcase.pmp").write_bytes(pmp.write_pmp(m)); (o / "dacians_showcase.xml").write_bytes(s.to_bytes()); print(len(E), "entities")
+ids.save()

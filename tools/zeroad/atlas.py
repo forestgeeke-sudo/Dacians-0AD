@@ -38,6 +38,7 @@ def free_display():
 
 def shoot(vfs, mods, sub, out):
     """screenshot of one subject; mods: {name: folder}"""
+    Q.CACHE.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=Q.CACHE) as t:
         t = pathlib.Path(t); what = sub.get("template")
         if "file" in sub:                                                                 # a source model must become a building first

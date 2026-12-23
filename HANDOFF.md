@@ -25,6 +25,7 @@ Never edit generated files in `mods/dacians` by hand; the next build overwrites 
 | To change | Edit | Then run |
 |---|---|---|
 | A building's shape | `assets/dacian_set/buildings.py` | `examples/build_dacian_set.sh` |
+| A construction site | nothing: `assets/dacian_set/building_site.py` derives it from the building; seven models have one | the same |
 | A boat's shape | `assets/dacian_set/ships.py` (its numbers and text: the unit template) | the same |
 | The battering ram's shape and movements | `assets/dacian_set/machines.py` (its numbers and text: the unit template) | the same |
 | The phone gallery | `tools/gallery/` | `python tools/gallery/build_gallery.py` |
@@ -39,7 +40,7 @@ Never edit generated files in `mods/dacians` by hand; the next build overwrites 
 | Unit numbers, heroes, bonuses, technologies | the files in `mods/dacians/simulation/` **directly** (hand-written, except those marked "TEMPORARY stand-in" and the buildings) | `zeroad validate`, `zeroad balance` |
 | Portraits, unit boards, building sheet | `assets/pictures.json` | `./zeroad pictures` |
 | What an asset rests on | `evidence` and `sources` in `set.json` and `units.json` | `./zeroad evidence --write` |
-| Showcase map | `assets/dacian_civ/build_demo_map.py` | that script |
+| Showcase map | `assets/dacian_civ/build_demo_map.py`; object numbers stay the same through `showcase_ids.tsv` | that script |
 
 Details: `docs/PRODUCTION.md`. To look at something: `./zeroad preview NAME` (`--watch`, `--engine`); everything on one page: `./zeroad studio`.
 

@@ -63,17 +63,17 @@ Finds: catalogue p. 131-136. Orientation only, not checked against the relief it
 
 | Element in the mod | Evidence | What is our interpretation |
 |---|---|---|
-| Two ranks of men: long-haired commoners, capped nobles | Dio 68.9 contrasts "the long-haired men" with "the cap-wearers", the chief men; Jordanes: kings and priests came from the *pilleati* | felt cap as the mark of the elite rank and of champions |
+| Two ranks of men: long-haired commoners, capped nobles | Dio 68.9: Decebalus sent as envoys no longer "the long-haired men" but "the chief among the cap-wearers"; Jordanes, in AD 551 and of Getae and Goths as one people: kings and priests came from the *pilleati* | felt cap as the mark of the elite rank and of champions |
 | Tunic, gathered trousers, cloak, beards | Trajan's Column | colours, zigzag borders, how common each beard is |
 | Sica, short curved sword | finds; a status object; Decebalus kills himself with a curved blade on the Column (p. 131-135) | carried by common swordsmen; lengths |
 | Falx, larger curved blade | single-edged; few finds, mostly from the Orastie Mountains; Fronto on its wounds; Roman helmets were reinforced (p. 131-135) | a two-handed haft (after the Adamclisi monument; the Column shows smaller ones); that its bearers form a champion unit |
 | Oval shield | the main protection; only iron fittings survive (p. 131-135); shape from the Column | painted patterns |
-| Almost no armour on common men | the Column shows Dacians without helmet or mail; finds of both are rare and Roman | |
-| Scale armour on nobles and champions | armour scales were found at Sarmizegetusa (p. 136) | that a guard of nobles wore it |
-| Helmet with curled crown | only among the captured arms carved on the Column's base | use by champions |
+| Almost no armour on common men | the Column shows Dacians without helmet or mail; finds of both are rare, and are Roman pieces or local imitations (p. 131) | |
+| Scale armour on nobles and champions | scales of Roman-type armour were found at Sarmizegetusa (p. 136); who wore them is not known | that a guard of nobles wore it |
+| Helmet with curled crown | Dacian helmets appear on the Column only as captured arms, on the pedestal and the shaft | the curled crown as modelled; use by champions |
 | Bow | double-curved on the Column; arrowheads of iron, bronze and bone | |
 | Draco standard | wolf-headed on the Column. Ammianus describes *later Roman* dragon standards that hissed in the wind | its effect on courage |
-| Few horsemen, armoured Roxolani lancers | allies fought beside the Dacians (Dio 68.8, 68.11); the Column shows armoured Sarmatian riders | their place in the stable |
+| Few horsemen, armoured Roxolani lancers | allies urged Trajan to turn back (Dio 68.8), and Decebalus called the surrounding nations to his aid (68.11); the Column shows armoured Sarmatian riders | that they are Roxolani; their place in the stable |
 | Bolt shooters from foreign engineers | Dio 67.7: Domitian sent craftsmen "peaceful and warlike"; 68.9: captured engines and engine makers to be surrendered; ballista bolts and a bronze part of a machine (p. 134) | the bolts seem Roman; Dacian use is possible, not proven |
 | Belief in immortality | Herodotus 4.94-95 on the Getae and Salmoxis; Strabo 7.3.5 on the holy mountain Cogaeonum. A messenger chosen by lot every four years, thrown upon three javelins with the people's requests | that the Dacians of the kings still did so; the fire and the effect of the pleas. The killing is not shown |
 | Bear hide of the Messenger | Porphyry, Life of Pythagoras 14: Zalmoxis was named after the bear skin (Thracian *zalmos*) put round him at birth. Porphyry also gives another meaning, "foreigner" | that a messenger wore one. His sun staff follows the round andesite altar of Sarmizegetusa Regia, his wrist spirals the gold bracelets found there; torch and white robe are free |
@@ -86,8 +86,7 @@ Finds: catalogue p. 131-136. Orientation only, not checked against the relief it
 
 **Names.** *Comatus, Pileatus, Sica, Falx, Draco, Roxolani* are Latin or Greek words from literature. Few Dacian words are known; none of these names claims to be one.
 
-**Open questions:** how long the falx was (Column and Adamclisi differ); whether falx bearers were a separate body; real colours of cloth, shields and draco; details of women's
-dress; how priests dressed. J. C. N. Coulston's work on the Column would help and could not be reached.
+**Open questions:** how long the falx was (Column and Adamclisi differ); whether falx bearers were a separate body; real colours of cloth, shields and draco; how priests dressed. J. C. N. Coulston's work on the Column would help and could not be reached.
 
 ## Further reading
 
