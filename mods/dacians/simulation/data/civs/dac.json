@@ -68,7 +68,8 @@
 		"Rubobostes"
 	],
 	"SkirmishReplacements": {
-		"skirmish/structures/default_house_5": "structures/{civ}/house"
+		"skirmish/structures/default_house_5": "structures/{civ}/house",
+		"skirmish/units/default_support_female_citizen": "units/{civ}/support_civilian"
 	},
 	"SelectableInGameSetup": true
 }
