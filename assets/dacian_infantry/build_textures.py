@@ -58,7 +58,7 @@ fill(0, 0, (188, 138, 104), .16, .06, beta=2.2); ys, xs, h, w, y, x, q = fill(1,
 fill(0, 1, (150, 130, 102), .22, .02, beta=2.6); ys, xs, h, w, y, x, q = fill(1, 1, (118, 88, 58), .5, .04, 1, 12); rgb[ys, xs] *= np.where((x % 32) < 2, .5, 1)[..., None]                                   # felt cap, shield back
 ys, xs, h, w, y, x, q = fill(0, 2, (150, 150, 152), .3, .75, 1, 9); rgb[ys, xs] = np.where((x < 34)[..., None], rgb[ys, xs] * 1.28, np.where((np.abs(x - 84) < 5)[..., None], rgb[ys, xs] * .72, rgb[ys, xs])); fill(1, 2, (104, 70, 42), .5, .06, 1, 10)      # blade (edge at low u), grip wood
 fill(0, 3, (112, 106, 100), .5, .55, beta=1.7); bronze()                                                                                                                      # iron boss, bronze
-rgb = np.clip(rgb, 0, 255); gy, gx = np.gradient(hgt * 5); n = np.dstack([-gx, gy, np.ones_like(hgt)]); n /= np.linalg.norm(n, axis=2, keepdims=True); out = H / "textures"; out.mkdir(exist_ok=True)
+rgb = np.clip(rgb, 0, 255); gy, gx = np.gradient(hgt * 5); n = np.dstack([-gx, -gy, np.ones_like(hgt)]); n /= np.linalg.norm(n, axis=2, keepdims=True); out = H / "textures"; out.mkdir(exist_ok=True)
 Image.fromarray(np.dstack([rgb, alpha * 255]).astype("u1")).save(out / "dac_infantry.png", optimize=True)
 Image.fromarray(np.dstack([n * 127.5 + 127.5, hgt * 255]).clip(0, 255).astype("u1")).resize((512, 512), Image.LANCZOS).save(out / "dac_infantry_norm.png", optimize=True)
 Image.fromarray((np.repeat(spec[..., None], 3, 2) * 255).astype("u1")).resize((512, 512), Image.LANCZOS).save(out / "dac_infantry_spec.png", optimize=True)
@@ -69,7 +69,7 @@ Image.fromarray(np.dstack([b, alpha * 255]).clip(0, 255).astype("u1")).save(out 
 
 # --- further sheets with the same layout ---
 def save(name, c, a, k, sp):
-    c = np.clip(c, 0, 255); gy, gx = np.gradient(k * 5); n = np.dstack([-gx, gy, np.ones_like(k)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
+    c = np.clip(c, 0, 255); gy, gx = np.gradient(k * 5); n = np.dstack([-gx, -gy, np.ones_like(k)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
     Image.fromarray(np.dstack([c, a * 255]).astype("u1")).save(out / f"{name}.png", optimize=True)
     if name.endswith(("_b", "_c")): return      # colourways share the relief and shine maps
     Image.fromarray(np.dstack([n * 127.5 + 127.5, k * 255]).clip(0, 255).astype("u1")).resize((512, 512), Image.LANCZOS).save(out / f"{name}_norm.png", optimize=True)
