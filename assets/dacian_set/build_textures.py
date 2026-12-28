@@ -144,7 +144,7 @@ sm = np.zeros((h, w), bool)
 for v0 in (.18, .8): sm |= (np.abs(y - v0 * h) < 7 - 3 * x / w) & (x < w * .92)
 nail = (np.hypot((x % 24) - 12, np.abs(y - .5 * h) - 4) < 3.2) & (np.abs(y - .5 * h) < 9); ir = ramp(norm(noise(h, w, 1.4)), (50, 46, 44), (92, 82, 74)); c = np.where((sm | nail)[..., None], ir, c); put(y0, x0, c, np.where(sm | nail, .85, g), .07); spec[y0:y0 + h, x0:x0 + w][sm | nail] = .5
 
-gy, gx = np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0), np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1); n = np.dstack([-gx * 3.0, gy * 3.0, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
+gy, gx = np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0), np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1); n = np.dstack([-gx * 3.0, -gy * 3.0, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
 u8 = lambda a: np.clip(a, 0, 255).astype("u1"); out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else H / "textures"; out.mkdir(parents=True, exist_ok=True)
 Image.fromarray(np.dstack([u8(rgb), u8(alpha * 255)])).save(out / "dac_trim.png", optimize=True); Image.fromarray(np.dstack([u8(n * 127.5 + 127.5), u8(hgt * 255)])).save(out / "dac_trim_norm.png", optimize=True)
 Image.fromarray(u8(np.dstack([spec, spec, spec * .95]) * 255)).resize((N // 2, N // 2), Image.BOX).save(out / "dac_trim_spec.png", optimize=True)
