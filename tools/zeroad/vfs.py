@@ -34,8 +34,8 @@ def find_game_data() -> Path:
 
 def user_mod_dirs() -> list[Path]:
     h = Path.home()
-    return [p for p in (h / f".var/app/{FLATPAK_ID}/data/0ad/mods", h / ".local/share/0ad/mods",
-                        h / "Library/Application Support/0ad/mods") if p.is_dir()]
+    return [p for p in (h / f".var/app/{FLATPAK_ID}/data/0ad/parts", h / ".local/share/0ad/parts",
+                        h / "Library/Application Support/0ad/parts") if p.is_dir()]
 
 
 class _Zip:
