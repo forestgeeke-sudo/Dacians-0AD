@@ -14,6 +14,8 @@ git lfs pull                                                  # fetches the show
 MODS=~/.var/app/com.play0ad.zeroad/data/0ad/mods
 mkdir -p "$MODS" && cp -rT mods/dacians "$MODS/dacians"
 ```
+Not on the owner's two computers: there the mod is part of the combined mod `ages_and_civs` and is already on (`HANDOFF.md`, "Two computers, one version"); skip steps 1 and 2.
+
 Use a copy, not a link: the Flatpak game cannot follow links to other folders. No project folder yet? See *Install* in the [README](../README.md).
 
 ## 2. Switch it on

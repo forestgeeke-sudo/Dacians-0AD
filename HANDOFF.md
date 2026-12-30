@@ -19,6 +19,8 @@ GitHub's default branch is what the owner's computers install, by themselves, ev
 `dacians-sync --status` (in `~/bin` on both) tells which commit is installed. On the Nitro it also fetches files that were changed in the Mac's game folder and puts them in `~/.cache/dacians-0ad/from-mac/DATE/` with `CHANGES.txt`. **Look there at the start of a session.** Merge such a change where it is made (table below, usually not in `mods/dacians` itself), build, test, push; the Mac then sees its change on GitHub and the note disappears. Until then the Mac keeps its own version of those files, except where GitHub changed the same file: then GitHub's is installed and the Mac's is kept in `~/.local/share/dacians-sync/local-edits`.
 On another computer, reinstall by hand (README, "Install").
 
+Since 2026-12-30 the owner's games load Dacians as one part of a combined mod, `ages_and_civs`. `dacians-sync` therefore installs into `parts/dacians` of the game's data folder (not `mods/dacians`) and rebuilds the combined mod. Nothing changes in this repository: `mods/dacians` stays a complete mod that also works alone.
+
 ## Where things are made
 Never edit generated files in `mods/dacians` by hand; the next build overwrites them.
 
