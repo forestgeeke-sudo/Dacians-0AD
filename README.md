@@ -1,5 +1,7 @@
 # Dacians for 0 A.D.
 
+**Unit changes** · Follow the [Unit Atlas verification guide](docs/UNIT-ATLAS.md) when changing a unit, building, combat rule, bonus, or actor.
+
 An original Dacian civilization for [0 A.D.](https://play0ad.com), and the tools that build it from modern 3D software.
 
 **State:** the Dacians can be selected, with original buildings, soldiers and heroes, and their own sounds and music. Only the field and the relic cart (catafalque) still use the game's shared looks
